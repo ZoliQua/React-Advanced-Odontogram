@@ -210,6 +210,36 @@ describe("stage (periodontitis only, else na)", () => {
     ).toBe("III");
   });
 
+  it("tooth loss due to periodontitis of 1-4 teeth raises stage I/II to III", () => {
+    // CAL 1-2 mm alone is stage I; CAL 3-4 mm alone is stage II.
+    expect(
+      derivePerioClassification(base([tooth(11, 2), tooth(26, 2)], { toothLossPerio: 1 })).stage,
+    ).toBe("III");
+    expect(
+      derivePerioClassification(base([tooth(11, 4), tooth(26, 4)], { toothLossPerio: 4 })).stage,
+    ).toBe("III");
+  });
+
+  it("toothLossPerio of 0 (or not recorded) leaves the CAL/RBL stage alone", () => {
+    expect(
+      derivePerioClassification(base([tooth(11, 2), tooth(26, 2)], { toothLossPerio: 0 })).stage,
+    ).toBe("I");
+    expect(
+      derivePerioClassification(base([tooth(11, 4), tooth(26, 4)], { toothLossPerio: 0 })).stage,
+    ).toBe("II");
+    expect(
+      derivePerioClassification(base([tooth(11, 4), tooth(26, 4)])).stage,
+    ).toBe("II");
+  });
+
+  it("tooth loss alone does not turn an indeterminate stage into III", () => {
+    expect(
+      derivePerioClassification(
+        base([tooth(11, 0, 3, 4), tooth(12, 0, 3, 4)], { toothLossPerio: 2 }),
+      ).stage,
+    ).toBe("indeterminate");
+  });
+
   it("indeterminate: periodontitis (via buccal/oral fallback) but no CAL & no RBL charted", () => {
     const r = derivePerioClassification(
       base([tooth(11, 0, 3, 4), tooth(12, 0, 3, 4)]),

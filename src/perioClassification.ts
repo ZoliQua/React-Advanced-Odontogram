@@ -222,6 +222,15 @@ function deriveStage(
     band = Math.max(band, 3) as 1 | 2 | 3;
   }
 
+  // Tooth loss attributable to periodontitis is a SEVERITY criterion of its
+  // own (Tonetti, Greenwell & Kornman 2018, Table 3): stages I and II have
+  // none, stage III has 1-4 teeth, stage IV has 5 or more. So any such loss
+  // raises the stage to at least III, even when CAL/RBL alone would give I
+  // or II; like the complexity factors above, it never lowers a band.
+  if (meta.toothLossPerio !== null && meta.toothLossPerio >= 1) {
+    band = Math.max(band, 3) as 1 | 2 | 3;
+  }
+
   let stage: PerioStage = STAGE_BY_BAND[band - 1];
 
   // Tooth loss attributable to periodontitis >= 5 is the Stage IV criterion

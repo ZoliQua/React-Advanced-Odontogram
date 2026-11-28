@@ -5,6 +5,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Periodontal staging: tooth loss due to periodontitis of 1-4 teeth now gives at least stage III.** The derivation used
+  `toothLossPerio` only for stage IV (5 or more teeth), so a case with interdental CAL of 1-4 mm and one to four teeth lost to
+  periodontitis was reported as stage I or II. In the 2017 classification (Tonetti, Greenwell & Kornman 2018, Table 3) stages I and II
+  have no tooth loss due to periodontitis and stage III has four teeth or fewer. A value of 0, or no value, leaves the stage as before.
+  The derived stage in the periodontal sidebar, the summary, the PDF report and the FHIR export changes for such cases; a clinician
+  stage override still takes precedence.
+
 ## [2.9.0] - 2026-11-22
 
 ### Added

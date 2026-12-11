@@ -6,7 +6,7 @@
 import { test, expect } from "@playwright/test";
 import { chooseLanguage, openChart, sideTiles } from "./helpers";
 
-const LOCALE_CHUNK = /\/assets\/(pt-br|hu|de|es|it|sk|pl|ru|zh|ar|fr)-[\w-]+\.js$/;
+const LOCALE_CHUNK = /\/assets\/(pt-br|hu|de|es|it|sk|pl|ru|zh|ar|fr|ja|ko)-[\w-]+\.js$/;
 
 test("only English is downloaded at start; a language is fetched when it is chosen", async ({ page }) => {
   const fetched: string[] = [];

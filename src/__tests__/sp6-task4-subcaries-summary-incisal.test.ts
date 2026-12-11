@@ -21,6 +21,7 @@
 // No live DOM/SVG grid required — driven through the pure/exported helpers,
 // same seam as sp6-task2/task3's tests.
 import { describe, it, expect } from "vitest";
+import { LANGUAGES } from "../i18n/languages";
 import {
   isAnteriorTooth,
   surfaceLabelKey,
@@ -74,7 +75,7 @@ describe("surfaceLabelKey (spec §8 anterior label swap)", () => {
     expect(surfaceLabelKey("nonsense")).toBe("nonsense");
   });
   it("surface.incisal resolves to a real translation in every UI language", () => {
-    for (const lang of ["hu", "en", "de", "es", "it", "sk", "pl", "ru", "pt-br", "zh", "ar", "fr"] as const) {
+    for (const lang of LANGUAGES) {
       const label = t("surface.incisal", lang);
       expect(label).not.toBe("surface.incisal"); // not a raw leaked key
       expect(label.length).toBeGreaterThan(0);

@@ -5,7 +5,7 @@
 # 🦷 React Advanced Odontogram
 
 [![Download](https://img.shields.io/badge/Download-React--Odontogram--Modul-blue?style=for-the-badge&logo=github)](https://github.com/ZoliQua/React-Advanced-Odontogram/releases)
-[![Version](https://img.shields.io/badge/version-2.9.0-green?style=for-the-badge)](https://github.com/ZoliQua/React-Advanced-Odontogram)
+[![Version](https://img.shields.io/badge/version-2.9.1-green?style=for-the-badge)](https://github.com/ZoliQua/React-Advanced-Odontogram)
 [![npm](https://img.shields.io/npm/v/react-advanced-odontogram?style=for-the-badge&logo=npm&color=CB3837)](https://www.npmjs.com/package/react-advanced-odontogram)
 [![License](https://img.shields.io/badge/license-MIT-orange?style=for-the-badge)](https://github.com/ZoliQua/React-Advanced-Odontogram/blob/main/LICENSE)
 [![DOI](../src/assets/zenodo.21156787.svg)](https://doi.org/10.5281/zenodo.21156787)
@@ -897,14 +897,14 @@ enablePersistence({
 
 本モジュールを研究や業務で利用する場合は、引用をお願いします。
 
-**このバージョン（v2.9.0）:**
-> Dul, Z. (2026). *React Advanced Odontogram* (v2.9.0). Zenodo. https://doi.org/10.5281/zenodo.21156787
+**このバージョン（v2.9.1）:**
+> Dul, Z. (2026). *React Advanced Odontogram* (v2.9.1). Zenodo. https://doi.org/10.5281/zenodo.21156787
 
 **すべてのバージョン（コンセプト DOI）:** https://doi.org/10.5281/zenodo.21156787
 
 > 上記のすべてのバージョンを指すコンセプト DOI は、常に最新のアーカイブ済み
 > リリースに解決します。バージョン固有の DOI は、Zenodo にアーカイブされた
-> 時点でリリースごとに発行されます。v2.9.0 がアーカイブされるまでは、
+> 時点でリリースごとに発行されます。v2.9.1 がアーカイブされるまでは、
 > コンセプト DOI で引用してください。
 
 機械可読な引用メタデータは [`CITATION.cff`](CITATION.cff) にあります。

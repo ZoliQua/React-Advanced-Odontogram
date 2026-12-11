@@ -172,24 +172,118 @@ const LINE_HEIGHT_MM = 6;
  *  fixture) — the odontogram/perio charts are both wider than tall. */
 const DEFAULT_IMAGE_ASPECT = 0.55;
 
-/** Greedy plain-text word-wrap to a fixed character budget per line. No
- *  dependency on jsPDF's own `splitTextToSize` (which the fake test doc
- *  doesn't implement, and which needs a real font metrics table) — an
- *  approximate char-count wrap is more than sufficient for a report's prose
- *  paragraphs. */
-function wrapPlainText(text: string, maxCharsPerLine: number): string[] {
+const MM_PER_PT = 25.4 / 72;
+
+/** What a line costs per character, for the wrap below.
+ *
+ *  `narrowMm` is the AVERAGE advance of a Latin character. Every call site has
+ *  its own long-standing calibration for it (`1.6`, `1.35`, `(1.7 * size)/10`
+ *  …), and passing it through unchanged keeps Latin wrapping byte-identical to
+ *  what it has always produced.
+ *
+ *  `wideMm` is the advance of a full-width character — one em of the current
+ *  font size. Measured against the shipped fonts: exactly 1000/1000 units in
+ *  Noto Sans JP and SC, and 920/1000 for Noto Sans KR's hangul, so one em is
+ *  exact for Japanese and Chinese and ~8% generous for Korean. Erring wide
+ *  only ever breaks a line early; it can never push one past the margin. */
+type TextMetrics = { narrowMm: number; wideMm: number };
+
+export const textMetrics = (mmPerNarrowChar: number, fontSizePt: number): TextMetrics => ({
+  narrowMm: mmPerNarrowChar,
+  wideMm: fontSizePt * MM_PER_PT,
+});
+
+/** Is this code point drawn full-width?
+ *
+ *  HALFWIDTH katakana (U+FF61-FF9F) is deliberately absent — it is half-width,
+ *  as its name says — and so is Hangul Jamo Extended, which composes rather
+ *  than advancing on its own. */
+function isWideCodePoint(cp: number): boolean {
+  return (
+    (cp >= 0x1100 && cp <= 0x115f) ||  // Hangul Jamo, initial consonants
+    (cp >= 0x2e80 && cp <= 0x303e) ||  // CJK radicals, Kangxi, CJK symbols and punctuation
+    (cp >= 0x3041 && cp <= 0x33ff) ||  // kana, Bopomofo, Hangul compatibility jamo, CJK compatibility
+    (cp >= 0x3400 && cp <= 0x4dbf) ||  // CJK Unified Ideographs Extension A
+    (cp >= 0x4e00 && cp <= 0x9fff) ||  // CJK Unified Ideographs
+    (cp >= 0xac00 && cp <= 0xd7a3) ||  // Hangul syllables
+    (cp >= 0xf900 && cp <= 0xfaff) ||  // CJK Compatibility Ideographs
+    (cp >= 0xfe30 && cp <= 0xfe6f) ||  // CJK Compatibility Forms, small form variants
+    (cp >= 0xff00 && cp <= 0xff60) ||  // fullwidth ASCII and punctuation variants
+    (cp >= 0xffe0 && cp <= 0xffe6) ||  // fullwidth signs
+    (cp >= 0x20000 && cp <= 0x3fffd)   // CJK Unified Ideographs Extension B and beyond
+  );
+}
+
+/** Characters a line may not START with (kinsoku shori): closing brackets,
+ *  trailing punctuation, small kana, the prolonged sound mark and repeat
+ *  marks. When a break would put one of these first, the character before it
+ *  comes down with it. */
+const NO_LINE_START = new Set(
+  "、。，．・：；！？）〕］｝〉》」』】〙〗｠»ーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々〻‐–〜!?)]},.:;".split(""),
+);
+
+function charWidthMm(ch: string, m: TextMetrics): number {
+  const cp = ch.codePointAt(0);
+  return cp !== undefined && isWideCodePoint(cp) ? m.wideMm : m.narrowMm;
+}
+
+export function textWidthMm(text: string, m: TextMetrics): number {
+  let total = 0;
+  for(const ch of text) total += charWidthMm(ch, m);
+  return total;
+}
+
+/** Greedy plain-text wrap to a MEASURED width, not a character count.
+ *
+ *  Still no dependency on jsPDF's own `splitTextToSize` (which the fake test
+ *  doc doesn't implement, and which needs a real font metrics table) — and
+ *  none on `getTextWidth` either, so the wrap a test observes is exactly the
+ *  wrap production performs.
+ *
+ *  Measuring is what makes CJK fit. A character budget calibrated for Latin
+ *  advances lets a full-width line run well past the margin, and Japanese
+ *  prose carries NO whitespace at all, so a word-level wrap had nothing to
+ *  break on: `pdf.disclaimer` in `ja` is 83 characters and zero spaces, and
+ *  came out as one 220 mm line on a 210 mm page. An over-wide token is
+ *  therefore broken BETWEEN characters, which is how a CJK line breaks. */
+export function wrapPlainText(text: string, maxWidthMm: number, m: TextMetrics): string[] {
+  // A column too narrow for even a few characters would make the loop below
+  // emit one character per line; floor the limit instead of looping forever.
+  const limit = Math.max(m.narrowMm * 4, maxWidthMm);
   const words = text.split(/\s+/).filter(Boolean);
   if(words.length === 0) return [];
   const lines: string[] = [];
   let current = "";
+
   for(const word of words){
     const candidate = current ? `${current} ${word}` : word;
-    if(candidate.length > maxCharsPerLine && current){
-      lines.push(current);
-      current = word;
-    }else{
-      current = candidate;
+    if(textWidthMm(candidate, m) <= limit){ current = candidate; continue; }
+    // Does not fit beside what is already on the line — start a new one.
+    if(current){ lines.push(current); current = ""; }
+    if(textWidthMm(word, m) <= limit){ current = word; continue; }
+    // Does not fit on a line of its own either: break inside the word.
+    let chunk: string[] = [];
+    let chunkMm = 0;
+    for(const ch of word){
+      const chMm = charWidthMm(ch, m);
+      if(chunk.length > 0 && chunkMm + chMm > limit){
+        const carry: string[] = [ch];
+        // Kinsoku: rather than open a line with a forbidden character (or let
+        // the line overflow to keep it), move its predecessor down too.
+        while(chunk.length > 1 && NO_LINE_START.has(carry[0])){
+          const moved = chunk.pop();
+          if(moved === undefined) break;
+          carry.unshift(moved);
+        }
+        lines.push(chunk.join(""));
+        chunk = carry;
+        chunkMm = textWidthMm(chunk.join(""), m);
+      }else{
+        chunk.push(ch);
+        chunkMm += chMm;
+      }
     }
+    current = chunk.join("");
   }
   if(current) lines.push(current);
   return lines;
@@ -299,12 +393,12 @@ export function assemblePdf(
   // Small italic caption line(s) under a heading.
   const caption = (txt: string) => {
     if(!txt) return;
-    const maxChars = Math.max(20, Math.floor(contentWidth / 1.6));
+    const tm = textMetrics(1.6, 9);
     doc.setFontSize(9);
     doc.setFont(FONT, "italic");
     ink(C_MUTED);
     for(const raw of txt.split("\n")){
-      const lines = raw.trim() === "" ? [""] : wrapPlainText(raw, maxChars);
+      const lines = raw.trim() === "" ? [""] : wrapPlainText(raw, contentWidth, tm);
       for(const line of lines){ ensureSpace(4.4); drawText(line, MARGIN_MM, y + 3.1); y += 4.4; }
     }
     y += 1.5;
@@ -323,13 +417,13 @@ export function assemblePdf(
     const valW = contentWidth - labelW;
     const pad = 1.8;
     const lineH = fontSize * 0.48;
-    const mmPerChar = (1.7 * fontSize) / 10;
-    const labelBudget = Math.max(4, Math.floor((labelW - pad * 2) / mmPerChar));
-    const valBudget = Math.max(6, Math.floor((valW - pad * 2) / mmPerChar));
+    const tm = textMetrics((1.7 * fontSize) / 10, fontSize);
+    const labelAvail = labelW - pad * 2;
+    const valAvail = valW - pad * 2;
 
     rows.forEach((row, i) => {
-      const labelLines = row.label ? wrapPlainText(row.label, labelBudget) : [""];
-      const valueLines = row.value ? wrapPlainText(row.value, valBudget) : [""];
+      const labelLines = row.label ? wrapPlainText(row.label, labelAvail, tm) : [""];
+      const valueLines = row.value ? wrapPlainText(row.value, valAvail, tm) : [""];
       const n = Math.max(labelLines.length, valueLines.length, 1);
       const rowH = n * lineH + pad * 2;
       if(y + rowH > pageHeight - MARGIN_MM){ doc.addPage(); y = MARGIN_MM; }
@@ -374,6 +468,9 @@ export function assemblePdf(
     const labelW = 34;
     const catW = (contentWidth - labelW) / nCols;
     const mmPerChar = (1.7 * fontSize) / 10;
+    const tm = textMetrics(mmPerChar, fontSize);
+    // `budget` stays a character count: it lays out tooth NUMBERS, which are
+    // ASCII digits in every language.
     const budget = (colW: number) => Math.max(4, Math.floor((colW - pad * 2) / mmPerChar));
     type Tok = { text: string; status: string };
     const layout = (arr: PdfToothTableCell[]): Tok[][] => {
@@ -401,10 +498,10 @@ export function assemblePdf(
     y += headerH;
 
     // Group rows.
-    const labelBudget = budget(labelW);
+    const labelAvail = labelW - pad * 2;
     tt.rows.forEach((row, ri) => {
       const cellLines = tt.columns.map((col) => layout(row.cells[col.key] ?? []));
-      const labelLines = wrapPlainText(row.label, labelBudget);
+      const labelLines = wrapPlainText(row.label, labelAvail, tm);
       const nLines = Math.max(1, labelLines.length, ...cellLines.map((l) => l.length));
       const rowH = nLines * lineH + pad * 2;
       if(y + rowH > pageHeight - MARGIN_MM){ doc.addPage(); y = MARGIN_MM; }
@@ -443,7 +540,7 @@ export function assemblePdf(
     doc.setFont(FONT, "italic");
     doc.setFontSize(7);
     ink(C_MUTED);
-    for(const ln of wrapPlainText(tt.legend, Math.max(20, Math.floor(contentWidth / 1.3)))){ ensureSpace(3.4); drawText(ln, MARGIN_MM, y + 2.4); y += 3.4; }
+    for(const ln of wrapPlainText(tt.legend, contentWidth, textMetrics(1.3, 7))){ ensureSpace(3.4); drawText(ln, MARGIN_MM, y + 2.4); y += 3.4; }
     y += 2;
     ink(C_TEXT);
     doc.setFont(FONT, "normal");
@@ -488,8 +585,7 @@ export function assemblePdf(
   // + DOI attribution links. Anchored to the bottom of the last page.
   const footerBlock = (f: PdfFooter) => {
     const lineH = 3.6;
-    const discBudget = Math.max(20, Math.floor(contentWidth / 1.35));
-    const discLines = f.disclaimer ? wrapPlainText(f.disclaimer, discBudget) : [];
+    const discLines = f.disclaimer ? wrapPlainText(f.disclaimer, contentWidth, textMetrics(1.35, 7.5)) : [];
     const genLines = (f.generated ? 1 : 0) + (f.repoUrl ? 1 : 0) + (f.doi ? 1 : 0);
     // Disclaimer and generator stamp are independently toggled — skip whichever
     // is empty, and the whole block (incl. separator) if both are.

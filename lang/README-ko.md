@@ -5,7 +5,7 @@
 # 🦷 React Advanced Odontogram
 
 [![Download](https://img.shields.io/badge/Download-React--Odontogram--Modul-blue?style=for-the-badge&logo=github)](https://github.com/ZoliQua/React-Advanced-Odontogram/releases)
-[![Version](https://img.shields.io/badge/version-2.9.0-green?style=for-the-badge)](https://github.com/ZoliQua/React-Advanced-Odontogram)
+[![Version](https://img.shields.io/badge/version-2.9.1-green?style=for-the-badge)](https://github.com/ZoliQua/React-Advanced-Odontogram)
 [![npm](https://img.shields.io/npm/v/react-advanced-odontogram?style=for-the-badge&logo=npm&color=CB3837)](https://www.npmjs.com/package/react-advanced-odontogram)
 [![License](https://img.shields.io/badge/license-MIT-orange?style=for-the-badge)](https://github.com/ZoliQua/React-Advanced-Odontogram/blob/main/LICENSE)
 [![DOI](../src/assets/zenodo.21156787.svg)](https://doi.org/10.5281/zenodo.21156787)
@@ -898,14 +898,14 @@ enablePersistence({
 
 이 모듈을 연구나 업무에 사용하신다면 인용을 부탁드립니다.
 
-**이 버전(v2.9.0):**
-> Dul, Z. (2026). *React Advanced Odontogram* (v2.9.0). Zenodo. https://doi.org/10.5281/zenodo.21156787
+**이 버전(v2.9.1):**
+> Dul, Z. (2026). *React Advanced Odontogram* (v2.9.1). Zenodo. https://doi.org/10.5281/zenodo.21156787
 
 **모든 버전(개념 DOI):** https://doi.org/10.5281/zenodo.21156787
 
 > 위의 모든 버전을 가리키는 개념 DOI는 항상 가장 최근에 보관된 릴리스로
 > 연결됩니다. 버전별 DOI는 Zenodo에 보관될 때 릴리스마다 발급됩니다.
-> v2.9.0이 보관되기 전까지는 개념 DOI로 인용해 주세요.
+> v2.9.1이 보관되기 전까지는 개념 DOI로 인용해 주세요.
 
 기계가 읽을 수 있는 인용 메타데이터는 [`CITATION.cff`](CITATION.cff)에 있습니다.
 

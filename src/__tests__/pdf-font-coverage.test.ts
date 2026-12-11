@@ -8,8 +8,9 @@
 // long as someone regenerates it when the strings change — and nobody had.
 // Two real defects were shipped this way:
 //
-//   1. The Chinese subset predated the case-diagnoses strings, so 84 Han
-//      characters the zh UI displays had NO glyph: 唾 (saliva), 腺 (gland),
+//   1. The Chinese subset predated the case-diagnoses strings, so 82
+//      characters the zh UI displays had NO glyph — 80 of them Han
+//      ideographs: 唾 (saliva), 腺 (gland),
 //      瘘 (fistula), 颞 (temporal) and the rest came out as missing glyphs in
 //      every Chinese PDF.
 //   2. The Chinese subset was cut from a VARIABLE font without instancing it,

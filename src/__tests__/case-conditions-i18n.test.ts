@@ -8,6 +8,7 @@
 // languages — reads the REAL translations table directly, mirroring the
 // key-presence pattern in `dx-card.test.tsx`'s "DX-2 Task 4" describe block.
 import { describe, it, expect } from "vitest";
+import { LANGUAGES } from "../i18n/languages";
 import { CASE_DX_CODES } from "../dx/caseCodes";
 
 const CARD_KEYS = [
@@ -21,7 +22,8 @@ const CARD_KEYS = [
 ];
 const DX_KEYS = Object.keys(CASE_DX_CODES).map((k) => `dx.case.${k}`);
 const ALL_KEYS = [...CARD_KEYS, ...DX_KEYS];
-const ALL_LANGUAGES = ["hu", "en", "de", "es", "it", "sk", "pl", "ru", "pt-br", "zh", "ar", "fr"] as const;
+// Derived from the registry, never restated — see the note in dx-card.test.tsx.
+const ALL_LANGUAGES = LANGUAGES;
 
 describe("DX-3b Task 4: case/regional diagnoses i18n keys present in all languages", () => {
   it("covers all 28 CaseConditionKeys", () => {

@@ -8,8 +8,8 @@ abstract: >-
   prosthetic and periodontal states, FDI/Universal/Palmer tooth numbering,
   HL7 FHIR R4 export/import, optional ICDAS II caries scoring, and a user
   interface localized in fourteen languages.
-version: 2.9.0
-date-released: 2026-11-22
+version: 2.9.1
+date-released: 2026-12-11
 url: "https://react-advanced-odontogram.vercel.app/"
 repository-code: "https://github.com/ZoliQua/React-Advanced-Odontogram"
 license: MIT

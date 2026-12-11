@@ -16,7 +16,7 @@ describe("diagnosis coding-pack i18n", () => {
     }
   });
 
-  it("has the ICD-10-CM settings option label in all 12 languages", () => {
+  it("has the ICD-10-CM settings option label in every language", () => {
     for (const lang of Object.keys(translations)) {
       const v = translations[lang as keyof typeof translations]["settings.diagnosisCoding.icd10cm"];
       expect(typeof v === "string" && v.length > 0, `${lang}:settings.diagnosisCoding.icd10cm`).toBe(true);
@@ -35,14 +35,14 @@ describe("snomedEnabled flag", () => {
     expect(getSnomedEnabled()).toBe(false);
   });
 
-  it("has the SNOMED settings label in all 12 languages", () => {
+  it("has the SNOMED settings label in every language", () => {
     for (const lang of Object.keys(translations)) {
       const v = translations[lang as keyof typeof translations]["settings.snomed"];
       expect(typeof v === "string" && v.length > 0, `${lang}:settings.snomed`).toBe(true);
     }
   });
 
-  it("has the SNOMED settings description in all 12 languages", () => {
+  it("has the SNOMED settings description in every language", () => {
     for (const lang of Object.keys(translations)) {
       const v = translations[lang as keyof typeof translations]["settings.snomed.desc"];
       expect(typeof v === "string" && v.length > 0, `${lang}:settings.snomed.desc`).toBe(true);

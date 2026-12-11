@@ -158,7 +158,7 @@ Each tooth has:
   language needs straight from `src/i18n/locales/<lang>.ts`, so **adding or
   changing UI strings can make a font stale** — a character with no glyph
   renders as a missing glyph in the PDF and nowhere else. That is exactly how
-  the Chinese font came to be missing 84 characters its own UI displayed.
+  the Chinese font came to be missing 82 characters its own UI displayed.
 - **Instance before subsetting.** jsPDF has no variable-font support: it draws
   the default instance. Noto's variable fonts default to `wght=100`, so an
   un-instanced subset renders hairline — the bug the Chinese font shipped with.

@@ -5,7 +5,7 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.9.1] - 2026-12-11
 
 ### Fixed
 
@@ -15,6 +15,68 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   have no tooth loss due to periodontitis and stage III has four teeth or fewer. A value of 0, or no value, leaves the stage as before.
   The derived stage in the periodontal sidebar, the summary, the PDF report and the FHIR export changes for such cases; a clinician
   stage override still takes precedence.
+
+- **Japanese and Korean prose ran off the page in the PDF report.** `wrapPlainText` budgeted a fixed number of CHARACTERS per line, with the
+  budget calibrated for Latin advance widths, and `drawText` passes no `maxWidth` to `doc.text` — so whatever the wrap emitted was drawn.
+  Two things broke it:
+
+  - A full-width glyph advances about twice what a Latin-calibrated budget assumes, so a line that "fits" by character count overruns the
+    right margin.
+  - Japanese prose carries **no whitespace at all**, so a word-level wrap had nothing to break on. `pdf.disclaimer` in `ja` is 83 characters
+    and zero spaces: it came out as ONE line.
+
+  Measured on A4 portrait (210 mm, 15 mm margins, so a 180 mm content box), against the shipped fonts' own glyph advances:
+
+  | | widest line | |
+  |---|---|---|
+  | `ja` `pdf.disclaimer` (7.5 pt) | 219.6 mm | 24.6 mm off the **paper** |
+  | `ja` `pdf.footer.legend` (7 pt) | 242.0 mm | 47.0 mm off the paper |
+  | `ko` `pdf.footer.legend` (7 pt) | 197.2 mm | 2.2 mm off the paper |
+  | `ko` `pdf.disclaimer` (7.5 pt) | 190.0 mm | 10.0 mm past the content box, still on the paper |
+  | `zh`, and every Latin language | ≤ 175 mm | fits |
+
+  The footer is on every report, so **every** Japanese and Korean PDF was affected. Chinese was not: its two strings are short enough to
+  fit, which is why the defect arrived with 2.9.0 rather than having been there all along.
+
+  The wrap now measures a width instead of counting characters, and breaks an over-wide token BETWEEN characters, which is how a CJK line
+  breaks — honouring kinsoku, so no line opens with closing punctuation. Each of the six call sites keeps its own long-standing
+  mm-per-Latin-character calibration, so **Latin wrapping is unchanged**; only full-width characters are costed differently, at one em of
+  the current font size. One em is exact for Noto Sans JP and SC (measured: 1000/1000 units) and ~8% generous for Noto Sans KR, whose
+  hangul advances 920/1000 — erring wide can only ever break a line early, never push one past the margin.
+
+  Deliberately no `getTextWidth` and no `splitTextToSize`: the fake document the tests inject implements neither, and a wrap that measured
+  differently in a test than in production would not be worth testing. `src/__tests__/pdf-cjk-wrap.test.ts` drives the real helpers with the
+  real call-site metrics, and asserts over **every string of every locale** that no line can exceed the column it was given.
+
+- **Four more language tests restated the twelve-code list, and so skipped `ja`/`ko` entirely.** 2.9.0 fixed four such tests and reported it
+  as if the sweep were complete; it was not. `dx-card.test.tsx`, `case-conditions-i18n.test.ts`,
+  `sp6-task4-subcaries-summary-incisal.test.ts` and `sp16-fillings-card.test.ts` all now derive the list from `LANGUAGES`, and three test
+  titles in `dx-settings.test.ts` that still said "all 12 languages" while iterating fourteen were corrected. Harmless in effect — the keys
+  were in fact present, as the now-widened tests confirm — but the checks were not running.
+
+- **The `e2e` lazy-load guard was blind to the two new chunks.** `LOCALE_CHUNK` in `e2e/languages.spec.ts` listed eleven codes, so a `ja` or
+  `ko` chunk pulled into the main path would not have tripped the "no language chunk is fetched before it is asked for" assertion. The same
+  hand-written-list failure mode as above, in the one place 2.9.0 did not look.
+
+- **Three documentation figures were wrong.** The Chinese font gap is **82 characters, 80 of them Han ideographs** — recomputed from the
+  2.8.0 `notoSC.ts` cmap against today's `zh.ts` (81/79 against the 2.8.0 `zh.ts`). `CHANGELOG.md`, `pdf-font-coverage.test.ts` and
+  `CLAUDE.md` all said 84, while the 2.9.0 entry stated 82 eleven lines earlier — the same entry contradicted itself. `README.md` also still
+  advertised "a 12-language UI" although its badge, language row and feature list had all moved to fourteen.
+
+### Notes
+
+- Payload version unchanged at **2.22**; no state, render or FHIR-content change. The SVG-fingerprint, roundtrip-golden, API-surface and
+  shell-DOM parity fixtures are byte-identical. `src/perioPdf.ts`'s new exports are internal — the module is not reachable from the package
+  entry, which the unchanged API-surface golden confirms.
+
+- The FHIR goldens and the published `fhir/` terminology artifacts were regenerated, and differ **only** in the package version string:
+  36 files, 71 lines, every one of them `"version": "2.9.0"` → `"2.9.1"`.
+
+- **Still open, deliberately not in this release:** the embedded CJK and Arabic fonts carry no Latin Extended-A, so `ő`, `ű`, `ł` and `ş` have
+  no glyph in a `ja`/`ko`/`zh`/`ar` report — a Hungarian or Polish patient name loses characters. `notoJP.ts` also omits halfwidth katakana
+  (`U+FF61-FF9F`) while its own header promises complete kana coverage, so a name pasted from a Japanese EMR in halfwidth katakana does not
+  render. Both need a wider `BASE` in `tools/fonts/build_fonts.py` **and** a coverage test that checks a patient-name alphabet rather than
+  only the locale's own strings — the present test cannot see either gap.
 
 ## [2.9.0] - 2026-11-22
 
@@ -60,7 +122,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   instance. Every Chinese PDF has been Thin. Instancing to `wght=400` fixes the weight and, with the variation tables gone, makes the file
   **40% smaller** (489 KB → 296 KB).
 
-- **The Chinese PDF font was missing 84 characters the Chinese UI displays.** It was generated before the case-diagnoses strings existed and
+- **The Chinese PDF font was missing 82 characters the Chinese UI displays, 80 of them Han ideographs.** It was generated before the case-diagnoses strings existed and
   never regenerated, so 唾 (saliva), 腺 (gland), 瘘 (fistula), 颞 (temporal) and the rest came out as missing glyphs. Regenerating from the
   locale closed the gap; the new test is what will keep it closed.
 

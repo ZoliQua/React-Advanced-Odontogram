@@ -5,6 +5,42 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- **`spec/axes.json` — the clinical-axis vocabulary, published as language-neutral JSON.** The engine's clinical contract has so far been
+  machine-readable only in parts: `fhir/` describes the CODES, but nothing described the AXES that carry them — which field a code lives
+  on, what kind of value it takes, which value means "nothing charted", which SVG layer it draws. A consumer outside TypeScript had to
+  parse `src/registry/axes.ts` or guess, which is why the host hand-wrote its own `types.ts` (46 required + 15 optional fields) and
+  shipped three silent-data-loss defects doing it.
+
+  44 axes, 130 values, built by `buildAxisSpec()` (`src/spec/axisSpec.ts`) from the registry and published by `npm run spec:axes`. Like
+  the `fhir/` terminology package it is a repo artifact, not an npm one — `files` is unchanged, so the published tarball is byte-identical.
+
+  `src/__tests__/spec-axes.test.ts` guards it the way the FHIR artifacts' freshness test guards theirs: a plain run FAILS if the file on
+  disk differs from what the registry produces. A published contract that can silently go stale is worse than none, because a consumer
+  cannot tell. Beyond freshness it asserts the projection is faithful — every axis in registry order, every value non-empty and
+  duplicate-free, every `skipValue` actually allowed, and the gate markings matching the registry exactly — and that nothing
+  unserializable leaked. Each assertion was mutation-probed.
+
+  **The registry's predicates are deliberately NOT published.** `appliesWhen` and `uiOptions[].when` are functions; a description of them
+  would be guesswork. The spec records only that a gate exists (`gated`, `conditional`) and says so in its own `gatingNote`, because the
+  consequence matters for analysis: a gated axis missing from a tooth record may mean "not charted" OR "did not apply to this tooth", and
+  counting findings across a mouth on the former assumption would be wrong.
+
+  This is the first half of a payload contract that has been an open item since issue #36. The JSON Schema for the document itself is the
+  second half, and is not in this change.
+
+### Changed
+
+- **`PAYLOAD_VERSION` (`src/state/payload.ts`) is now the single definition of the payload version the engine writes.** It was a literal
+  repeated at both serializers (`collectExportPayload`, `getPlanChart`), and the spec would have been a third. The spec now declares the
+  constant, and the test asserts the declared value equals the version an actual export emits — so the number cannot drift from reality.
+
+  Internal: the constant is not re-exported from the package entry, so the frozen API-surface golden is byte-identical. Serialized output
+  is unchanged, which the untouched roundtrip and FHIR goldens confirm.
+
 ## [2.9.1] - 2026-12-11
 
 ### Fixed

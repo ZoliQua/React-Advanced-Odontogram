@@ -46,6 +46,21 @@ export function furcationEntrances(toothNo: number): string[] {
   return [];
 }
 
+/**
+ * The payload version this engine WRITES. Every exported document carries it
+ * (`collectExportPayload`, `getPlanChart`), and the published axis spec
+ * (`spec/axes.json`) declares the version it describes, so the number must have
+ * exactly one definition — it was previously a literal repeated at each
+ * serializer.
+ *
+ * Bump it when the document shape changes, and record the change in
+ * CHANGELOG.md. It is NOT the package version: a release that changes no
+ * serialized field leaves this untouched (2.9.1 did). READERS must not compare
+ * it for equality — {@link isLegacyPayloadVersion} is the only version
+ * comparison the importer makes, and every version from 1.4 up is accepted.
+ */
+export const PAYLOAD_VERSION = "2.22";
+
 export const PERIO_SITES = ["MB", "B", "DB", "ML", "L", "DL"] as const;
 
 export function defaultState(){

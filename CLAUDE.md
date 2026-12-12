@@ -115,7 +115,31 @@ Each tooth has:
 - `npm run test:coverage` — coverage report
 - `npm run test:e2e` — browser tests (Playwright, `e2e/`) against the production demo build: real CSS layout, chunk loading, RTL. Geometric/structural assertions only, never pixel snapshots (they differ between macOS and the Linux CI runner). First run needs `npx playwright install chromium`
 - `npx tsc -b --noEmit` — type check only
+- `npm run spec:axes` — regenerate the published clinical-axis spec (`spec/axes.json`). GENERATED from `src/registry/axes.ts`; never hand-edit it, and never restate the payload version there — `src/__tests__/spec-axes.test.ts` fails on drift the same way the FHIR artifacts' freshness test does
 - `python3 tools/toothgen/build.py` — regenerate the measured tooth set (stdlib only, writes `src/assets/teeth-svgs/measured/`). Then `python3 tools/toothgen/verify.py` (clinical/overlay registration, and that every template's width is a column the measured grid in `src/index.css` actually has), `python3 tools/toothgen/check_roundtrip.py` (path fidelity) and `python3 -m pytest tools/toothgen` from the engine root
+
+## Published contract (`spec/`)
+
+- `spec/axes.json` — the clinical-axis vocabulary as language-neutral JSON, for
+  consumers outside TypeScript (the planned `odontogram` R package, analysis
+  scripts, other EHRs). 44 axes, 130 values. Built by `buildAxisSpec()`
+  (`src/spec/axisSpec.ts`) from `src/registry/axes.ts` and published by
+  `npm run spec:axes`.
+- Like `fhir/`, it is a REPO artifact, not an npm one: `package.json`'s `files`
+  stays `["dist", "THIRD-PARTY-NOTICES.md"]`, so the published tarball is
+  unchanged. Consumers take it from the git tree or a release.
+- `PAYLOAD_VERSION` (`src/state/payload.ts`) is the single definition of the
+  version the engine writes. Both serializers read it, the spec declares it, and
+  `spec-axes.test.ts` asserts the declared value equals what an actual export
+  emits — so the number cannot be stated twice and drift.
+- The spec deliberately carries NO package version. Embedding one would rewrite
+  the artifact on every release, which is exactly the churn the `fhir/`
+  artifacts suffer (36 files, 71 lines, version string only, at 2.9.1).
+  `specVersion` versions the document SHAPE; bump it only on a breaking change.
+- **The registry's predicates are not published.** `ClinicalAxis.appliesWhen`
+  and `uiOptions[].when` are functions; the spec records only that a gate exists
+  (`gated`, `conditional`). A consumer must treat a gated axis's absence from a
+  tooth record as ambiguous — "not charted" OR "did not apply to this tooth".
 
 ## Conventions
 - Tooth IDs use FDI notation (11-48) as internal keys

@@ -1,0 +1,1580 @@
+{
+  "specVersion": "1.0.0",
+  "payloadVersion": "2.22",
+  "localSystem": "https://github.com/ZoliQua/React-Advanced-Odontogram/fhir/CodeSystem/odontogram",
+  "notice": "GENERATED from src/registry/axes.ts by `npm run spec:axes` — do not edit by hand; src/__tests__/spec-axes.test.ts fails if this file drifts from the registry.",
+  "gatingNote": "`gated` and `conditional` mark axes and options the engine filters by tooth/render context. The predicate itself is engine-only and is NOT published, so a gated axis missing from a tooth record may mean either 'not charted' or 'did not apply to this tooth' — never assume the former.",
+  "axes": [
+    {
+      "id": "toothSelection",
+      "field": "toothSelection",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-status",
+        "display": "Tooth status"
+      },
+      "valueGroup": "toothSelection",
+      "skipValue": "tooth-base",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No tooth status"
+          }
+        },
+        {
+          "id": "tooth-base",
+          "coding": {
+            "local": "tooth-base",
+            "display": "Present tooth"
+          }
+        },
+        {
+          "id": "milktooth",
+          "coding": {
+            "local": "milktooth",
+            "display": "Primary (deciduous) tooth"
+          },
+          "svgLayer": "milktooth"
+        },
+        {
+          "id": "implant",
+          "coding": {
+            "local": "implant",
+            "display": "Dental implant"
+          },
+          "svgLayer": "implant"
+        },
+        {
+          "id": "tooth-under-gum",
+          "coding": {
+            "local": "tooth-under-gum",
+            "display": "Tooth under gum"
+          },
+          "svgLayer": "tooth-under-gum"
+        },
+        {
+          "id": "no-tooth-after-extraction",
+          "coding": {
+            "local": "no-tooth-after-extraction",
+            "display": "Missing after extraction"
+          },
+          "svgLayer": "no-tooth-after-extraction"
+        }
+      ],
+      "uiOptions": [
+        {
+          "value": "none",
+          "labelKey": "toothSelect.none"
+        },
+        {
+          "value": "tooth-base",
+          "labelKey": "toothSelect.permanent"
+        },
+        {
+          "value": "milktooth",
+          "labelKey": "toothSelect.milk"
+        },
+        {
+          "value": "implant",
+          "labelKey": "toothSelect.implant"
+        },
+        {
+          "value": "tooth-under-gum",
+          "labelKey": "toothSelect.underGum"
+        }
+      ]
+    },
+    {
+      "id": "endo",
+      "field": "endo",
+      "kind": "enum",
+      "finding": {
+        "local": "endodontic-status",
+        "display": "Endodontic status"
+      },
+      "valueGroup": "endo",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No endodontic treatment"
+          }
+        },
+        {
+          "id": "endo-medical-filling",
+          "coding": {
+            "local": "endo-medical-filling",
+            "display": "Endodontic medical filling"
+          },
+          "svgLayer": "endo-medical-filling"
+        },
+        {
+          "id": "endo-filling",
+          "coding": {
+            "local": "endo-filling",
+            "display": "Root canal filling"
+          },
+          "svgLayer": "endo-filling"
+        },
+        {
+          "id": "endo-filling-incomplete",
+          "coding": {
+            "local": "endo-filling-incomplete",
+            "display": "Incomplete root canal filling"
+          },
+          "svgLayer": "endo-filling-incomplete"
+        },
+        {
+          "id": "endo-glass-pin",
+          "coding": {
+            "local": "endo-glass-pin",
+            "display": "Glass fiber post"
+          },
+          "svgLayer": [
+            "endo-filling",
+            "endo-glass-pin"
+          ]
+        },
+        {
+          "id": "endo-metal-pin",
+          "coding": {
+            "local": "endo-metal-pin",
+            "display": "Metal post"
+          },
+          "svgLayer": [
+            "endo-filling",
+            "endo-metal-pin"
+          ]
+        }
+      ],
+      "uiOptions": [
+        {
+          "value": "none",
+          "labelKey": "endo.option.none"
+        },
+        {
+          "value": "endo-medical-filling",
+          "labelKey": "endo.option.medicalFilling"
+        },
+        {
+          "value": "endo-filling",
+          "labelKey": "endo.option.filling",
+          "conditional": true
+        },
+        {
+          "value": "endo-filling-incomplete",
+          "labelKey": "endo.option.incompleteFilling",
+          "conditional": true
+        },
+        {
+          "value": "endo-glass-pin",
+          "labelKey": "endo.option.glassPin",
+          "conditional": true
+        },
+        {
+          "value": "endo-metal-pin",
+          "labelKey": "endo.option.metalPin",
+          "conditional": true
+        }
+      ]
+    },
+    {
+      "id": "toothSubstrate",
+      "field": "toothSubstrate",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-substrate",
+        "display": "Tooth substrate"
+      },
+      "valueGroup": "toothSubstrate",
+      "skipValue": "natural",
+      "values": [
+        {
+          "id": "natural",
+          "coding": {
+            "local": "natural",
+            "display": "Natural substrate"
+          }
+        },
+        {
+          "id": "radix",
+          "coding": {
+            "local": "radix",
+            "display": "Root remnant (radix)"
+          }
+        },
+        {
+          "id": "broken",
+          "coding": {
+            "local": "broken",
+            "display": "Broken tooth"
+          }
+        },
+        {
+          "id": "crownprep",
+          "coding": {
+            "local": "crownprep",
+            "display": "Prepared for crown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "restorationType",
+      "field": "restorationType",
+      "kind": "enum",
+      "finding": {
+        "local": "restoration-type",
+        "display": "Restoration type"
+      },
+      "valueGroup": "restorationType",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No restoration"
+          }
+        },
+        {
+          "id": "crown",
+          "coding": {
+            "local": "crown",
+            "display": "Crown"
+          }
+        },
+        {
+          "id": "inlay",
+          "coding": {
+            "local": "inlay",
+            "display": "Inlay"
+          }
+        },
+        {
+          "id": "onlay",
+          "coding": {
+            "local": "onlay",
+            "display": "Onlay"
+          }
+        },
+        {
+          "id": "veneer",
+          "coding": {
+            "local": "veneer",
+            "display": "Veneer"
+          }
+        },
+        {
+          "id": "bridge",
+          "coding": {
+            "local": "bridge",
+            "display": "Bridge unit"
+          }
+        }
+      ]
+    },
+    {
+      "id": "restorationMaterial",
+      "field": "restorationMaterial",
+      "kind": "enum",
+      "finding": {
+        "local": "restoration-material",
+        "display": "Restoration material"
+      },
+      "valueGroup": "restorationMaterial",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No material"
+          }
+        },
+        {
+          "id": "emax",
+          "coding": {
+            "local": "emax",
+            "display": "Lithium disilicate (e.max)"
+          }
+        },
+        {
+          "id": "gold",
+          "coding": {
+            "local": "gold",
+            "display": "Gold"
+          }
+        },
+        {
+          "id": "gradia",
+          "coding": {
+            "local": "gradia",
+            "display": "Indirect composite (Gradia)"
+          }
+        },
+        {
+          "id": "zircon",
+          "coding": {
+            "local": "zircon",
+            "display": "Zirconia"
+          }
+        },
+        {
+          "id": "metal",
+          "coding": {
+            "local": "metal",
+            "display": "Full-cast metal"
+          }
+        },
+        {
+          "id": "metal-ceramic",
+          "coding": {
+            "local": "metal-ceramic",
+            "display": "Metal-ceramic (PFM)"
+          }
+        },
+        {
+          "id": "telescope",
+          "coding": {
+            "local": "telescope",
+            "display": "Telescopic crown"
+          }
+        },
+        {
+          "id": "temporary",
+          "coding": {
+            "local": "temporary",
+            "display": "Temporary"
+          }
+        }
+      ]
+    },
+    {
+      "id": "prosthesis",
+      "field": "prosthesis",
+      "kind": "enum",
+      "finding": {
+        "local": "prosthesis-type",
+        "display": "Prosthesis / attachment"
+      },
+      "valueGroup": "prosthesis",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No prosthesis"
+          }
+        },
+        {
+          "id": "healing-abutment",
+          "coding": {
+            "local": "healing-abutment",
+            "display": "Healing abutment"
+          }
+        },
+        {
+          "id": "locator",
+          "coding": {
+            "local": "locator",
+            "display": "Locator attachment"
+          }
+        },
+        {
+          "id": "locator-denture",
+          "coding": {
+            "local": "locator-denture",
+            "display": "Locator overdenture"
+          }
+        },
+        {
+          "id": "bar",
+          "coding": {
+            "local": "bar",
+            "display": "Bar attachment"
+          }
+        },
+        {
+          "id": "bar-denture",
+          "coding": {
+            "local": "bar-denture",
+            "display": "Bar overdenture"
+          }
+        },
+        {
+          "id": "removable-partial",
+          "coding": {
+            "local": "removable-partial",
+            "display": "Partial removable denture"
+          }
+        },
+        {
+          "id": "removable-full",
+          "coding": {
+            "local": "removable-full",
+            "display": "Full removable denture"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mobility",
+      "field": "mobility",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-mobility",
+        "display": "Tooth mobility"
+      },
+      "valueGroup": "mobility",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No mobility"
+          }
+        },
+        {
+          "id": "m1",
+          "coding": {
+            "local": "m1",
+            "display": "Mobility grade 1"
+          }
+        },
+        {
+          "id": "m2",
+          "coding": {
+            "local": "m2",
+            "display": "Mobility grade 2"
+          }
+        },
+        {
+          "id": "m3",
+          "coding": {
+            "local": "m3",
+            "display": "Mobility grade 3"
+          }
+        }
+      ],
+      "uiOptions": [
+        {
+          "value": "none",
+          "labelKey": "mobility.none"
+        },
+        {
+          "value": "m1",
+          "labelKey": "mobility.m1"
+        },
+        {
+          "value": "m2",
+          "labelKey": "mobility.m2"
+        },
+        {
+          "value": "m3",
+          "labelKey": "mobility.m3"
+        }
+      ]
+    },
+    {
+      "id": "caries",
+      "field": "caries",
+      "kind": "set",
+      "finding": {
+        "local": "caries",
+        "display": "Dental caries"
+      },
+      "valueGroup": "caries",
+      "values": [
+        {
+          "id": "caries-subcrown",
+          "coding": {
+            "local": "caries-subcrown",
+            "display": "Subcrown caries"
+          },
+          "svgLayer": "caries-subcrown"
+        },
+        {
+          "id": "caries-buccal",
+          "coding": {
+            "local": "caries-buccal",
+            "display": "Buccal caries"
+          },
+          "svgLayer": "caries-buccal"
+        },
+        {
+          "id": "caries-lingual",
+          "coding": {
+            "local": "caries-lingual",
+            "display": "Lingual caries"
+          },
+          "svgLayer": "caries-lingual"
+        },
+        {
+          "id": "caries-mesial",
+          "coding": {
+            "local": "caries-mesial",
+            "display": "Mesial caries"
+          },
+          "svgLayer": "caries-mesial"
+        },
+        {
+          "id": "caries-distal",
+          "coding": {
+            "local": "caries-distal",
+            "display": "Distal caries"
+          },
+          "svgLayer": "caries-distal"
+        },
+        {
+          "id": "caries-occlusal",
+          "coding": {
+            "local": "caries-occlusal",
+            "display": "Occlusal caries"
+          },
+          "svgLayer": "caries-occlusal"
+        }
+      ]
+    },
+    {
+      "id": "mods",
+      "field": "mods",
+      "kind": "set",
+      "finding": {
+        "local": "tooth-modifier",
+        "display": "Tooth modifier"
+      },
+      "valueGroup": "mods",
+      "values": [
+        {
+          "id": "inflammation",
+          "coding": {
+            "local": "inflammation",
+            "display": "Inflammation"
+          },
+          "svgLayer": "inflammation"
+        },
+        {
+          "id": "parodontal",
+          "coding": {
+            "local": "parodontal",
+            "display": "Periodontal involvement"
+          },
+          "svgLayer": "parodontal"
+        },
+        {
+          "id": "mobility",
+          "coding": {
+            "local": "mobility",
+            "display": "Mobility"
+          },
+          "svgLayer": "mobility"
+        }
+      ],
+      "uiOptions": [
+        {
+          "value": "parodontal",
+          "labelKey": "mods.parodontal"
+        },
+        {
+          "value": "inflammation",
+          "labelKey": "mods.periapicalInflammation"
+        }
+      ]
+    },
+    {
+      "id": "calculus",
+      "field": "calculus",
+      "kind": "boolean",
+      "finding": {
+        "local": "calculus",
+        "display": "Dental calculus"
+      },
+      "svgLayer": "calculus",
+      "gated": true
+    },
+    {
+      "id": "periapicalType",
+      "field": "periapicalType",
+      "kind": "enum",
+      "finding": {
+        "local": "periapical-lesion-type",
+        "display": "Periapical lesion type"
+      },
+      "valueGroup": "periapicalType",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No periapical lesion"
+          }
+        },
+        {
+          "id": "granuloma",
+          "coding": {
+            "local": "granuloma",
+            "display": "Periapical granuloma"
+          },
+          "svgLayer": "granuloma"
+        },
+        {
+          "id": "cyst",
+          "coding": {
+            "local": "cyst",
+            "display": "Radicular cyst"
+          },
+          "svgLayer": "cysta"
+        },
+        {
+          "id": "abscess",
+          "coding": {
+            "local": "abscess",
+            "display": "Periapical abscess"
+          },
+          "svgLayer": "abscess"
+        }
+      ],
+      "uiOptions": [
+        {
+          "value": "none",
+          "labelKey": "periapical.type.none"
+        },
+        {
+          "value": "granuloma",
+          "labelKey": "periapical.type.granuloma"
+        },
+        {
+          "value": "cyst",
+          "labelKey": "periapical.type.cyst"
+        }
+      ]
+    },
+    {
+      "id": "fillingMaterial",
+      "field": "fillingMaterial",
+      "kind": "restoration",
+      "finding": {
+        "local": "restoration",
+        "display": "Dental restoration"
+      },
+      "valueGroup": "fillingMaterial",
+      "skipValue": "none",
+      "surfacesField": "fillingSurfaces",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No filling"
+          }
+        },
+        {
+          "id": "amalgam",
+          "coding": {
+            "local": "amalgam",
+            "display": "Amalgam filling"
+          }
+        },
+        {
+          "id": "composite",
+          "coding": {
+            "local": "composite",
+            "display": "Composite filling"
+          }
+        },
+        {
+          "id": "gic",
+          "coding": {
+            "local": "gic",
+            "display": "Glass ionomer cement filling"
+          }
+        },
+        {
+          "id": "temporary",
+          "coding": {
+            "local": "temporary",
+            "display": "Temporary filling"
+          }
+        }
+      ]
+    },
+    {
+      "id": "endoResection",
+      "field": "endoResection",
+      "kind": "boolean",
+      "finding": {
+        "local": "apicoectomy",
+        "display": "Apicoectomy / root resection"
+      },
+      "svgLayer": "endo-resection",
+      "gated": true
+    },
+    {
+      "id": "fissureSealing",
+      "field": "fissureSealing",
+      "kind": "boolean",
+      "finding": {
+        "local": "fissure-sealing",
+        "display": "Fissure sealing"
+      },
+      "svgLayer": "fissure-sealing",
+      "gated": true
+    },
+    {
+      "id": "contactMesial",
+      "field": "contactMesial",
+      "kind": "boolean",
+      "finding": {
+        "local": "contact-mesial",
+        "display": "Mesial contact issue"
+      },
+      "svgLayer": "mesial-no-contact-point",
+      "gated": true
+    },
+    {
+      "id": "contactDistal",
+      "field": "contactDistal",
+      "kind": "boolean",
+      "finding": {
+        "local": "contact-distal",
+        "display": "Distal contact issue"
+      },
+      "svgLayer": "distal-no-contact-point",
+      "gated": true
+    },
+    {
+      "id": "brokenMesial",
+      "field": "brokenMesial",
+      "kind": "boolean",
+      "finding": {
+        "local": "broken-mesial",
+        "display": "Mesial fracture"
+      }
+    },
+    {
+      "id": "brokenIncisal",
+      "field": "brokenIncisal",
+      "kind": "boolean",
+      "finding": {
+        "local": "broken-incisal",
+        "display": "Incisal fracture"
+      }
+    },
+    {
+      "id": "brokenDistal",
+      "field": "brokenDistal",
+      "kind": "boolean",
+      "finding": {
+        "local": "broken-distal",
+        "display": "Distal fracture"
+      }
+    },
+    {
+      "id": "parapulpalPin",
+      "field": "parapulpalPin",
+      "kind": "boolean",
+      "finding": {
+        "local": "parapulpal-pin",
+        "display": "Parapulpal pin"
+      },
+      "svgLayer": "parapulpal-pin",
+      "gated": true
+    },
+    {
+      "id": "bridgePillar",
+      "field": "bridgePillar",
+      "kind": "boolean",
+      "finding": {
+        "local": "bridge-pillar",
+        "display": "Bridge abutment (pillar)"
+      }
+    },
+    {
+      "id": "extractionWound",
+      "field": "extractionWound",
+      "kind": "boolean",
+      "finding": {
+        "local": "extraction-wound",
+        "display": "Extraction wound"
+      }
+    },
+    {
+      "id": "extractionPlan",
+      "field": "extractionPlan",
+      "kind": "boolean",
+      "finding": {
+        "local": "extraction-planned",
+        "display": "Planned extraction"
+      },
+      "svgLayer": "extraction-plan",
+      "gated": true
+    },
+    {
+      "id": "crownReplace",
+      "field": "crownReplace",
+      "kind": "boolean",
+      "finding": {
+        "local": "crown-replace-planned",
+        "display": "Planned crown replacement"
+      },
+      "svgLayer": "crown-replace",
+      "gated": true
+    },
+    {
+      "id": "crownNeeded",
+      "field": "crownNeeded",
+      "kind": "boolean",
+      "finding": {
+        "local": "crown-needed",
+        "display": "Crown needed"
+      },
+      "svgLayer": "crown-needed",
+      "gated": true
+    },
+    {
+      "id": "missingClosed",
+      "field": "missingClosed",
+      "kind": "boolean",
+      "finding": {
+        "local": "missing-gap-closed",
+        "display": "Closed gap (missing tooth)"
+      },
+      "svgLayer": "missing-closed",
+      "gated": true
+    },
+    {
+      "id": "crownLeakage",
+      "field": "crownLeakage",
+      "kind": "boolean",
+      "finding": {
+        "local": "crown-leakage",
+        "display": "Crown marginal leakage"
+      },
+      "svgLayer": "crown-leakage",
+      "gated": true
+    },
+    {
+      "id": "pulpDx",
+      "field": "pulpDx",
+      "kind": "enum",
+      "finding": {
+        "local": "pulp-diagnosis",
+        "display": "Pulp diagnosis (AAE)"
+      },
+      "valueGroup": "pulpDx",
+      "skipValue": "normal",
+      "values": [
+        {
+          "id": "normal",
+          "coding": {
+            "local": "normal",
+            "display": "Normal pulp"
+          }
+        },
+        {
+          "id": "reversible-pulpitis",
+          "coding": {
+            "local": "reversible-pulpitis",
+            "display": "Reversible pulpitis"
+          }
+        },
+        {
+          "id": "irreversible-pulpitis",
+          "coding": {
+            "local": "irreversible-pulpitis",
+            "display": "Irreversible pulpitis"
+          }
+        },
+        {
+          "id": "necrosis",
+          "coding": {
+            "local": "necrosis",
+            "display": "Pulp necrosis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "pulpLatin",
+      "field": "pulpLatin",
+      "kind": "enum",
+      "finding": {
+        "local": "pulp-diagnosis-latin",
+        "display": "Pulp diagnosis (Latin, practical)"
+      },
+      "valueGroup": "pulpLatin",
+      "skipValue": "none",
+      "flag": "latinPulpDetail",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No Latin pulp subtype"
+          }
+        },
+        {
+          "id": "pulpa-sana",
+          "coding": {
+            "local": "pulpa-sana",
+            "display": "Pulpa sana"
+          }
+        },
+        {
+          "id": "hyperaemia-pulpae",
+          "coding": {
+            "local": "hyperaemia-pulpae",
+            "display": "Hyperaemia pulpae"
+          }
+        },
+        {
+          "id": "pulpitis-acuta-serosa",
+          "coding": {
+            "local": "pulpitis-acuta-serosa",
+            "display": "Pulpitis acuta serosa"
+          }
+        },
+        {
+          "id": "pulpitis-acuta-purulenta",
+          "coding": {
+            "local": "pulpitis-acuta-purulenta",
+            "display": "Pulpitis acuta purulenta"
+          }
+        },
+        {
+          "id": "pulpitis-chronica-clausa",
+          "coding": {
+            "local": "pulpitis-chronica-clausa",
+            "display": "Pulpitis chronica clausa"
+          }
+        },
+        {
+          "id": "pulpitis-chronica-ulcerosa",
+          "coding": {
+            "local": "pulpitis-chronica-ulcerosa",
+            "display": "Pulpitis chronica ulcerosa (aperta)"
+          }
+        },
+        {
+          "id": "pulpitis-chronica-hyperplastica",
+          "coding": {
+            "local": "pulpitis-chronica-hyperplastica",
+            "display": "Pulpitis chronica hyperplastica (pulpa-polyp)"
+          }
+        },
+        {
+          "id": "necrosis-pulpae",
+          "coding": {
+            "local": "necrosis-pulpae",
+            "display": "Necrosis pulpae"
+          }
+        },
+        {
+          "id": "gangraena-pulpae",
+          "coding": {
+            "local": "gangraena-pulpae",
+            "display": "Gangraena pulpae"
+          }
+        }
+      ]
+    },
+    {
+      "id": "apicalDx",
+      "field": "apicalDx",
+      "kind": "enum",
+      "finding": {
+        "local": "apical-diagnosis",
+        "display": "Apical diagnosis (AAE)"
+      },
+      "valueGroup": "apicalDx",
+      "skipValue": "normal",
+      "values": [
+        {
+          "id": "normal",
+          "coding": {
+            "local": "normal",
+            "display": "No apical pathology"
+          }
+        },
+        {
+          "id": "symptomatic-apical-periodontitis",
+          "coding": {
+            "local": "symptomatic-apical-periodontitis",
+            "display": "Symptomatic apical periodontitis"
+          }
+        },
+        {
+          "id": "asymptomatic-apical-periodontitis",
+          "coding": {
+            "local": "asymptomatic-apical-periodontitis",
+            "display": "Asymptomatic apical periodontitis"
+          }
+        },
+        {
+          "id": "acute-apical-abscess",
+          "coding": {
+            "local": "acute-apical-abscess",
+            "display": "Acute apical abscess"
+          }
+        },
+        {
+          "id": "chronic-apical-abscess",
+          "coding": {
+            "local": "chronic-apical-abscess",
+            "display": "Chronic apical abscess"
+          }
+        },
+        {
+          "id": "condensing-osteitis",
+          "coding": {
+            "local": "condensing-osteitis",
+            "display": "Condensing osteitis"
+          }
+        }
+      ]
+    },
+    {
+      "id": "resorptionType",
+      "field": "resorptionType",
+      "kind": "enum",
+      "finding": {
+        "local": "root-resorption-type",
+        "display": "Root resorption type"
+      },
+      "valueGroup": "resorptionType",
+      "skipValue": "none",
+      "svgLayer": "endo-resorption",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No root resorption"
+          }
+        },
+        {
+          "id": "internal",
+          "coding": {
+            "local": "internal",
+            "display": "Internal root resorption"
+          }
+        },
+        {
+          "id": "external-cervical",
+          "coding": {
+            "local": "external-cervical",
+            "display": "External cervical root resorption"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wearEdge",
+      "field": "wearEdge",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-wear-edge",
+        "display": "Incisal/occlusal wear"
+      },
+      "valueGroup": "wearEdge",
+      "skipValue": "none",
+      "svgLayer": "tooth-bruxism-wear",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No incisal/occlusal wear"
+          }
+        },
+        {
+          "id": "attrition",
+          "coding": {
+            "local": "attrition",
+            "display": "Attrition (tooth-to-tooth wear)"
+          }
+        },
+        {
+          "id": "erosion",
+          "coding": {
+            "local": "erosion",
+            "display": "Erosion (chemical/acid wear)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wearCervical",
+      "field": "wearCervical",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-wear-cervical",
+        "display": "Cervical wear"
+      },
+      "valueGroup": "wearCervical",
+      "skipValue": "none",
+      "svgLayer": "tooth-bruxism-neck-wear",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No cervical wear"
+          }
+        },
+        {
+          "id": "abrasion",
+          "coding": {
+            "local": "abrasion",
+            "display": "Abrasion (mechanical cervical wear)"
+          }
+        },
+        {
+          "id": "abfraction",
+          "coding": {
+            "local": "abfraction",
+            "display": "Abfraction (cervical stress lesion)"
+          }
+        },
+        {
+          "id": "erosion",
+          "coding": {
+            "local": "erosion",
+            "display": "Erosion (chemical/acid wear)"
+          }
+        }
+      ]
+    },
+    {
+      "id": "discoloration",
+      "field": "discoloration",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-discoloration",
+        "display": "Tooth discoloration"
+      },
+      "valueGroup": "discoloration",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No discoloration"
+          }
+        },
+        {
+          "id": "tetracycline",
+          "coding": {
+            "local": "tetracycline",
+            "display": "Tetracycline staining"
+          }
+        },
+        {
+          "id": "fluorosis",
+          "coding": {
+            "local": "fluorosis",
+            "display": "Dental fluorosis"
+          }
+        },
+        {
+          "id": "nonvital",
+          "coding": {
+            "local": "nonvital",
+            "display": "Non-vital (pulp-death) darkening"
+          }
+        },
+        {
+          "id": "extrinsic",
+          "coding": {
+            "local": "extrinsic",
+            "display": "Extrinsic staining"
+          }
+        },
+        {
+          "id": "other",
+          "coding": {
+            "local": "other",
+            "display": "Other / unknown discoloration"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orthoAppliance",
+      "field": "orthoAppliance",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-ortho-appliance",
+        "display": "Orthodontic appliance"
+      },
+      "valueGroup": "orthoAppliance",
+      "skipValue": "none",
+      "svgLayer": "ortho-bracket",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No orthodontic appliance"
+          }
+        },
+        {
+          "id": "bracket",
+          "coding": {
+            "local": "bracket",
+            "display": "Fixed bracket"
+          }
+        },
+        {
+          "id": "band",
+          "coding": {
+            "local": "band",
+            "display": "Orthodontic band"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orthoDrift",
+      "field": "orthoDrift",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-ortho-drift",
+        "display": "Orthodontic drift"
+      },
+      "valueGroup": "orthoDrift",
+      "skipValue": "none",
+      "svgLayer": "arrow-mesial",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No drift"
+          }
+        },
+        {
+          "id": "mesial",
+          "coding": {
+            "local": "mesial",
+            "display": "Mesial drift"
+          }
+        },
+        {
+          "id": "distal",
+          "coding": {
+            "local": "distal",
+            "display": "Distal drift"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orthoVertical",
+      "field": "orthoVertical",
+      "kind": "enum",
+      "finding": {
+        "local": "tooth-ortho-vertical",
+        "display": "Vertical malposition"
+      },
+      "valueGroup": "orthoVertical",
+      "skipValue": "none",
+      "svgLayer": "arrow-up",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No vertical malposition"
+          }
+        },
+        {
+          "id": "extrusion",
+          "coding": {
+            "local": "extrusion",
+            "display": "Extrusion"
+          }
+        },
+        {
+          "id": "intrusion",
+          "coding": {
+            "local": "intrusion",
+            "display": "Intrusion"
+          }
+        }
+      ]
+    },
+    {
+      "id": "orthoRotation",
+      "field": "orthoRotation",
+      "kind": "boolean",
+      "finding": {
+        "local": "tooth-ortho-rotation",
+        "display": "Tooth rotation"
+      }
+    },
+    {
+      "id": "rootCaries",
+      "field": "rootCaries",
+      "kind": "enum",
+      "finding": {
+        "local": "root-caries",
+        "display": "Root caries"
+      },
+      "valueGroup": "rootCaries",
+      "skipValue": "none",
+      "svgLayer": "caries-root",
+      "gated": true,
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No root caries"
+          }
+        },
+        {
+          "id": "active",
+          "coding": {
+            "local": "active",
+            "display": "Active root caries"
+          }
+        },
+        {
+          "id": "arrested",
+          "coding": {
+            "local": "arrested",
+            "display": "Arrested root caries"
+          }
+        },
+        {
+          "id": "active-cavitated",
+          "coding": {
+            "local": "active-cavitated",
+            "display": "Active cavitated root caries"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cejVisibility",
+      "field": "cejVisibility",
+      "kind": "enum",
+      "finding": {
+        "local": "cej-visibility",
+        "display": "CEJ visibility"
+      },
+      "valueGroup": "cejVisibility",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "CEJ visibility not assessed"
+          }
+        },
+        {
+          "id": "detectable",
+          "coding": {
+            "local": "detectable",
+            "display": "CEJ detectable"
+          }
+        },
+        {
+          "id": "not-detectable",
+          "coding": {
+            "local": "not-detectable",
+            "display": "CEJ not detectable"
+          }
+        }
+      ]
+    },
+    {
+      "id": "rootConcavity",
+      "field": "rootConcavity",
+      "kind": "enum",
+      "finding": {
+        "local": "root-concavity",
+        "display": "Root concavity"
+      },
+      "valueGroup": "rootConcavity",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No root concavity"
+          }
+        },
+        {
+          "id": "mild",
+          "coding": {
+            "local": "mild",
+            "display": "Mild root concavity"
+          }
+        },
+        {
+          "id": "deep",
+          "coding": {
+            "local": "deep",
+            "display": "Deep root concavity"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gingivalThickness",
+      "field": "gingivalThickness",
+      "kind": "enum",
+      "finding": {
+        "local": "gingival-thickness",
+        "display": "Gingival thickness"
+      },
+      "valueGroup": "gingivalThickness",
+      "skipValue": "unknown",
+      "values": [
+        {
+          "id": "unknown",
+          "coding": {
+            "local": "unknown",
+            "display": "Gingival thickness not assessed"
+          }
+        },
+        {
+          "id": "thin",
+          "coding": {
+            "local": "thin",
+            "display": "Thin gingival phenotype"
+          }
+        },
+        {
+          "id": "medium",
+          "coding": {
+            "local": "medium",
+            "display": "Medium gingival phenotype"
+          }
+        },
+        {
+          "id": "thick",
+          "coding": {
+            "local": "thick",
+            "display": "Thick gingival phenotype"
+          }
+        }
+      ]
+    },
+    {
+      "id": "millerClass",
+      "field": "millerClass",
+      "kind": "enum",
+      "finding": {
+        "local": "miller-recession-class",
+        "display": "Miller recession class"
+      },
+      "valueGroup": "millerClass",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "No recession class assigned"
+          }
+        },
+        {
+          "id": "i",
+          "coding": {
+            "local": "i",
+            "display": "Miller Class I"
+          }
+        },
+        {
+          "id": "ii",
+          "coding": {
+            "local": "ii",
+            "display": "Miller Class II"
+          }
+        },
+        {
+          "id": "iii",
+          "coding": {
+            "local": "iii",
+            "display": "Miller Class III"
+          }
+        },
+        {
+          "id": "iv",
+          "coding": {
+            "local": "iv",
+            "display": "Miller Class IV"
+          }
+        }
+      ]
+    },
+    {
+      "id": "periImplant",
+      "field": "periImplant",
+      "kind": "enum",
+      "finding": {
+        "local": "peri-implant-status",
+        "display": "Peri-implant status"
+      },
+      "valueGroup": "periImplant",
+      "skipValue": "none",
+      "values": [
+        {
+          "id": "none",
+          "coding": {
+            "local": "none",
+            "display": "Peri-implant health"
+          }
+        },
+        {
+          "id": "mucositis",
+          "coding": {
+            "local": "mucositis",
+            "display": "Peri-implant mucositis"
+          }
+        },
+        {
+          "id": "peri-implantitis-mild",
+          "coding": {
+            "local": "peri-implantitis-mild",
+            "display": "Peri-implantitis, mild bone loss"
+          }
+        },
+        {
+          "id": "peri-implantitis-moderate",
+          "coding": {
+            "local": "peri-implantitis-moderate",
+            "display": "Peri-implantitis, moderate bone loss"
+          }
+        },
+        {
+          "id": "peri-implantitis-severe",
+          "coding": {
+            "local": "peri-implantitis-severe",
+            "display": "Peri-implantitis, severe bone loss"
+          }
+        }
+      ]
+    }
+  ]
+}

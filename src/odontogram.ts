@@ -96,7 +96,7 @@ export type { ChartMode };
 export {
   PERIO_SITES, TOOTH_LEVEL_DX_KEYS, VALID_APICAL_DX, VALID_CARIES, VALID_CARIES_SEVERITY, VALID_CARS, VALID_CEJ_VISIBILITY, VALID_DISCOLORATION, VALID_DX_OVERRIDE_VALUE, VALID_ENDO, VALID_FILLING_DEFECT, VALID_FILLING_DEFECT_SET, VALID_FILLING_MATERIAL, VALID_FILLING_SURFACES, VALID_FURCATION_ENTRANCE, VALID_FURCATION_GRADE, VALID_GINGIVAL_THICKNESS, VALID_MILLER_CLASS, VALID_MOBILITY, VALID_MODS, VALID_ORTHO_APPLIANCE, VALID_ORTHO_DRIFT, VALID_ORTHO_VERTICAL, VALID_PERIAPICAL_TYPE, VALID_PERI_IMPLANT, VALID_PLAQUE_SURFACE, VALID_PROSTHESIS, VALID_PULP_DX, VALID_PULP_LATIN, VALID_RADIOGRAPHIC_DEPTH, VALID_RESORPTION_TYPE, VALID_RESTORATION_MATERIAL, VALID_RESTORATION_TYPE, VALID_ROOT_CARIES, VALID_ROOT_CONCAVITY, VALID_TOOTH_SELECTION, VALID_TOOTH_SUBSTRATE, VALID_WEAR_CERVICAL, VALID_WEAR_EDGE, furcationEntrances, threeLevelToIcdas,
 } from "./state/payload";
-import { PERIO_SITES, TOOTH_LEVEL_DX_KEYS, VALID_DX_OVERRIDE_VALUE, VALID_MOBILITY, VALID_PERI_IMPLANT, VALID_PLAQUE_SURFACE, VALID_ROOT_CARIES, defaultState, hydrateState, isLegacyPayloadVersion, isToothPresent, serializeState, setPluginIdsProvider } from "./state/payload";
+import { PAYLOAD_VERSION, PERIO_SITES, TOOTH_LEVEL_DX_KEYS, VALID_DX_OVERRIDE_VALUE, VALID_MOBILITY, VALID_PERI_IMPLANT, VALID_PLAQUE_SURFACE, VALID_ROOT_CARIES, defaultState, hydrateState, isLegacyPayloadVersion, isToothPresent, serializeState, setPluginIdsProvider } from "./state/payload";
 // Re-exported so the public API surface is unchanged by the extraction.
 export { TEMPLATES, TOOTH_TEMPLATE };
 export { CLASSIC_CEJ_Y, CLASSIC_IMPLANT_CEJ_Y, CLASSIC_MILKTOOTH_CEJ_Y } from "./anatomy/profiles";
@@ -5736,7 +5736,7 @@ function collectExportPayload(){
   const planTeeth = planInitialized ? collectTeeth(charts.plan) : null;
   const planDiffers = planTeeth !== null && JSON.stringify(planTeeth) !== JSON.stringify(statusTeeth);
   return {
-    version: "2.22",
+    version: PAYLOAD_VERSION,
     globals: collectGlobals(),
     teeth: statusTeeth,
     ...(caseMetaIsEmpty(caseMeta) ? {} : { case: serializeCaseMeta(caseMeta) }),
@@ -5766,7 +5766,7 @@ export function getStatusChart(): Any {
  */
 export function getPlanChart(): Any {
   return {
-    version: "2.22",
+    version: PAYLOAD_VERSION,
     globals: collectGlobals(),
     teeth: collectTeeth(charts.plan),
     ...(caseMetaIsEmpty(caseMeta) ? {} : { case: serializeCaseMeta(caseMeta) }),

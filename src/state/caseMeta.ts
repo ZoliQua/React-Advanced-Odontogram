@@ -72,6 +72,22 @@ function defaultCaseMeta(): CaseMeta {
     caseConditions: new Map() };
 }
 export let caseMeta: CaseMeta = defaultCaseMeta();
+/**
+ * Inclusive `[min, max]` for every numeric caseMeta field. Each bound was
+ * previously written twice — once in the setter, once in `hydrateCaseMeta` —
+ * and the published payload schema (`spec/payload.schema.json`) would have been
+ * a third copy. `hba1c` is the one non-integer field: it is rounded to one
+ * decimal rather than to a whole number, so it does not go through
+ * `clampInt`/`setNumField`.
+ */
+export const CASE_META_RANGES = {
+  age: [0, 120],
+  cigarettesPerDay: [0, 99],
+  toothLossPerio: [0, 32],
+  maxRblPercent: [0, 100],
+  hba1c: [3, 20],
+} as const satisfies Record<string, readonly [number, number]>;
+
 const VALID_SMOKING = new Set(["unknown", "never", "former", "current"]);
 const VALID_DIABETES = new Set(["unknown", "none", "present"]);
 /** Valid enum values for the four classification override axes — mirrors
@@ -88,6 +104,12 @@ function clampInt(v: unknown, lo: number, hi: number): number | null {
   if(!Number.isFinite(n)) return null;
   return Math.max(lo, Math.min(hi, Math.round(n)));
 }
+/** Round an HbA1c% to one decimal inside its clinical range. Shared by the
+ *  setter and `hydrateCaseMeta`, which rounded it identically side by side. */
+function clampHba1c(n: number): number {
+  const [lo, hi] = CASE_META_RANGES.hba1c;
+  return Math.max(lo, Math.min(hi, Math.round(n * 10) / 10));
+}
 function setNumField(cur: number | null, v: unknown, lo: number, hi: number): number | null {
   // non-finite (bad keystroke) is a no-op: keep current; explicit null clears.
   if(v === null) return null;
@@ -97,16 +119,16 @@ function setNumField(cur: number | null, v: unknown, lo: number, hi: number): nu
 /** Current shared case-level metadata (age/smoking/diabetes/HbA1c/perio
  *  summary stats). Not part of the status/plan dual-state — chart-independent. */
 export function getCaseMeta(): CaseMeta { return { ...caseMeta }; }
-export function setCaseAge(v: number | null): void { const n = setNumField(caseMeta.age, v, 0, 120); if(n !== caseMeta.age){ caseMeta.age = n; notifyStateChange(); } }
-export function setCigarettesPerDay(v: number | null): void { const n = setNumField(caseMeta.cigarettesPerDay, v, 0, 99); if(n !== caseMeta.cigarettesPerDay){ caseMeta.cigarettesPerDay = n; notifyStateChange(); } }
-export function setToothLossPerio(v: number | null): void { const n = setNumField(caseMeta.toothLossPerio, v, 0, 32); if(n !== caseMeta.toothLossPerio){ caseMeta.toothLossPerio = n; notifyStateChange(); } }
-export function setMaxRblPercent(v: number | null): void { const n = setNumField(caseMeta.maxRblPercent, v, 0, 100); if(n !== caseMeta.maxRblPercent){ caseMeta.maxRblPercent = n; notifyStateChange(); } }
+export function setCaseAge(v: number | null): void { const n = setNumField(caseMeta.age, v, ...CASE_META_RANGES.age); if(n !== caseMeta.age){ caseMeta.age = n; notifyStateChange(); } }
+export function setCigarettesPerDay(v: number | null): void { const n = setNumField(caseMeta.cigarettesPerDay, v, ...CASE_META_RANGES.cigarettesPerDay); if(n !== caseMeta.cigarettesPerDay){ caseMeta.cigarettesPerDay = n; notifyStateChange(); } }
+export function setToothLossPerio(v: number | null): void { const n = setNumField(caseMeta.toothLossPerio, v, ...CASE_META_RANGES.toothLossPerio); if(n !== caseMeta.toothLossPerio){ caseMeta.toothLossPerio = n; notifyStateChange(); } }
+export function setMaxRblPercent(v: number | null): void { const n = setNumField(caseMeta.maxRblPercent, v, ...CASE_META_RANGES.maxRblPercent); if(n !== caseMeta.maxRblPercent){ caseMeta.maxRblPercent = n; notifyStateChange(); } }
 export function setHba1c(v: number | null): void {
   // one-decimal % in 3.0–20.0; non-finite no-op, null clears.
   if(v === null){ if(caseMeta.hba1c !== null){ caseMeta.hba1c = null; notifyStateChange(); } return; }
   const n = Number(v);
   if(!Number.isFinite(n)) return;
-  const clamped = Math.max(3, Math.min(20, Math.round(n * 10) / 10));
+  const clamped = clampHba1c(n);
   if(clamped !== caseMeta.hba1c){ caseMeta.hba1c = clamped; notifyStateChange(); }
 }
 export function setSmokingStatus(v: string): void { if(VALID_SMOKING.has(v) && v !== caseMeta.smokingStatus){ caseMeta.smokingStatus = v as CaseMeta["smokingStatus"]; notifyStateChange(); } }
@@ -209,13 +231,13 @@ export function serializeCaseMeta(c: CaseMeta): Record<string, unknown> {
 export function hydrateCaseMeta(raw: Any): void {
   caseMeta = defaultCaseMeta();
   if(!raw || typeof raw !== "object") return;
-  caseMeta.age = clampInt(raw.age, 0, 120);
+  caseMeta.age = clampInt(raw.age, ...CASE_META_RANGES.age);
   if(VALID_SMOKING.has(raw.smokingStatus)) caseMeta.smokingStatus = raw.smokingStatus;
-  caseMeta.cigarettesPerDay = clampInt(raw.cigarettesPerDay, 0, 99);
+  caseMeta.cigarettesPerDay = clampInt(raw.cigarettesPerDay, ...CASE_META_RANGES.cigarettesPerDay);
   if(VALID_DIABETES.has(raw.diabetesStatus)) caseMeta.diabetesStatus = raw.diabetesStatus;
-  { const n = Number(raw.hba1c); caseMeta.hba1c = Number.isFinite(n) ? Math.max(3, Math.min(20, Math.round(n * 10) / 10)) : null; }
-  caseMeta.toothLossPerio = clampInt(raw.toothLossPerio, 0, 32);
-  caseMeta.maxRblPercent = clampInt(raw.maxRblPercent, 0, 100);
+  { const n = Number(raw.hba1c); caseMeta.hba1c = Number.isFinite(n) ? clampHba1c(n) : null; }
+  caseMeta.toothLossPerio = clampInt(raw.toothLossPerio, ...CASE_META_RANGES.toothLossPerio);
+  caseMeta.maxRblPercent = clampInt(raw.maxRblPercent, ...CASE_META_RANGES.maxRblPercent);
   caseMeta.diagnosisOverride = VALID_DIAGNOSIS.has(raw.diagnosisOverride) ? raw.diagnosisOverride : null;
   caseMeta.stageOverride = VALID_STAGE.has(raw.stageOverride) ? raw.stageOverride : null;
   caseMeta.gradeOverride = VALID_GRADE.has(raw.gradeOverride) ? raw.gradeOverride : null;

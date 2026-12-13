@@ -116,6 +116,7 @@ Each tooth has:
 - `npm run test:e2e` — browser tests (Playwright, `e2e/`) against the production demo build: real CSS layout, chunk loading, RTL. Geometric/structural assertions only, never pixel snapshots (they differ between macOS and the Linux CI runner). First run needs `npx playwright install chromium`
 - `npx tsc -b --noEmit` — type check only
 - `npm run spec:axes` — regenerate the published clinical-axis spec (`spec/axes.json`). GENERATED from `src/registry/axes.ts`; never hand-edit it, and never restate the payload version there — `src/__tests__/spec-axes.test.ts` fails on drift the same way the FHIR artifacts' freshness test does
+- `npm run spec:payload` — regenerate the published payload JSON Schema (`spec/payload.schema.json`). GENERATED from `src/state/payload.ts` + `src/registry/axes.ts`; never hand-edit it. `src/__tests__/spec-payload-schema.test.ts` compiles it with `ajv` in strict mode, validates real `getStatusChart()`/`getPlanChart()` exports against it, and asserts its per-tooth property list equals `Object.keys(serializeState(...))` — so a new payload field fails the suite by name instead of quietly shipping an incomplete contract
 - `python3 tools/toothgen/build.py` — regenerate the measured tooth set (stdlib only, writes `src/assets/teeth-svgs/measured/`). Then `python3 tools/toothgen/verify.py` (clinical/overlay registration, and that every template's width is a column the measured grid in `src/index.css` actually has), `python3 tools/toothgen/check_roundtrip.py` (path fidelity) and `python3 -m pytest tools/toothgen` from the engine root
 
 ## Published contract (`spec/`)
@@ -140,6 +141,29 @@ Each tooth has:
   and `uiOptions[].when` are functions; the spec records only that a gate exists
   (`gated`, `conditional`). A consumer must treat a gated axis's absence from a
   tooth record as ambiguous — "not charted" OR "did not apply to this tooth".
+- `spec/payload.schema.json` — the chart DOCUMENT (JSON Schema 2020-12), the
+  other half of the contract: `axes.json` says what the vocabulary is,
+  this says what the document carrying it looks like. 61 per-tooth properties,
+  15 case-level ones, built by `buildPayloadSchema()` (`src/spec/payloadSchema.ts`).
+- It is a **producer** contract, and the asymmetry is deliberate: a document the
+  engine exported validates, and a document that validates can be imported — but
+  a document the engine can import does NOT necessarily validate.
+  `hydrateState` is far more tolerant (missing keys, retired payload-1.x field
+  names, out-of-range numbers, all coerced or dropped), so a legacy payload is
+  rejected on purpose. Its migration-only fields are not part of the current
+  document, and listing them would make the schema describe a shape the engine
+  never writes.
+- Every vocabulary and every bound in it is READ from the module that enforces
+  it at runtime — the axis registry, the `VALID_*` sets, `PERIO_RANGES`,
+  `CASE_META_RANGES` — never retyped. `VALID_ICDAS`/`PERIO_RANGES` were promoted
+  to exports and `CASE_META_RANGES` introduced for exactly this reason; the case
+  ranges had until then been written twice each (setter + `hydrateCaseMeta`), and
+  the schema would have been a third copy.
+- `ajv` is a devDependency for one purpose: validating this schema. A
+  hand-rolled checker could test documents but not the SCHEMA — strict mode is
+  what catches an unknown keyword, an unresolvable `$ref` or an ignored
+  constraint, i.e. a schema that silently validates nothing. It never reaches
+  `dependencies`, so the published package is unaffected.
 
 ## Conventions
 - Tooth IDs use FDI notation (11-48) as internal keys

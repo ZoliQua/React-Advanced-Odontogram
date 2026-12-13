@@ -30,7 +30,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   counting findings across a mouth on the former assumption would be wrong.
 
   This is the first half of a payload contract that has been an open item since issue #36. The JSON Schema for the document itself is the
-  second half, and is not in this change.
+  second half, below.
+
+- **`spec/payload.schema.json` — the chart document, published as JSON Schema 2020-12.** The second half of the same contract:
+  `axes.json` says what the clinical vocabulary is, this says what the document carrying it looks like. 61 per-tooth properties, 15
+  case-level ones, the six probing sites, the five restorable surfaces, the FDI key rule, and every clinical bound — built by
+  `buildPayloadSchema()` (`src/spec/payloadSchema.ts`) and published by `npm run spec:payload`. A repo artifact, not an npm one, like
+  `fhir/` and `axes.json`; `files` is unchanged.
+
+  **It is a PRODUCER contract, and the asymmetry is deliberate.** A document the engine exported validates, and a document that
+  validates can be imported — but a document the engine can *import* does not necessarily validate. `hydrateState` is far more
+  tolerant: it accepts missing keys, retired payload-1.x field names (`crownMaterial`, `bridgeUnit`, `pulpInflam`, `cariesDepths`, …)
+  and out-of-range numbers, coercing or dropping each. A legacy payload is therefore rejected on purpose — those fields are migration
+  inputs, not part of the current document, and listing them would make the schema describe a shape the engine never writes. The schema
+  says this about itself, so a consumer cannot mistake which direction it holds in.
+
+  Every vocabulary and every bound is READ from the module that enforces it at runtime, never retyped: the axis registry, the `VALID_*`
+  sets, `PERIO_RANGES`, `CASE_META_RANGES`. So the published schema cannot state a rule the engine does not apply.
+
+  `src/__tests__/spec-payload-schema.test.ts` (24 tests) guards it in four ways. Freshness, as for every generated artifact here.
+  Well-formedness, by compiling it with `ajv` in STRICT mode — the one check a hand-rolled validator could not give, since strict mode
+  is what rejects an unknown keyword, an unresolvable `$ref` or an ignored constraint, i.e. a schema that silently validates nothing.
+  Acceptance, against REAL `getStatusChart()`/`getPlanChart()` exports — blank, charted across every axis group, with a case block, with
+  a diverged plan — never against a document written to match the schema, which would prove nothing. And rejection, field by field:
+  every `enum`, bound and closed object is a claim that can be silently wrong in the permissive direction, so the suite asserts a 16 mm
+  pocket, an ICDAS 0, a `pi` grade of 0, a 5th-quadrant tooth key, a two-decimal HbA1c and a retired legacy field are each turned down.
+
+  The load-bearing assertion is that the schema's per-tooth property list equals `Object.keys(serializeState(…))`, order included: a
+  field added to the payload and forgotten in the schema fails the suite BY NAME. Mutation-probed — dropping one axis from the schema
+  fails exactly five tests (freshness, the drift guard, registry faithfulness, and the two acceptance tests that chart it); adding a
+  field to `serializeState` and not to the schema fails seven, every acceptance test included.
 
 ### Changed
 
@@ -40,6 +69,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
   Internal: the constant is not re-exported from the package entry, so the frozen API-surface golden is byte-identical. Serialized output
   is unchanged, which the untouched roundtrip and FHIR goldens confirm.
+
+- **The numeric case-metadata ranges are now one table, `CASE_META_RANGES` (`src/state/caseMeta.ts`).** Each of the five bounds
+  (age, cigarettes/day, teeth lost to periodontitis, max RBL%, HbA1c) was written twice — once in its setter, once in
+  `hydrateCaseMeta` — and the published schema would have been a third copy. The HbA1c one-decimal rounding, also duplicated between
+  those two call sites, is now `clampHba1c()`. Behaviour is unchanged; the clamping tests pass untouched.
+
+- **`VALID_ICDAS` and `PERIO_RANGES` (`src/state/payload.ts`) are exported.** Both were module-private, so the payload schema would
+  have had to restate the ICDAS code set and the pd/gm clinical ranges. Neither is re-exported from the package entry, so the frozen
+  API-surface golden stays byte-identical.
+
+- `ajv` added as a **devDependency** (test-only, for the schema above). It never reaches `dependencies`, and `files` is unchanged, so
+  the published package and its install footprint are untouched. The lockfile's own stale `version` field (`2.8.0`) is corrected to
+  `2.9.1` in the same refresh.
 
 ## [2.9.1] - 2026-12-11
 

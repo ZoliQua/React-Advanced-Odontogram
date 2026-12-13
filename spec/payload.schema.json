@@ -1,0 +1,1557 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ZoliQua/React-Advanced-Odontogram/spec/payload.schema.json",
+  "title": "React Advanced Odontogram — chart payload",
+  "description": "The JSON document `exportStatus()` writes and `importStatus()` reads. Generated from payload version 2.22. Companion to spec/axes.json, which publishes the clinical vocabulary this document carries.",
+  "$comment": "GENERATED from src/state/payload.ts and src/registry/axes.ts by `npm run spec:payload` — do not edit by hand; src/__tests__/spec-payload-schema.test.ts fails if this file drifts from the engine. A PRODUCER contract: it describes what the engine writes. The importer is more tolerant — it accepts missing keys, retired payload-1.x field names and out-of-range numbers, coercing each — so a document the engine can import does not necessarily validate here. A pre-2.0 payload is rejected on purpose: its migration-only fields are not part of the current document.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Payload version. The engine currently writes \"2.22\". Do NOT compare it for equality: every version from 1.4 up is importable, and the only comparison the engine itself makes is \"older than 2.3\" (see `isLegacyPayloadVersion`)."
+    },
+    "globals": {
+      "type": "object",
+      "title": "Chart-wide flags",
+      "description": "Whole-chart display flags and the edentulous marker. Session/app-level, shared by both charts — not owned by either.",
+      "properties": {
+        "wisdomVisible": {
+          "type": "boolean",
+          "description": "Third molars shown."
+        },
+        "showBase": {
+          "type": "boolean",
+          "description": "Bone/gum base layer shown."
+        },
+        "occlusalVisible": {
+          "type": "boolean",
+          "description": "Occlusal-view tiles shown."
+        },
+        "showHealthyPulp": {
+          "type": "boolean",
+          "description": "Healthy-pulp layer shown."
+        },
+        "edentulous": {
+          "type": "boolean",
+          "description": "Whole arch charted as edentulous."
+        }
+      },
+      "additionalProperties": false
+    },
+    "teeth": {
+      "type": "object",
+      "title": "Status chart",
+      "description": "The recorded current state, keyed by FDI tooth number. The primary chart: an export is always status-primary, even while the plan chart is on screen.",
+      "propertyNames": {
+        "pattern": "^[1-4][1-8]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/tooth"
+      }
+    },
+    "case": {
+      "$ref": "#/$defs/case"
+    },
+    "plan": {
+      "type": "object",
+      "title": "Treatment-plan chart",
+      "description": "The planned state, same shape as `teeth`. Written only when the plan chart has been initialized AND differs from status, so a status-only case is unaffected by its existence.",
+      "propertyNames": {
+        "pattern": "^[1-4][1-8]$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/tooth"
+      }
+    }
+  },
+  "required": [
+    "version",
+    "globals",
+    "teeth"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "tooth": {
+      "type": "object",
+      "title": "Tooth record",
+      "description": "One tooth's findings. The engine writes all 46 unconditional keys on export; the 15 omit-when-empty keys appear only when charted.",
+      "$comment": "No key is `required`. An export carries the unconditional keys, but a payload produced by `parseFhirBundle()` carries only what the bundle expressed, and every reader must default an absent key the way `hydrateState` does. Absence NEVER means zero: for every graded, per-site or per-surface axis it means NOT CHARTED.",
+      "properties": {
+        "toothSelection": {
+          "type": "string",
+          "enum": [
+            "none",
+            "tooth-base",
+            "milktooth",
+            "implant",
+            "tooth-under-gum",
+            "no-tooth-after-extraction"
+          ],
+          "description": "Tooth status. Axis \"toothSelection\" in spec/axes.json; \"tooth-base\" means nothing charted on this axis."
+        },
+        "pulpDx": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "reversible-pulpitis",
+            "irreversible-pulpitis",
+            "necrosis"
+          ],
+          "description": "Pulp diagnosis (AAE). Axis \"pulpDx\" in spec/axes.json; \"normal\" means nothing charted on this axis."
+        },
+        "pulpLatin": {
+          "type": "string",
+          "enum": [
+            "none",
+            "pulpa-sana",
+            "hyperaemia-pulpae",
+            "pulpitis-acuta-serosa",
+            "pulpitis-acuta-purulenta",
+            "pulpitis-chronica-clausa",
+            "pulpitis-chronica-ulcerosa",
+            "pulpitis-chronica-hyperplastica",
+            "necrosis-pulpae",
+            "gangraena-pulpae"
+          ],
+          "description": "Pulp diagnosis (Latin, practical). Axis \"pulpLatin\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "apicalDx": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "symptomatic-apical-periodontitis",
+            "asymptomatic-apical-periodontitis",
+            "acute-apical-abscess",
+            "chronic-apical-abscess",
+            "condensing-osteitis"
+          ],
+          "description": "Apical diagnosis (AAE). Axis \"apicalDx\" in spec/axes.json; \"normal\" means nothing charted on this axis."
+        },
+        "endoResection": {
+          "type": "boolean",
+          "description": "Apicoectomy / root resection. Axis \"endoResection\" in spec/axes.json."
+        },
+        "resorptionType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "internal",
+            "external-cervical"
+          ],
+          "description": "Root resorption type. Axis \"resorptionType\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "periImplant": {
+          "type": "string",
+          "enum": [
+            "none",
+            "mucositis",
+            "peri-implantitis-mild",
+            "peri-implantitis-moderate",
+            "peri-implantitis-severe"
+          ],
+          "description": "Peri-implant status. Axis \"periImplant\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "mods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "inflammation",
+              "parodontal",
+              "mobility"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Tooth modifier. Axis \"mods\" in spec/axes.json."
+        },
+        "periapicalType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "granuloma",
+            "cyst",
+            "abscess"
+          ],
+          "description": "Periapical lesion type. Axis \"periapicalType\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "endo": {
+          "type": "string",
+          "enum": [
+            "none",
+            "endo-medical-filling",
+            "endo-filling",
+            "endo-filling-incomplete",
+            "endo-glass-pin",
+            "endo-metal-pin"
+          ],
+          "description": "Endodontic status. Axis \"endo\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "caries": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "caries-subcrown",
+              "caries-buccal",
+              "caries-lingual",
+              "caries-mesial",
+              "caries-distal",
+              "caries-occlusal"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Dental caries. Axis \"caries\" in spec/axes.json."
+        },
+        "cariesActiveDepth": {
+          "type": "integer",
+          "enum": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "description": "ICDAS code the caries picker applies to a newly marked surface. A UI default carried in the payload, not a finding."
+        },
+        "cariesSeverity": {
+          "type": "object",
+          "description": "Unified per-surface caries severity 0-6. Read as ICDAS depth on an unfilled surface and as a CARS score on a filled one — the surface's filling state decides which, so the number alone is not interpretable.",
+          "properties": {
+            "buccal": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "lingual": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "mesial": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "distal": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "occlusal": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "fillingMaterial": {
+          "type": "string",
+          "enum": [
+            "none",
+            "amalgam",
+            "composite",
+            "gic",
+            "temporary"
+          ],
+          "description": "Dental restoration. Axis \"fillingMaterial\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "fillingSurfaces": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "buccal",
+              "lingual",
+              "mesial",
+              "distal",
+              "occlusal"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "Filled surfaces. Always exactly the key set of `fillingSurfaceMaterials` — the engine re-derives it from that map on import."
+        },
+        "fillingSurfaceMaterials": {
+          "type": "object",
+          "description": "Material per filled surface. \"none\" is never stored: an unfilled surface has no key.",
+          "properties": {
+            "buccal": {
+              "type": "string",
+              "enum": [
+                "amalgam",
+                "composite",
+                "gic",
+                "temporary"
+              ]
+            },
+            "lingual": {
+              "type": "string",
+              "enum": [
+                "amalgam",
+                "composite",
+                "gic",
+                "temporary"
+              ]
+            },
+            "mesial": {
+              "type": "string",
+              "enum": [
+                "amalgam",
+                "composite",
+                "gic",
+                "temporary"
+              ]
+            },
+            "distal": {
+              "type": "string",
+              "enum": [
+                "amalgam",
+                "composite",
+                "gic",
+                "temporary"
+              ]
+            },
+            "occlusal": {
+              "type": "string",
+              "enum": [
+                "amalgam",
+                "composite",
+                "gic",
+                "temporary"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "fissureSealing": {
+          "type": "boolean",
+          "description": "Fissure sealing. Axis \"fissureSealing\" in spec/axes.json."
+        },
+        "calculus": {
+          "type": "boolean",
+          "description": "Dental calculus. Axis \"calculus\" in spec/axes.json."
+        },
+        "contactMesial": {
+          "type": "boolean",
+          "description": "Mesial contact issue. Axis \"contactMesial\" in spec/axes.json."
+        },
+        "contactDistal": {
+          "type": "boolean",
+          "description": "Distal contact issue. Axis \"contactDistal\" in spec/axes.json."
+        },
+        "wearEdge": {
+          "type": "string",
+          "enum": [
+            "none",
+            "attrition",
+            "erosion"
+          ],
+          "description": "Incisal/occlusal wear. Axis \"wearEdge\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "wearCervical": {
+          "type": "string",
+          "enum": [
+            "none",
+            "abrasion",
+            "abfraction",
+            "erosion"
+          ],
+          "description": "Cervical wear. Axis \"wearCervical\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "discoloration": {
+          "type": "string",
+          "enum": [
+            "none",
+            "tetracycline",
+            "fluorosis",
+            "nonvital",
+            "extrinsic",
+            "other"
+          ],
+          "description": "Tooth discoloration. Axis \"discoloration\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "orthoAppliance": {
+          "type": "string",
+          "enum": [
+            "none",
+            "bracket",
+            "band"
+          ],
+          "description": "Orthodontic appliance. Axis \"orthoAppliance\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "orthoDrift": {
+          "type": "string",
+          "enum": [
+            "none",
+            "mesial",
+            "distal"
+          ],
+          "description": "Orthodontic drift. Axis \"orthoDrift\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "orthoVertical": {
+          "type": "string",
+          "enum": [
+            "none",
+            "extrusion",
+            "intrusion"
+          ],
+          "description": "Vertical malposition. Axis \"orthoVertical\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "orthoRotation": {
+          "type": "boolean",
+          "description": "Tooth rotation. Axis \"orthoRotation\" in spec/axes.json."
+        },
+        "brokenMesial": {
+          "type": "boolean",
+          "description": "Mesial fracture. Axis \"brokenMesial\" in spec/axes.json."
+        },
+        "brokenIncisal": {
+          "type": "boolean",
+          "description": "Incisal fracture. Axis \"brokenIncisal\" in spec/axes.json."
+        },
+        "brokenDistal": {
+          "type": "boolean",
+          "description": "Distal fracture. Axis \"brokenDistal\" in spec/axes.json."
+        },
+        "extractionWound": {
+          "type": "boolean",
+          "description": "Extraction wound. Axis \"extractionWound\" in spec/axes.json."
+        },
+        "extractionPlan": {
+          "type": "boolean",
+          "description": "Planned extraction. Axis \"extractionPlan\" in spec/axes.json."
+        },
+        "parapulpalPin": {
+          "type": "boolean",
+          "description": "Parapulpal pin. Axis \"parapulpalPin\" in spec/axes.json."
+        },
+        "crownReplace": {
+          "type": "boolean",
+          "description": "Planned crown replacement. Axis \"crownReplace\" in spec/axes.json."
+        },
+        "crownNeeded": {
+          "type": "boolean",
+          "description": "Crown needed. Axis \"crownNeeded\" in spec/axes.json."
+        },
+        "missingClosed": {
+          "type": "boolean",
+          "description": "Closed gap (missing tooth). Axis \"missingClosed\" in spec/axes.json."
+        },
+        "bridgePillar": {
+          "type": "boolean",
+          "description": "Bridge abutment (pillar). Axis \"bridgePillar\" in spec/axes.json."
+        },
+        "prosthesis": {
+          "type": "string",
+          "enum": [
+            "none",
+            "healing-abutment",
+            "locator",
+            "locator-denture",
+            "bar",
+            "bar-denture",
+            "removable-partial",
+            "removable-full"
+          ],
+          "description": "Prosthesis / attachment. Axis \"prosthesis\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "mobility": {
+          "type": "string",
+          "enum": [
+            "none",
+            "m1",
+            "m2",
+            "m3"
+          ],
+          "description": "Tooth mobility. Axis \"mobility\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "toothSubstrate": {
+          "type": "string",
+          "enum": [
+            "natural",
+            "radix",
+            "broken",
+            "crownprep"
+          ],
+          "description": "Tooth substrate. Axis \"toothSubstrate\" in spec/axes.json; \"natural\" means nothing charted on this axis."
+        },
+        "restorationType": {
+          "type": "string",
+          "enum": [
+            "none",
+            "crown",
+            "inlay",
+            "onlay",
+            "veneer",
+            "bridge"
+          ],
+          "description": "Restoration type. Axis \"restorationType\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "restorationMaterial": {
+          "type": "string",
+          "enum": [
+            "none",
+            "emax",
+            "gold",
+            "gradia",
+            "zircon",
+            "metal",
+            "metal-ceramic",
+            "telescope",
+            "temporary"
+          ],
+          "description": "Restoration material. Axis \"restorationMaterial\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "crownLeakage": {
+          "type": "boolean",
+          "description": "Crown marginal leakage. Axis \"crownLeakage\" in spec/axes.json."
+        },
+        "rootCaries": {
+          "type": "string",
+          "enum": [
+            "none",
+            "active",
+            "arrested",
+            "active-cavitated"
+          ],
+          "description": "Root caries. Axis \"rootCaries\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "radiographicDepth": {
+          "type": "object",
+          "description": "Radiographic caries depth per surface, independent of the visual `cariesSeverity` scale.",
+          "properties": {
+            "buccal": {
+              "type": "string",
+              "enum": [
+                "none",
+                "E1",
+                "E2",
+                "D1",
+                "D2",
+                "D3"
+              ]
+            },
+            "lingual": {
+              "type": "string",
+              "enum": [
+                "none",
+                "E1",
+                "E2",
+                "D1",
+                "D2",
+                "D3"
+              ]
+            },
+            "mesial": {
+              "type": "string",
+              "enum": [
+                "none",
+                "E1",
+                "E2",
+                "D1",
+                "D2",
+                "D3"
+              ]
+            },
+            "distal": {
+              "type": "string",
+              "enum": [
+                "none",
+                "E1",
+                "E2",
+                "D1",
+                "D2",
+                "D3"
+              ]
+            },
+            "occlusal": {
+              "type": "string",
+              "enum": [
+                "none",
+                "E1",
+                "E2",
+                "D1",
+                "D2",
+                "D3"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "fillingDefect": {
+          "type": "object",
+          "description": "Defect on an existing direct restoration. Only a surface present in `fillingSurfaceMaterials` can carry one.",
+          "properties": {
+            "buccal": {
+              "type": "string",
+              "enum": [
+                "marginal",
+                "fracture",
+                "wear"
+              ]
+            },
+            "lingual": {
+              "type": "string",
+              "enum": [
+                "marginal",
+                "fracture",
+                "wear"
+              ]
+            },
+            "mesial": {
+              "type": "string",
+              "enum": [
+                "marginal",
+                "fracture",
+                "wear"
+              ]
+            },
+            "distal": {
+              "type": "string",
+              "enum": [
+                "marginal",
+                "fracture",
+                "wear"
+              ]
+            },
+            "occlusal": {
+              "type": "string",
+              "enum": [
+                "marginal",
+                "fracture",
+                "wear"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "perio": {
+          "type": "object",
+          "description": "Six-site periodontal probing record. Present only when at least one site is charted; a site absent from `pd` was NOT probed, which is not the same as a reading of 0.",
+          "properties": {
+            "pd": {
+              "type": "object",
+              "description": "Probing depth per site. A site is charted once it has a `pd`.",
+              "properties": {
+                "MB": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15,
+                  "description": "Probing depth, mm."
+                },
+                "B": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15,
+                  "description": "Probing depth, mm."
+                },
+                "DB": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15,
+                  "description": "Probing depth, mm."
+                },
+                "ML": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15,
+                  "description": "Probing depth, mm."
+                },
+                "L": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15,
+                  "description": "Probing depth, mm."
+                },
+                "DL": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 15,
+                  "description": "Probing depth, mm."
+                }
+              },
+              "additionalProperties": false
+            },
+            "gm": {
+              "type": "object",
+              "description": "Gingival margin per site. Defaults to 0 for a site that has a `pd` but no `gm`.",
+              "properties": {
+                "MB": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 20,
+                  "description": "Gingival margin relative to the CEJ, mm. SIGNED: recession positive, coronal/pseudopocket negative."
+                },
+                "B": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 20,
+                  "description": "Gingival margin relative to the CEJ, mm. SIGNED: recession positive, coronal/pseudopocket negative."
+                },
+                "DB": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 20,
+                  "description": "Gingival margin relative to the CEJ, mm. SIGNED: recession positive, coronal/pseudopocket negative."
+                },
+                "ML": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 20,
+                  "description": "Gingival margin relative to the CEJ, mm. SIGNED: recession positive, coronal/pseudopocket negative."
+                },
+                "L": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 20,
+                  "description": "Gingival margin relative to the CEJ, mm. SIGNED: recession positive, coronal/pseudopocket negative."
+                },
+                "DL": {
+                  "type": "integer",
+                  "minimum": -10,
+                  "maximum": 20,
+                  "description": "Gingival margin relative to the CEJ, mm. SIGNED: recession positive, coronal/pseudopocket negative."
+                }
+              },
+              "additionalProperties": false
+            },
+            "bop": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MB",
+                  "B",
+                  "DB",
+                  "ML",
+                  "L",
+                  "DL"
+                ]
+              },
+              "uniqueItems": true,
+              "description": "Sites bleeding on probing. A site here that is not in `pd` is ignored — it cannot bleed if it was not probed."
+            },
+            "sup": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "MB",
+                  "B",
+                  "DB",
+                  "ML",
+                  "L",
+                  "DL"
+                ]
+              },
+              "uniqueItems": true,
+              "description": "Sites with suppuration."
+            }
+          },
+          "required": [
+            "pd",
+            "gm",
+            "bop",
+            "sup"
+          ],
+          "additionalProperties": false
+        },
+        "furcation": {
+          "type": "object",
+          "description": "Furcation grade per entrance. Which entrances a tooth actually has is position-dependent (`furcationEntrances()`) and is NOT expressed here — this is the union over all positions.",
+          "properties": {
+            "mesial": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Glickman grade I-IV."
+            },
+            "distal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Glickman grade I-IV."
+            },
+            "buccal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Glickman grade I-IV."
+            },
+            "lingual": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4,
+              "description": "Glickman grade I-IV."
+            }
+          },
+          "additionalProperties": false
+        },
+        "plaque": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "mesial",
+              "distal",
+              "buccal",
+              "lingual"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "O'Leary plaque surfaces."
+        },
+        "pi": {
+          "type": "object",
+          "description": "Silness-Löe Plaque Index per surface. Grade 0 is never stored — it is indistinguishable from \"not charted\".",
+          "properties": {
+            "mesial": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "distal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "buccal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "lingual": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            }
+          },
+          "additionalProperties": false
+        },
+        "gi": {
+          "type": "object",
+          "description": "Löe-Silness Gingival Index per surface. Grade 0 is never stored.",
+          "properties": {
+            "mesial": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "distal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "buccal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "lingual": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            }
+          },
+          "additionalProperties": false
+        },
+        "mpi": {
+          "type": "object",
+          "description": "Mombelli modified Plaque Index per surface. Implant teeth only when authored interactively; import is not gated.",
+          "properties": {
+            "mesial": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "distal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "buccal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "lingual": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            }
+          },
+          "additionalProperties": false
+        },
+        "mbi": {
+          "type": "object",
+          "description": "Mombelli modified Sulcus Bleeding Index per surface. Implant teeth only when authored interactively; import is not gated.",
+          "properties": {
+            "mesial": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "distal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "buccal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            },
+            "lingual": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 3,
+              "description": "Grade 1-3."
+            }
+          },
+          "additionalProperties": false
+        },
+        "kg": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 15,
+          "description": "Keratinized gingiva width in mm, buccal, per tooth (not per site). Absent = not charted; a stored 0 is a real measurement of 0."
+        },
+        "cejVisibility": {
+          "type": "string",
+          "enum": [
+            "none",
+            "detectable",
+            "not-detectable"
+          ],
+          "description": "CEJ visibility. Axis \"cejVisibility\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "rootConcavity": {
+          "type": "string",
+          "enum": [
+            "none",
+            "mild",
+            "deep"
+          ],
+          "description": "Root concavity. Axis \"rootConcavity\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "gingivalThickness": {
+          "type": "string",
+          "enum": [
+            "unknown",
+            "thin",
+            "medium",
+            "thick"
+          ],
+          "description": "Gingival thickness. Axis \"gingivalThickness\" in spec/axes.json; \"unknown\" means nothing charted on this axis."
+        },
+        "millerClass": {
+          "type": "string",
+          "enum": [
+            "none",
+            "i",
+            "ii",
+            "iii",
+            "iv"
+          ],
+          "description": "Miller recession class. Axis \"millerClass\" in spec/axes.json; \"none\" means nothing charted on this axis."
+        },
+        "customStates": {
+          "type": "object",
+          "description": "Per-tooth state owned by host plugins, keyed by plugin id. The ONLY open object in this schema: the engine neither defines nor validates the values, and drops any key whose plugin is not registered on import."
+        },
+        "note": {
+          "type": "string",
+          "description": "Free-text clinical note. Omitted when empty."
+        },
+        "dxOverrides": {
+          "type": "object",
+          "description": "Clinician overrides of the derived tooth-level diagnoses: \"add\" forces one on with no matching finding, \"suppress\" forces one off despite one.",
+          "properties": {
+            "caries": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "cariesCementum": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "cariesArrested": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "pulpitis": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "pulpNecrosis": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "apicalPeriodontitisAcute": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "apicalPeriodontitisChronic": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "radicularCyst": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "periapicalAbscess": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "periapicalAbscessSinus": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "condensingOsteitis": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "resorption": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "attrition": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "abrasion": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "erosion": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "abfraction": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "calculus": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "fluorosis": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "tetracyclineStain": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "postEruptiveColour": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "toothLoss": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "retainedRoot": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            },
+            "toothFracture": {
+              "type": "string",
+              "enum": [
+                "add",
+                "suppress"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "case": {
+      "type": "object",
+      "title": "Case metadata",
+      "description": "Case-level context: patient identity, periodontal risk factors, the 2017-classification overrides and the case-level regional conditions. NOT per-tooth and NOT dual-state — the status and plan charts carry the same block. Omitted entirely when every field is at its default.",
+      "properties": {
+        "age": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 120,
+          "description": "Patient age in years."
+        },
+        "smokingStatus": {
+          "type": "string",
+          "enum": [
+            "never",
+            "former",
+            "current"
+          ],
+          "description": "Smoking status. \"unknown\" is the default and is never written."
+        },
+        "cigarettesPerDay": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 99,
+          "description": "Cigarettes per day — a 2017 grade modifier."
+        },
+        "diabetesStatus": {
+          "type": "string",
+          "enum": [
+            "none",
+            "present"
+          ],
+          "description": "Diabetes status. \"unknown\" is the default and is never written."
+        },
+        "hba1c": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 20,
+          "multipleOf": 0.1,
+          "description": "HbA1c in %, one decimal — a 2017 grade modifier."
+        },
+        "toothLossPerio": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "Teeth lost to periodontitis — a 2017 stage determinant."
+        },
+        "maxRblPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Maximum radiographic bone loss, % of root length."
+        },
+        "diagnosisOverride": {
+          "type": "string",
+          "enum": [
+            "health",
+            "gingivitis",
+            "periodontitis"
+          ],
+          "description": "Clinician override of the derived periodontal diagnosis. Absent = the derived value stands."
+        },
+        "stageOverride": {
+          "type": "string",
+          "enum": [
+            "I",
+            "II",
+            "III",
+            "IV"
+          ],
+          "description": "Clinician override of the derived stage. The derived-only placeholders \"na\"/\"indeterminate\" are not authorable."
+        },
+        "gradeOverride": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "description": "Clinician override of the derived grade."
+        },
+        "extentOverride": {
+          "type": "string",
+          "enum": [
+            "localized",
+            "generalized",
+            "molar-incisor"
+          ],
+          "description": "Clinician override of the derived extent."
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Patient display name, for the PDF report header. Not emitted to FHIR."
+        },
+        "patientDob": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Date of birth, ISO YYYY-MM-DD. Not emitted to FHIR."
+        },
+        "examDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Examination date, ISO YYYY-MM-DD. Not emitted to FHIR."
+        },
+        "caseConditions": {
+          "type": "object",
+          "description": "Case-level regional conditions, each with a laterality. A condition whose code is not lateralizable is always \"unspecified\".",
+          "properties": {
+            "jawSizeAnomaly": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "jawBaseAnomaly": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "archRelationAnomaly": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "toothPositionAnomaly": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "malocclusionUnspecified": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "dentofacialFunctional": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "tmjDisorder": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "odontogenicCyst": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "nonOdontogenicCyst": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "jawCystOther": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "oralCystOther": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "salivaryAtrophy": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "salivaryHypertrophy": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "sialadenitis": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "salivaryAbscess": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "salivaryFistula": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "sialolithiasis": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "mucocele": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "salivarySecretion": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "recurrentAphthae": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "stomatitisOther": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "oralCellulitis": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "oralMucositis": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "anodontia": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "hereditaryStructure": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "lipDisease": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "leukoplakia": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            },
+            "mucosalLesionOther": {
+              "type": "string",
+              "enum": [
+                "unspecified",
+                "left",
+                "right",
+                "bilateral"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

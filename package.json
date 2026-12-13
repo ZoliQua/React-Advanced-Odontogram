@@ -59,6 +59,7 @@
     "docs": "typedoc",
     "prepublishOnly": "npm run build:lib",
     "spec:axes": "SPEC_AXES_WRITE=1 vitest run src/__tests__/spec-axes.test.ts",
+    "spec:payload": "SPEC_PAYLOAD_WRITE=1 vitest run src/__tests__/spec-payload-schema.test.ts",
     "fhir:codesystem": "FHIR_CODESYSTEM_WRITE=1 vitest run src/__tests__/fhir-codesystem.test.ts src/__tests__/fhir-valuesets.test.ts",
     "test:e2e": "playwright test"
   },
@@ -81,6 +82,7 @@
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "ajv": "^8.20.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^9.39.2",
     "eslint-plugin-react": "^7.37.5",

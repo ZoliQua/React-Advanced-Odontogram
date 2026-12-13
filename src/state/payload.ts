@@ -187,7 +187,11 @@ export function isToothPresent(sel: Any){
   return sel !== "none" && sel !== "implant";
 }
 
-const VALID_ICDAS = new Set([1,2,3,4,5,6]);
+/** The ICDAS caries codes the engine stores (`cariesActiveDepth`, and the
+ *  legacy `cariesDepths` map on import). Exported so the published payload
+ *  schema (`spec/payload.schema.json`) states the same set rather than a second
+ *  copy of these numbers. */
+export const VALID_ICDAS = new Set([1,2,3,4,5,6]);
 
 export function threeLevelToIcdas(level: string): number { return level === "deep" ? 6 : level === "dentin" ? 4 : 2; }
 
@@ -366,7 +370,10 @@ function validateEnum(value: Any, allowed: Set<string>, fallback: string): strin
 
 // Clinical ranges for the two perio scalar fields.
 type PerioField = "pd" | "gm";
-const PERIO_RANGES: Record<PerioField, [number, number]> = { pd: [1, 15], gm: [-10, 20] };
+/** Inclusive `[min, max]` for each per-site perio scalar. Exported so the
+ *  published payload schema (`spec/payload.schema.json`) declares the same
+ *  bounds `clampPerio` enforces, instead of restating the numbers. */
+export const PERIO_RANGES: Record<PerioField, [number, number]> = { pd: [1, 15], gm: [-10, 20] };
 
 /**
  * Validate + clamp a perio `pd`/`gm` value. Returns the clamped integer

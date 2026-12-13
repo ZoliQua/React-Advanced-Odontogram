@@ -131,6 +131,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   outline), and it would have been published as a straight line 1.26 u from the curve it replaced. Both suites were mutation-probed nine
   ways; a cubic that is still not flat after 24 subdivisions now raises instead of silently degrading to a chord.
 
+- **`odontogram-spec-<version>.tar.gz` — the whole published contract as one release asset.** `spec/`, the `fhir/` terminology package
+  and two conformance goldens all exist and are each guarded, but a consumer in another language had to know which paths in a git tree
+  matter, fetch them one by one, and had nothing to pin but a commit. `npm run spec:bundle` (`node tools/spec-bundle.mjs`, stdlib Node
+  only) assembles them under one version number with a `MANIFEST.json` that digests every file and a README stating the contract's
+  asymmetries, and the `v*` publish workflow builds it after the release's own type check and tests pass.
+
+  It is kept as a workflow artifact unconditionally and attached to the release page when one exists. It deliberately does NOT create a
+  release: that page is made by hand after the tag, and the workflow reports the remaining command as a GitHub notice rather than
+  changing the process or swallowing the state.
+
+  The bundle carries `roundtrip-golden.json` and `fhir-golden.json` and deliberately not the other parity goldens — `api-surface`,
+  `shell-dom` and `svg-fingerprints` pin THIS implementation's TypeScript exports, React DOM and SVG attributes, and publishing them
+  would invite a second implementation to conform to things that are not the contract. `src/__tests__/spec-bundle.test.ts` (10 tests)
+  guards the assembly itself, which has no other test: that it is short of nothing (every ValueSet including the dotfile `.index.json`,
+  every geometry file), wide by nothing (an allow-list of top-level names, no source), and that the versions on the tin are the ones the
+  engine ships. A missing artifact raises rather than being skipped.
+
 ### Changed
 
 - **`PAYLOAD_VERSION` (`src/state/payload.ts`) is now the single definition of the payload version the engine writes.** It was a literal

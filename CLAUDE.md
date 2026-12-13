@@ -121,6 +121,8 @@ Each tooth has:
 - `npm run spec:geometry` — regenerate the published tooth geometry (`spec/geometry/`, 41 files, 8.2 MiB). GENERATED from
   `src/assets/teeth-svgs/measured/` by `tools/toothgen/build_geometry.py`; never hand-edit it. `python3 tools/toothgen/build_geometry.py --check`
   fails without writing anything, which is what the release workflow runs
+- `npm run spec:bundle` — assemble `spec-bundle/odontogram-spec-<version>.tar.gz` (the whole published contract as one release asset).
+  Output is git-ignored; the `v*` publish workflow builds it on release
 - `python3 tools/toothgen/build.py` — regenerate the measured tooth set (stdlib only, writes `src/assets/teeth-svgs/measured/`). Then `python3 tools/toothgen/verify.py` (clinical/overlay registration, and that every template's width is a column the measured grid in `src/index.css` actually has), `python3 tools/toothgen/check_roundtrip.py` (path fidelity) and `python3 -m pytest tools/toothgen` from the engine root
 
 ## Published contract (`spec/`)
@@ -233,6 +235,20 @@ Each tooth has:
   switch, every element ships it as `"1"`, and 16 000 copies of a constant say
   nothing. The vitest suite asserts the constant holds, so the omission stays
   sound rather than assumed.
+- `odontogram-spec-<version>.tar.gz` — `spec/`, the `fhir/` terminology package
+  and two conformance goldens as one versioned release asset, with a
+  `MANIFEST.json` digesting every file. Built by `tools/spec-bundle.mjs`
+  (stdlib Node only) via `npm run spec:bundle`, and by the `v*` publish workflow
+  AFTER that release's own type check and tests pass.
+- The workflow deliberately does not CREATE a release: the release page is made
+  by hand after the tag. The tarball is always kept as a workflow artifact and
+  attached to the release when one exists; the "not yet" case is reported as a
+  GitHub notice carrying the remaining command, not swallowed.
+- The bundle carries `roundtrip-golden.json` and `fhir-golden.json` and NOT
+  `api-surface-golden.json`, `shell-dom-golden.html` or `svg-fingerprints.json`:
+  those pin this implementation's TypeScript exports, React DOM and SVG
+  attributes, and publishing them would invite a second implementation to
+  conform to things that are not the contract.
 
 ## Conventions
 - Tooth IDs use FDI notation (11-48) as internal keys

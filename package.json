@@ -62,6 +62,7 @@
     "spec:payload": "SPEC_PAYLOAD_WRITE=1 vitest run src/__tests__/spec-payload-schema.test.ts",
     "spec:perio-vectors": "SPEC_PERIO_VECTORS_WRITE=1 vitest run src/__tests__/spec-perio-vectors.test.ts",
     "spec:geometry": "python3 tools/toothgen/build_geometry.py",
+    "spec:bundle": "node tools/spec-bundle.mjs",
     "fhir:codesystem": "FHIR_CODESYSTEM_WRITE=1 vitest run src/__tests__/fhir-codesystem.test.ts src/__tests__/fhir-valuesets.test.ts",
     "test:e2e": "playwright test"
   },

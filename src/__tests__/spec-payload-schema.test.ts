@@ -312,10 +312,12 @@ describe("published payload schema — it accepts what the engine writes", () =>
     // — minimal records with only the fields the bundle expressed, which is
     // exactly the "absence is not zero" case the schema has to accept.
     // Validated per RECORD, not per document: `payloadCases()` in the parity
-    // matrix mints tooth keys by counting up from 11 (yielding 19, 20, 29, 30,
-    // … 50), so these documents carry keys that are not FDI numbers at all.
-    // That is a property of the fixture generator, not of the engine — a real
-    // export only ever keys `ALL_TEETH`.
+    // matrix keys its sample by counting up from 11, which runs past the FDI
+    // range, and one of those keys ("50") carries findings and so survives the
+    // round trip. These documents therefore have a tooth key that is not an FDI
+    // number — a property of the fixture generator, not of the engine, which
+    // only ever keys `ALL_TEETH`. Fixing the generator would mean regenerating
+    // the FHIR and round-trip goldens, so it is left as a separate decision.
     let records = 0;
     for (const entry of roundtripGolden as { name: string; parsed: { teeth: Record<string, unknown> } }[]) {
       for (const [toothNo, record] of Object.entries(entry.parsed.teeth)) {

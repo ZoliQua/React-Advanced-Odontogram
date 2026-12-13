@@ -117,6 +117,7 @@ Each tooth has:
 - `npx tsc -b --noEmit` — type check only
 - `npm run spec:axes` — regenerate the published clinical-axis spec (`spec/axes.json`). GENERATED from `src/registry/axes.ts`; never hand-edit it, and never restate the payload version there — `src/__tests__/spec-axes.test.ts` fails on drift the same way the FHIR artifacts' freshness test does
 - `npm run spec:payload` — regenerate the published payload JSON Schema (`spec/payload.schema.json`). GENERATED from `src/state/payload.ts` + `src/registry/axes.ts`; never hand-edit it. `src/__tests__/spec-payload-schema.test.ts` compiles it with `ajv` in strict mode, validates real `getStatusChart()`/`getPlanChart()` exports against it, and asserts its per-tooth property list equals `Object.keys(serializeState(...))` — so a new payload field fails the suite by name instead of quietly shipping an incomplete contract
+- `npm run spec:perio-vectors` — regenerate the published 2017-classification conformance vectors (`spec/perio-classification-vectors.json`). The expectations are produced by RUNNING `derivePerioClassification`, so `src/__tests__/spec-perio-vectors.test.ts` fails whenever the live derivation stops agreeing with the published file: a change in clinical behaviour cannot ship without regenerating these and reviewing the diff
 - `python3 tools/toothgen/build.py` — regenerate the measured tooth set (stdlib only, writes `src/assets/teeth-svgs/measured/`). Then `python3 tools/toothgen/verify.py` (clinical/overlay registration, and that every template's width is a column the measured grid in `src/index.css` actually has), `python3 tools/toothgen/check_roundtrip.py` (path fidelity) and `python3 -m pytest tools/toothgen` from the engine root
 
 ## Published contract (`spec/`)
@@ -164,6 +165,31 @@ Each tooth has:
   what catches an unknown keyword, an unresolvable `$ref` or an ignored
   constraint, i.e. a schema that silently validates nothing. It never reaches
   `dependencies`, so the published package is unaffected.
+- `spec/perio-classification-vectors.json` — 45 input/output pairs for
+  `derivePerioClassification`, one per branch, built by `buildPerioVectors()`
+  (`src/spec/perioVectors.ts`). `axes.json` and `payload.schema.json` publish
+  the DATA; this publishes the BEHAVIOUR, because the 2017 staging rules are not
+  a vocabulary a consumer can look up — they are twenty-odd thresholds whose
+  interactions decide a diagnosis.
+- The concrete reason it exists is PR #41: periodontitis tooth loss of 1-4 teeth
+  failed to raise the stage to III. An independent reimplementation would have
+  carried that bug too, with nothing to signal it when the TypeScript side was
+  fixed. The vectors make the R side fail the moment it disagrees, and give the
+  fix one home.
+- Every `input` is written out COMPLETE — every tooth, every meta field — so a
+  consumer feeds a case verbatim with nothing to reconstruct from a helper or a
+  convention. The mouths are small and purpose-built (six to twelve teeth) so
+  each case's arithmetic is checkable by eye. A test asserts this completeness,
+  because the moment one field is left implicit the file stops being portable.
+- The expectations are NOT hand-written: they come from running the engine's own
+  derivation at generation time. Their value is in being frozen — the four
+  output vocabularies are runtime tuples in `perioClassification.ts`
+  (`PERIO_STAGES` and friends, with the union types derived FROM them), so the
+  coverage check cannot go stale when a value is added.
+- Beyond coverage the test asserts PAIRS: two cases differing in one input field
+  must differ in exactly one output axis. That is what pins a threshold to a
+  value instead of merely visiting it — a coverage count alone would pass a
+  derivation that had every threshold off by one.
 
 ## Conventions
 - Tooth IDs use FDI notation (11-48) as internal keys

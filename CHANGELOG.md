@@ -61,6 +61,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fails exactly five tests (freshness, the drift guard, registry faithfulness, and the two acceptance tests that chart it); adding a
   field to `serializeState` and not to the schema fails seven, every acceptance test included.
 
+- **`spec/perio-classification-vectors.json` — the 2017 classification published as conformance vectors.** 45 input/output pairs for
+  `derivePerioClassification`, one per branch, built by `buildPerioVectors()` (`src/spec/perioVectors.ts`) and published by
+  `npm run spec:perio-vectors`. The two artifacts above publish the DATA; this publishes the BEHAVIOUR, because the staging rules are
+  not a vocabulary a consumer can look up — they are twenty-odd thresholds and escalations whose interactions decide a clinical
+  diagnosis.
+
+  **The concrete case for it is PR #41**, which fixed a real staging bug: periodontitis tooth loss of 1-4 teeth failed to raise the
+  stage to III. An independent reimplementation of `deriveStage` would have carried that bug too, and nothing would have signalled it
+  when the TypeScript side was fixed. With these vectors a second implementation fails the moment it disagrees, and the fix has one
+  home — the derivation changes, the vectors are regenerated, and every implementation sees the delta in one reviewable diff.
+
+  Every `input` is written out COMPLETE: every tooth, every meta field, nothing left to a default or a helper, so a consumer feeds a
+  case verbatim. The mouths are small and purpose-built — six to twelve teeth, chosen so each case's arithmetic is checkable by eye
+  (1 of 6 affected is 17%, localized; 3 of 6 is 50%, generalized) — and a test asserts the completeness, because the moment one field
+  is implicit the file stops being portable.
+
+  The expectations are **not hand-written**: they come from running the engine's own derivation at generation time, which makes the file
+  a faithful record rather than a second opinion about what the rules ought to say. Its value as a test is in being frozen —
+  `src/__tests__/spec-perio-vectors.test.ts` (19 tests) fails whenever the live derivation stops agreeing with the published file, so a
+  change in clinical behaviour cannot reach a release without someone regenerating these and reviewing the diff.
+
+  Beyond coverage of all four output axes, the test asserts PAIRS: two cases differing in exactly one input field must differ in exactly
+  one output axis. That is what pins a threshold to a value instead of merely visiting it — a coverage count alone would pass a
+  derivation with every threshold off by one. Mutation-probed six ways, each failing only its own pair: re-introducing the #41 bug, and
+  making the %BOP, HbA1c and cigarettes/day thresholds exclusive, reporting an unjudgeable grade as A instead of `indeterminate`, and
+  gating the molar-incisor pattern behind the 30% split.
+
+  Authoring the table surfaced one error of its own: a case meant to prove `localized` extent used teeth 16 and 15, which are
+  arch-adjacent, so it never qualified as periodontitis and its extent came back `na`. Pinning the expectations to the real derivation is
+  what caught it.
+
 ### Changed
 
 - **`PAYLOAD_VERSION` (`src/state/payload.ts`) is now the single definition of the payload version the engine writes.** It was a literal
@@ -78,6 +109,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`VALID_ICDAS` and `PERIO_RANGES` (`src/state/payload.ts`) are exported.** Both were module-private, so the payload schema would
   have had to restate the ICDAS code set and the pd/gm clinical ranges. Neither is re-exported from the package entry, so the frozen
   API-surface golden stays byte-identical.
+
+- **The four periodontal output vocabularies are now runtime tuples** (`PERIO_DIAGNOSES`/`PERIO_STAGES`/`PERIO_GRADES`/`PERIO_EXTENTS` in
+  `src/perioClassification.ts`), with the union types derived FROM them rather than declared beside them. The conformance vectors' own
+  coverage check reads those tuples, so it cannot keep passing after a new stage or grade is added while silently no longer covering it.
+  Not re-exported from the package entry, so the API-surface golden is byte-identical.
 
 - `ajv` added as a **devDependency** (test-only, for the schema above). It never reaches `dependencies`, and `files` is unchanged, so
   the published package and its install footprint are untouched. The lockfile's own stale `version` field (`2.8.0`) is corrected to

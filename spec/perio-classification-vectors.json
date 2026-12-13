@@ -1,0 +1,3567 @@
+{
+  "vectorsVersion": "1.0.0",
+  "notice": "GENERATED from src/perioClassification.ts by `npm run spec:perio-vectors` — do not edit by hand; src/__tests__/spec-perio-vectors.test.ts fails if any published expectation stops matching the live derivation. Each `input` is complete: feed it verbatim, compare against `expected`, and report failures by `id`.",
+  "axes": {
+    "diagnosis": [
+      "health",
+      "gingivitis",
+      "periodontitis"
+    ],
+    "stage": [
+      "na",
+      "I",
+      "II",
+      "III",
+      "IV",
+      "indeterminate"
+    ],
+    "grade": [
+      "A",
+      "B",
+      "C",
+      "indeterminate"
+    ],
+    "extent": [
+      "na",
+      "localized",
+      "generalized",
+      "molar-incisor"
+    ]
+  },
+  "cases": [
+    {
+      "id": "diagnosis-health",
+      "why": "No attachment loss and %BOP under 10 — periodontal health.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 4,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "health",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-gingivitis-at-threshold",
+      "why": "%BOP exactly 10 with no qualifying CAL — gingivitis. The threshold is inclusive.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 10,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "gingivitis",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-gingivitis-below-threshold",
+      "why": "%BOP 9.9 — just under the inclusive threshold, so health, not gingivitis.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 9.9,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "health",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-periodontitis-nonadjacent-pair",
+      "why": "Interdental CAL >= 1mm at two NON-adjacent teeth (16 and 26) — the 2017 primary case definition.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 40,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-periodontitis-cal-1mm-exactly",
+      "why": "CAL of exactly 1mm qualifies — the interdental threshold is inclusive.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 1,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 1,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-not-periodontitis-single-tooth",
+      "why": "CAL at ONE tooth only. An isolated defect is not a periodontitis case; with %BOP over 10 it reads as gingivitis.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 6,
+            "buccalOralCal": 0,
+            "maxPd": 8,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 30,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "gingivitis",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-not-periodontitis-adjacent-only",
+      "why": "CAL confined to ADJACENT teeth (11 and 21, consecutive across the midline). More consistent with local trauma than a periodontitis case — the pattern, not the magnitude, decides.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 6,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 6,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 30,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "gingivitis",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-periodontitis-buccal-oral-fallback",
+      "why": "No interdental loss, but two teeth with buccal/oral CAL >= 3mm AND PD > 3mm — the fallback for an intact papilla with frank buccal attachment loss and a true pocket.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 3,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 4,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 25,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": 20,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "localized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-not-periodontitis-buccal-oral-one-tooth",
+      "why": "Only ONE tooth meets the buccal/oral fallback — it needs two.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 5,
+            "maxPd": 6,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 5,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "health",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-not-periodontitis-buccal-oral-shallow-pocket",
+      "why": "Two teeth with buccal/oral CAL >= 3mm but PD of exactly 3 — the fallback needs PD STRICTLY over 3mm, so recession without a pocket does not qualify.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 5,
+            "maxPd": 3,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 5,
+            "maxPd": 3,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 5,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "health",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "diagnosis-absent-teeth-ignored",
+      "why": "CAL on two non-adjacent teeth that are NOT present. A missing tooth or an implant carries no periodontal attachment, so stale readings on it must not make a case.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 7,
+            "buccalOralCal": 0,
+            "maxPd": 9,
+            "present": false
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 7,
+            "buccalOralCal": 0,
+            "maxPd": 9,
+            "present": false
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 3,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "health",
+        "stage": "na",
+        "grade": "indeterminate",
+        "extent": "na",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-indeterminate",
+      "why": "Periodontitis by the buccal/oral fallback, with no interdental CAL and no %RBL charted — neither staging input exists, so the stage is unknown rather than I.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 4,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 4,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": null,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "indeterminate",
+        "grade": "indeterminate",
+        "extent": "localized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-I-from-cal",
+      "why": "Worst interdental CAL 1-2mm, nothing escalating — stage I.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-II-from-cal",
+      "why": "Worst interdental CAL in the 3-4mm band — stage II, with no complexity factor or tooth loss to escalate it.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 30,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-III-from-cal",
+      "why": "Worst interdental CAL >= 5mm — stage III.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 6,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 40,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-II-from-rbl-over-cal",
+      "why": "CAL gives band I (2mm) but %RBL of 25 gives band II — the HIGHER of the two wins.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": 25,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-III-from-rbl-over-cal",
+      "why": "CAL gives band I but %RBL over 33 gives band III.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": 55,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-I-rbl-band-floor",
+      "why": "%RBL of 14 is band I — under the 15% band-II floor. Every non-null %RBL has a band, so this does not read as 'not charted'.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": 14,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-III-from-deep-pocket",
+      "why": "CAL gives band I, but a PD of 6mm is a stage-III complexity factor. Complexity only escalates — it never lowers a band.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-I-pocket-below-complexity-threshold",
+      "why": "Deepest PD 5mm — under the 6mm complexity threshold, so no escalation.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-III-from-furcation",
+      "why": "Glickman grade II furcation involvement is a stage-III complexity factor, independent of CAL.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": 2,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-I-furcation-grade-I-only",
+      "why": "Grade I furcation is below the escalation threshold (>= II).",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": 1,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-III-from-tooth-loss-1",
+      "why": "ONE tooth lost to periodontitis raises the stage to at least III, even though CAL alone gives I. Stages I and II are defined by NO such loss (Tonetti, Greenwell & Kornman 2018, Table 3). This is the branch PR #41 fixed; pair it with stage-I-from-cal, which differs only in this field.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 1,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-III-from-tooth-loss-4",
+      "why": "Four teeth lost is the top of the stage-III band — still III, not yet IV.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 4,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-IV-from-tooth-loss-5",
+      "why": "Five teeth lost to periodontitis is the stage-IV criterion, and overrides any lower band.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 5,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "IV",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "stage-absent-tooth-cal-excluded",
+      "why": "A tooth charted with 9mm CAL and a 9mm pocket, then marked missing. Its readings must not stage the case — staging reduces over PRESENT teeth only.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 36,
+            "interdentalCal": 9,
+            "buccalOralCal": 0,
+            "maxPd": 9,
+            "present": false
+          },
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "grade-indeterminate",
+      "why": "Age is known but %RBL is not, so there is no direct ratio to compute, and both risk-factor statuses are unknown — the rate of progression cannot be judged at all. Note this is NOT grade A: 'unknown' and 'does not escalate' are different answers.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 45,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "grade-A-direct",
+      "why": "%RBL / age = 10/50 = 0.2, under 0.25 — slow progression, grade A.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 10,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "A",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": "A"
+        }
+      }
+    },
+    {
+      "id": "grade-B-direct",
+      "why": "%RBL / age = 20/50 = 0.4, in [0.25, 1.0] — grade B.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 20,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "B",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": "B"
+        }
+      }
+    },
+    {
+      "id": "grade-C-direct",
+      "why": "%RBL / age = 60/40 = 1.5, over 1.0 — rapid progression, grade C.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 40,
+          "maxRblPercent": 60,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "C",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": "C"
+        }
+      }
+    },
+    {
+      "id": "grade-direct-null-at-age-zero",
+      "why": "Age 0 with %RBL charted. The ratio is undefined, so the direct bucket stays null rather than dividing by zero; with both statuses unknown the grade is indeterminate.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 0,
+          "maxRblPercent": 40,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "grade-B-baseline-no-direct",
+      "why": "A known non-escalating status (never smoked) with no direct ratio. The baseline is B, not A — absence of a risk factor is not evidence of slow progression.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "never",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "B",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "grade-B-smoking-light",
+      "why": "Current smoker under 10 cigarettes/day — grade modifier B.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 10,
+          "toothLossPerio": 0,
+          "smokingStatus": "current",
+          "cigarettesPerDay": 5,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "B",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "B",
+          "diabetes": "A",
+          "direct": "A"
+        }
+      }
+    },
+    {
+      "id": "grade-C-smoking-heavy",
+      "why": "Current smoker at 10/day — modifier C, which overrides a direct bucket of A. The grade is the WORST of the three.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 10,
+          "toothLossPerio": 0,
+          "smokingStatus": "current",
+          "cigarettesPerDay": 10,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "C",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "C",
+          "diabetes": "A",
+          "direct": "A"
+        }
+      }
+    },
+    {
+      "id": "grade-B-diabetes-controlled",
+      "why": "Diabetes with HbA1c under 7% — modifier B.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 10,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "present",
+          "hba1c": 6.4
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "B",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "B",
+          "direct": "A"
+        }
+      }
+    },
+    {
+      "id": "grade-C-diabetes-uncontrolled",
+      "why": "Diabetes with HbA1c at 7.0% — modifier C. The threshold is inclusive.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 10,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "present",
+          "hba1c": 7
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "C",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "C",
+          "direct": "A"
+        }
+      }
+    },
+    {
+      "id": "grade-A-survives-known-negative-statuses",
+      "why": "A direct bucket of A with both statuses known and non-escalating stays A — the modifiers raise a grade, they never lower the direct ratio.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 2,
+            "buccalOralCal": 0,
+            "maxPd": 4,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": 50,
+          "maxRblPercent": 10,
+          "toothLossPerio": 0,
+          "smokingStatus": "former",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "none",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "I",
+        "grade": "A",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": "A"
+        }
+      }
+    },
+    {
+      "id": "grade-on-health-still-derived",
+      "why": "A healthy case still carries a grade. Stage and extent are 'na' because there is no periodontitis to stage, but the rate-of-progression factors are case metadata and are reported regardless.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 46,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 36,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 2,
+        "maxFurcation": null,
+        "meta": {
+          "age": 45,
+          "maxRblPercent": 50,
+          "toothLossPerio": null,
+          "smokingStatus": "current",
+          "cigarettesPerDay": 20,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "health",
+        "stage": "na",
+        "grade": "C",
+        "extent": "na",
+        "buckets": {
+          "smoking": "C",
+          "diabetes": "A",
+          "direct": "C"
+        }
+      }
+    },
+    {
+      "id": "extent-localized",
+      "why": "2 of 12 present teeth affected = 17%, under the 30% threshold — localized. Not a molar-incisor pattern, because 13 is a canine. The two affected teeth are three positions apart, so the case qualifies as periodontitis in the first place — with 16 and 15 it would not, and the extent would be 'na'.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "localized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "extent-generalized-at-threshold",
+      "why": "4 of 12 affected = 33%, at or over 30% — generalized. Includes a premolar, so the molar-incisor check does not catch it first.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          }
+        ],
+        "bopPercent": 35,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "extent-molar-incisor",
+      "why": "Affected teeth are molars and incisors ONLY, with at least one of each — the distinctive molar-incisor pattern.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          }
+        ],
+        "bopPercent": 30,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "molar-incisor",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "extent-molar-incisor-not-gated-by-percentage",
+      "why": "6 of 12 affected = 50%, which would read as generalized — but the affected set is purely molars and incisors, and the molar-incisor pattern is checked FIRST and unconditionally. It is defined by WHICH teeth are spared (canines, premolars), not by how few are affected.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          }
+        ],
+        "bopPercent": 45,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "molar-incisor",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "extent-molars-only-is-not-molar-incisor",
+      "why": "Molars only, no incisor involved — the pattern needs both, so this falls through to the percentage split (2 of 12 = 17%, localized).",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 5,
+            "buccalOralCal": 0,
+            "maxPd": 6,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "III",
+        "grade": "indeterminate",
+        "extent": "localized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "extent-incisors-only-is-not-molar-incisor",
+      "why": "Incisors only — likewise not the pattern. 12 and 22 are non-adjacent, so the case still qualifies as periodontitis.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 4,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          }
+        ],
+        "bopPercent": 20,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "localized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    },
+    {
+      "id": "extent-percentage-over-present-teeth-only",
+      "why": "2 affected of 6 PRESENT (33%, generalized), in a mouth of 12 positions where 6 are missing. The denominator is present teeth, not charted positions — otherwise every extraction would dilute the extent.",
+      "input": {
+        "teeth": [
+          {
+            "toothNo": 16,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 14,
+            "interdentalCal": 3,
+            "buccalOralCal": 0,
+            "maxPd": 5,
+            "present": true
+          },
+          {
+            "toothNo": 13,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 23,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 11,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 21,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": true
+          },
+          {
+            "toothNo": 15,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": false
+          },
+          {
+            "toothNo": 12,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": false
+          },
+          {
+            "toothNo": 22,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": false
+          },
+          {
+            "toothNo": 24,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": false
+          },
+          {
+            "toothNo": 25,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": false
+          },
+          {
+            "toothNo": 26,
+            "interdentalCal": 0,
+            "buccalOralCal": 0,
+            "maxPd": 0,
+            "present": false
+          }
+        ],
+        "bopPercent": 35,
+        "maxFurcation": null,
+        "meta": {
+          "age": null,
+          "maxRblPercent": null,
+          "toothLossPerio": 0,
+          "smokingStatus": "unknown",
+          "cigarettesPerDay": null,
+          "diabetesStatus": "unknown",
+          "hba1c": null
+        }
+      },
+      "expected": {
+        "diagnosis": "periodontitis",
+        "stage": "II",
+        "grade": "indeterminate",
+        "extent": "generalized",
+        "buckets": {
+          "smoking": "A",
+          "diabetes": "A",
+          "direct": null
+        }
+      }
+    }
+  ]
+}

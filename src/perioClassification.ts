@@ -63,10 +63,20 @@ export interface PerioDerivationInput {
 
 // ---- Output shape -----------------------------------------------------
 
-export type PerioDiagnosis = "health" | "gingivitis" | "periodontitis";
-export type PerioStage = "na" | "I" | "II" | "III" | "IV" | "indeterminate";
-export type PerioGrade = "A" | "B" | "C" | "indeterminate";
-export type PerioExtent = "na" | "localized" | "generalized" | "molar-incisor";
+// The four output vocabularies as runtime tuples, with the union types derived
+// FROM them rather than declared beside them. The published conformance vectors
+// (`spec/perio-classification-vectors.json`) assert they cover every value of
+// each axis, and a coverage check against a hand-kept list would go stale the
+// moment a value were added — this way it cannot.
+export const PERIO_DIAGNOSES = ["health", "gingivitis", "periodontitis"] as const;
+export const PERIO_STAGES = ["na", "I", "II", "III", "IV", "indeterminate"] as const;
+export const PERIO_GRADES = ["A", "B", "C", "indeterminate"] as const;
+export const PERIO_EXTENTS = ["na", "localized", "generalized", "molar-incisor"] as const;
+
+export type PerioDiagnosis = typeof PERIO_DIAGNOSES[number];
+export type PerioStage = typeof PERIO_STAGES[number];
+export type PerioGrade = typeof PERIO_GRADES[number];
+export type PerioExtent = typeof PERIO_EXTENTS[number];
 
 export interface PerioClassification {
   diagnosis: PerioDiagnosis;

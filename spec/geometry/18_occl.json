@@ -1,0 +1,3307 @@
+{
+  "geometryVersion": "1.0.0",
+  "notice": "GENERATED from src/assets/teeth-svgs/measured/18_occl.svg by tools/toothgen/build_geometry.py. Do not hand-edit. Curves are flattened to polylines within flattenTolerance template units; transforms are baked into the coordinates; paint is published verbatim, not flattened.",
+  "template": "18_occl",
+  "viewBox": {
+    "minX": 0.0,
+    "minY": 0.0,
+    "width": 48.2,
+    "height": 41.5
+  },
+  "flattenTolerance": 0.05,
+  "coordinatePrecision": 3,
+  "registration": {
+    "data-tooth-template": "18_occl",
+    "data-cusp-count": "3",
+    "data-groove-pattern": "irregular",
+    "data-crown-left": "8.898",
+    "data-crown-right": "38",
+    "data-bridge-anchor-y": "20.944",
+    "data-bridge-anchor-height": "2.8"
+  },
+  "paints": {
+    "toothgen-18_occl-linear-gradient-16-occl-0": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "8",
+        "y1": "-2065.3",
+        "x2": "39.9",
+        "y2": "-2065.3",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-1": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "5.8",
+        "y1": "-2065.3",
+        "x2": "39.9",
+        "y2": "-2065.3",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-2": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "7.9",
+        "y1": "-2065.4",
+        "x2": "40.8",
+        "y2": "-2065.4",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-3": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "5.8",
+        "y1": "-2065.4",
+        "x2": "40.8",
+        "y2": "-2065.4",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-4": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "5.8",
+        "y1": "-2065.4",
+        "x2": "40.8",
+        "y2": "-2065.4",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-5": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "37.3",
+        "y1": "-2069.4",
+        "x2": "30.4",
+        "y2": "-2057.3",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-6": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "10.7",
+        "y1": "-2051.9",
+        "x2": "21.2",
+        "y2": "-2062.3",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-7": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "28.6",
+        "y1": "-2047.7",
+        "x2": "28.6",
+        "y2": "-2063.4",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0f0f0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-8": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "30.7",
+        "y1": "-2081.8",
+        "x2": "19.7",
+        "y2": "-2062.6",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-9": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "32.2",
+        "y1": "-2075.9",
+        "x2": "32.2",
+        "y2": "-2062.7",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-10": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "6.7",
+        "y1": "-2074.8",
+        "x2": "15.5",
+        "y2": "-2069.7",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-tooth-occlusal-light, #f0eff0)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-tooth-occlusal-shade, #e2d4c8)"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-11": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "23.5",
+        "y1": "3100.8",
+        "x2": "23.5",
+        "y2": "3122",
+        "gradientTransform": "translate(0 -3090.7732)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "#c8c9c9"
+        },
+        {
+          "offset": "1",
+          "stop-color": "#828282"
+        }
+      ]
+    },
+    "toothgen-18_occl-linear-gradient-16-occl-12": {
+      "type": "linearGradient",
+      "attributes": {
+        "x1": "15.3",
+        "y1": "-2064.8",
+        "x2": "31.7",
+        "y2": "-2064.8",
+        "gradientTransform": "translate(0 -2044.4678) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": ".3",
+          "stop-color": "#cf0",
+          "stop-opacity": ".5"
+        },
+        {
+          "offset": "1",
+          "stop-color": "#b4c500"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-0": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "24.3",
+        "cy": "23.7",
+        "fx": "24.3",
+        "fy": "23.7",
+        "r": "17.8",
+        "gradientTransform": "translate(0 42.6) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-metal-ceramic-0, #feff5f)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-metal-ceramic-1, #f9fc60)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-metal-ceramic-2, #edf564)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-metal-ceramic-3, #d8ea6b)"
+        },
+        {
+          "offset": ".5",
+          "stop-color": "var(--odon-rest-metal-ceramic-4, #bbd975)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-metal-ceramic-5, #95c482)"
+        },
+        {
+          "offset": ".8",
+          "stop-color": "var(--odon-rest-metal-ceramic-6, #68ab91)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-metal-ceramic-7, #328da3)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-metal-ceramic-8, #0071b5)"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-1": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "23.5",
+        "cy": "21.8",
+        "fx": "23.5",
+        "fy": "21.8",
+        "r": "17.8",
+        "gradientTransform": "translate(0 42.6) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-metal-ceramic-0, #feff5f)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-metal-ceramic-1, #f9fc60)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-metal-ceramic-2, #edf564)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-metal-ceramic-3, #d8ea6b)"
+        },
+        {
+          "offset": ".5",
+          "stop-color": "var(--odon-rest-metal-ceramic-4, #bbd975)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-metal-ceramic-5, #95c482)"
+        },
+        {
+          "offset": ".8",
+          "stop-color": "var(--odon-rest-metal-ceramic-6, #68ab91)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-metal-ceramic-7, #328da3)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-metal-ceramic-8, #0071b5)"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-2": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "24.3",
+        "cy": "23.7",
+        "fx": "24.3",
+        "fy": "23.7",
+        "r": "17.8",
+        "gradientTransform": "translate(0 42.6) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-0, #fff)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-1, #fdf3ea)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-emax-2, #f9d8b9)"
+        },
+        {
+          "offset": ".3",
+          "stop-color": "var(--odon-rest-emax-3, #f5c18f)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-emax-4, #f2ae6c)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-emax-5, #f09f52)"
+        },
+        {
+          "offset": ".7",
+          "stop-color": "var(--odon-rest-emax-6, #ef953f)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-emax-7, #ee8f33)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-emax-8, #ee8d30)"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-3": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "23.4",
+        "cy": "47.6",
+        "fx": "23.4",
+        "fy": "47.6",
+        "r": "17.8",
+        "gradientTransform": "translate(0 -26.8)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-0, #fff)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-1, #fdf3ea)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-emax-2, #f9d8b9)"
+        },
+        {
+          "offset": ".3",
+          "stop-color": "var(--odon-rest-emax-3, #f5c18f)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-emax-4, #f2ae6c)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-emax-5, #f09f52)"
+        },
+        {
+          "offset": ".7",
+          "stop-color": "var(--odon-rest-emax-6, #ef953f)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-emax-7, #ee8f33)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-emax-8, #ee8d30)"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-4": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "23.7",
+        "cy": "21.8",
+        "fx": "23.7",
+        "fy": "21.8",
+        "r": "17.5",
+        "gradientTransform": "translate(0 42.6) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-0, #fff)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-1, #fdf3ea)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-emax-2, #f9d8b9)"
+        },
+        {
+          "offset": ".3",
+          "stop-color": "var(--odon-rest-emax-3, #f5c18f)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-emax-4, #f2ae6c)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-emax-5, #f09f52)"
+        },
+        {
+          "offset": ".7",
+          "stop-color": "var(--odon-rest-emax-6, #ef953f)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-emax-7, #ee8f33)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-emax-8, #ee8d30)"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-5": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "23.7",
+        "cy": "21.9",
+        "fx": "23.7",
+        "fy": "21.9",
+        "r": "17.5",
+        "gradientTransform": "translate(0 42.6) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-0, #fff)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-1, #fdf3ea)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-emax-2, #f9d8b9)"
+        },
+        {
+          "offset": ".3",
+          "stop-color": "var(--odon-rest-emax-3, #f5c18f)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-emax-4, #f2ae6c)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-emax-5, #f09f52)"
+        },
+        {
+          "offset": ".7",
+          "stop-color": "var(--odon-rest-emax-6, #ef953f)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-emax-7, #ee8f33)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-emax-8, #ee8d30)"
+        }
+      ]
+    },
+    "toothgen-18_occl-radial-gradient-16-occl-6": {
+      "type": "radialGradient",
+      "attributes": {
+        "cx": "24.1",
+        "cy": "33.9",
+        "fx": "24.1",
+        "fy": "33.9",
+        "r": "12.3",
+        "gradientTransform": "translate(0 42.6) scale(1 -1)",
+        "gradientUnits": "userSpaceOnUse"
+      },
+      "stops": [
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-0, #fff)"
+        },
+        {
+          "offset": "0",
+          "stop-color": "var(--odon-rest-emax-1, #fdf3ea)"
+        },
+        {
+          "offset": ".2",
+          "stop-color": "var(--odon-rest-emax-2, #f9d8b9)"
+        },
+        {
+          "offset": ".3",
+          "stop-color": "var(--odon-rest-emax-3, #f5c18f)"
+        },
+        {
+          "offset": ".4",
+          "stop-color": "var(--odon-rest-emax-4, #f2ae6c)"
+        },
+        {
+          "offset": ".6",
+          "stop-color": "var(--odon-rest-emax-5, #f09f52)"
+        },
+        {
+          "offset": ".7",
+          "stop-color": "var(--odon-rest-emax-6, #ef953f)"
+        },
+        {
+          "offset": ".9",
+          "stop-color": "var(--odon-rest-emax-7, #ee8f33)"
+        },
+        {
+          "offset": "1",
+          "stop-color": "var(--odon-rest-emax-8, #ee8d30)"
+        }
+      ]
+    }
+  },
+  "layers": [
+    {
+      "id": "base",
+      "path": [
+        "base"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "gum-base",
+      "path": [
+        "base",
+        "gum-base"
+      ],
+      "parent": 0,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tooth-variants",
+      "path": [
+        "tooth-variants"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tooth-crownprep",
+      "path": [
+        "tooth-variants",
+        "tooth-crownprep"
+      ],
+      "parent": 2,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "tooth",
+      "path": [
+        "tooth"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "tooth-base",
+      "path": [
+        "tooth",
+        "tooth-base"
+      ],
+      "parent": 4,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "cusps",
+      "path": [
+        "tooth",
+        "tooth-base",
+        "cusps"
+      ],
+      "parent": 5,
+      "style": {},
+      "data": {
+        "data-toothgen-anatomy": "cusps",
+        "data-cusp-count": "3"
+      }
+    },
+    {
+      "id": "fissure",
+      "path": [
+        "tooth",
+        "tooth-base",
+        "fissure"
+      ],
+      "parent": 5,
+      "style": {},
+      "data": {
+        "data-toothgen-anatomy": "grooves",
+        "data-groove-pattern": "irregular"
+      }
+    },
+    {
+      "id": "surfaces",
+      "path": [
+        "surfaces"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "caries",
+      "path": [
+        "surfaces",
+        "caries"
+      ],
+      "parent": 8,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "caries-mesial",
+      "path": [
+        "surfaces",
+        "caries",
+        "caries-mesial"
+      ],
+      "parent": 9,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "caries-distal",
+      "path": [
+        "surfaces",
+        "caries",
+        "caries-distal"
+      ],
+      "parent": 9,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "caries-occlusal",
+      "path": [
+        "surfaces",
+        "caries",
+        "caries-occlusal"
+      ],
+      "parent": 9,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "subcaries",
+      "path": [
+        "surfaces",
+        "subcaries"
+      ],
+      "parent": 8,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "fillings",
+      "path": [
+        "surfaces",
+        "fillings"
+      ],
+      "parent": 8,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "amalgam",
+      "path": [
+        "surfaces",
+        "fillings",
+        "amalgam"
+      ],
+      "parent": 14,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "composite",
+      "path": [
+        "surfaces",
+        "fillings",
+        "composite"
+      ],
+      "parent": 14,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "gic",
+      "path": [
+        "surfaces",
+        "fillings",
+        "gic"
+      ],
+      "parent": 14,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "temporary",
+      "path": [
+        "surfaces",
+        "fillings",
+        "temporary"
+      ],
+      "parent": 14,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "defect",
+      "path": [
+        "surfaces",
+        "fillings",
+        "defect"
+      ],
+      "parent": 14,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "contact-point",
+      "path": [
+        "surfaces",
+        "contact-point"
+      ],
+      "parent": 8,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "mesial-no-contact-point",
+      "path": [
+        "surfaces",
+        "contact-point",
+        "mesial-no-contact-point"
+      ],
+      "parent": 20,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "distal-no-contact-point",
+      "path": [
+        "surfaces",
+        "contact-point",
+        "distal-no-contact-point"
+      ],
+      "parent": 20,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "fissure-sealing",
+      "path": [
+        "surfaces",
+        "fissure-sealing"
+      ],
+      "parent": 8,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "fissure-sealing-occlusal",
+      "path": [
+        "surfaces",
+        "fissure-sealing",
+        "fissure-sealing-occlusal"
+      ],
+      "parent": 23,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "restorations",
+      "path": [
+        "restorations"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "implant",
+      "path": [
+        "restorations",
+        "implant"
+      ],
+      "parent": 25,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "implant-base",
+      "path": [
+        "restorations",
+        "implant",
+        "implant-base"
+      ],
+      "parent": 26,
+      "style": {
+        "filter": "var(--odon-implant-tint, none)"
+      },
+      "data": {}
+    },
+    {
+      "id": "prosthesis-implant",
+      "path": [
+        "restorations",
+        "prosthesis-implant"
+      ],
+      "parent": 25,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "prosthesis",
+      "path": [
+        "restorations",
+        "prosthesis"
+      ],
+      "parent": 25,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "telescope",
+      "path": [
+        "restorations",
+        "telescope"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "telescope-crown",
+      "path": [
+        "restorations",
+        "telescope",
+        "telescope-crown"
+      ],
+      "parent": 30,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "zircon",
+      "path": [
+        "restorations",
+        "zircon"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "metal",
+      "path": [
+        "restorations",
+        "metal"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "metal-ceramic",
+      "path": [
+        "restorations",
+        "metal-ceramic"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "gold",
+      "path": [
+        "restorations",
+        "gold"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "emax",
+      "path": [
+        "restorations",
+        "emax"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "gradia",
+      "path": [
+        "restorations",
+        "gradia"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "temporary-restorations",
+      "path": [
+        "restorations",
+        "temporary-restorations"
+      ],
+      "parent": 25,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "ortho",
+      "path": [
+        "ortho"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "missing-closed",
+      "path": [
+        "ortho",
+        "missing-closed"
+      ],
+      "parent": 39,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "ortho-bracket",
+      "path": [
+        "ortho",
+        "ortho-bracket"
+      ],
+      "parent": 39,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "arrows",
+      "path": [
+        "ortho",
+        "arrows"
+      ],
+      "parent": 39,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "arrow-distal",
+      "path": [
+        "ortho",
+        "arrows",
+        "arrow-distal"
+      ],
+      "parent": 42,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "arrow-mesial",
+      "path": [
+        "ortho",
+        "arrows",
+        "arrow-mesial"
+      ],
+      "parent": 42,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "arrow-rotation",
+      "path": [
+        "ortho",
+        "arrows",
+        "arrow-rotation"
+      ],
+      "parent": 42,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "plan",
+      "path": [
+        "plan"
+      ],
+      "parent": null,
+      "style": {},
+      "data": {}
+    },
+    {
+      "id": "extraction-plan",
+      "path": [
+        "plan",
+        "extraction-plan"
+      ],
+      "parent": 46,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "crown-needed",
+      "path": [
+        "plan",
+        "crown-needed"
+      ],
+      "parent": 46,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    },
+    {
+      "id": "crown-replace",
+      "path": [
+        "plan",
+        "crown-replace"
+      ],
+      "parent": 46,
+      "style": {
+        "display": "none"
+      },
+      "data": {}
+    }
+  ],
+  "shapes": [
+    {
+      "element": "path",
+      "layer": 0,
+      "style": {
+        "fill": "var(--odon-bone, #fdecc5)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[43.99,39.5],[42.333,39.825],[40.649,40.006],[38.74,40.0],[36.965,39.916],[35.524,39.925],[33.74,40.0],[30.165,39.788],[25.9,39.8],[23.411,39.941],[20.93,40.25],[18.621,40.559],[16.65,40.7],[14.235,40.675],[12.57,40.5],[10.396,40.264],[8.861,40.037],[7.65,39.8],[7.058,39.741],[6.431,39.762],[5.213,39.875],[4.691,39.882],[4.275,39.8],[4.0,39.587],[3.9,39.2],[3.9,2.7],[8.48,2.2],[21.65,1.1],[37.65,1.1],[44.07,1.5],[44.07,41.5],[44.07,39.5]]
+        }
+      ],
+      "id": "bone-base"
+    },
+    {
+      "element": "path",
+      "layer": 1,
+      "style": {
+        "fill": "var(--odon-gum, #f79f9a)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.15,2.4],[28.477,1.837],[36.255,1.655],[38.985,1.674],[40.49,1.8],[41.609,2.067],[42.189,2.138],[42.564,2.039],[43.07,1.8],[43.599,1.439],[43.738,1.229],[43.79,1.012],[43.752,0.801],[43.621,0.605],[43.395,0.434],[43.07,0.3],[42.155,0.128],[40.944,0.05],[37.82,0.1],[31.422,0.5],[26.9,0.9],[23.849,1.189],[21.619,1.337],[16.15,1.4],[12.883,1.328],[10.515,1.2],[8.379,1.147],[5.81,1.3],[4.608,1.475],[3.986,1.687],[3.856,1.802],[3.828,1.919],[4.02,2.15],[4.446,2.362],[4.992,2.537],[5.98,2.7],[9.989,2.662],[13.06,2.4]]
+        }
+      ],
+      "id": "gum-line-2"
+    },
+    {
+      "element": "path",
+      "layer": 1,
+      "style": {
+        "fill": "var(--odon-gum, #f79f9a)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[34.91,39.2],[19.737,39.425],[12.027,39.453],[9.318,39.372],[7.82,39.2],[6.667,38.891],[6.091,38.825],[5.735,38.947],[5.24,39.2],[4.711,39.561],[4.572,39.771],[4.52,39.988],[4.558,40.199],[4.689,40.395],[4.915,40.566],[5.24,40.7],[6.187,40.888],[7.386,41.0],[10.41,41.0],[13.673,40.934],[16.774,40.775],[21.33,40.4],[24.335,40.17],[26.541,40.062],[32.0,40.1],[34.62,40.189],[37.021,40.362],[39.455,40.48],[42.17,40.4],[43.322,40.254],[43.914,40.053],[44.034,39.939],[44.056,39.82],[43.86,39.575],[43.437,39.339],[42.898,39.134],[41.92,38.9],[39.548,38.816],[37.951,38.825],[34.92,38.9],[34.92,39.2]]
+        }
+      ],
+      "id": "gum-line-1"
+    },
+    {
+      "element": "path",
+      "layer": 2,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-0)",
+        "stroke": "var(--odon-tooth-outline, #c8c8c8)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "var(--odon-tooth-outline-width, 1)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.147,11.695],[37.051,11.756],[36.66,11.802],[35.4,11.712],[34.125,11.642],[33.715,11.711],[33.607,11.788],[33.58,11.9],[33.652,12.277],[33.841,12.781],[34.415,14.0],[34.989,15.219],[35.178,15.723],[35.25,16.1],[35.168,16.409],[34.95,16.731],[34.29,17.4],[33.63,18.069],[33.413,18.391],[33.33,18.7],[33.408,19.129],[33.615,19.522],[34.235,20.25],[34.84,20.978],[35.028,21.371],[35.08,21.8],[34.973,22.094],[34.689,22.5],[33.83,23.5],[32.971,24.5],[32.687,24.906],[32.58,25.2],[32.694,25.566],[32.995,25.917],[33.894,26.588],[34.761,27.239],[35.021,27.567],[35.08,27.9],[34.913,28.216],[34.575,28.497],[33.61,29.0],[32.63,29.503],[32.274,29.784],[32.08,30.1],[32.084,30.264],[32.179,30.421],[32.593,30.714],[33.934,31.262],[34.646,31.538],[35.243,31.83],[35.617,32.147],[35.686,32.318],[35.66,32.5],[35.173,33.354],[34.598,34.116],[33.95,34.789],[33.241,35.375],[32.486,35.877],[31.699,36.297],[30.892,36.637],[30.08,36.9],[27.5,37.5],[25.625,38.062],[23.75,38.7],[22.94,38.855],[22.135,38.888],[21.345,38.827],[20.58,38.7],[19.205,38.55],[17.83,38.4],[16.635,38.252],[15.446,38.038],[14.305,37.655],[13.764,37.368],[13.25,37.0],[12.484,36.255],[11.803,35.388],[11.2,34.427],[10.67,33.4],[10.758,33.186],[11.095,32.852],[12.201,31.863],[12.812,31.229],[13.355,30.517],[13.75,29.737],[13.92,28.9],[13.828,28.164],[13.538,27.647],[13.115,27.293],[12.626,27.05],[11.716,26.678],[11.428,26.442],[11.34,26.1],[11.443,24.3],[11.596,23.288],[11.92,22.2],[12.348,21.258],[12.723,20.588],[12.989,20.048],[13.09,19.5],[13.035,18.743],[12.788,18.222],[12.412,17.865],[11.975,17.6],[11.542,17.354],[11.178,17.053],[10.948,16.626],[10.92,16.0],[11.174,14.802],[11.515,13.988],[11.871,13.23],[12.17,12.2],[12.363,10.698],[12.48,9.038],[12.567,7.658],[12.67,7.0],[13.619,5.847],[14.693,4.825],[15.859,3.991],[17.09,3.4],[18.755,3.038],[20.42,2.9]]
+        }
+      ],
+      "id": "tooth-broken-mesial-distal"
+    },
+    {
+      "element": "path",
+      "layer": 2,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-1)",
+        "stroke": "var(--odon-tooth-outline, #c8c8c8)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "var(--odon-tooth-outline-width, 1)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.147,11.695],[37.051,11.756],[36.66,11.802],[35.4,11.712],[34.125,11.642],[33.715,11.711],[33.607,11.788],[33.58,11.9],[33.652,12.277],[33.841,12.781],[34.415,14.0],[34.989,15.219],[35.178,15.723],[35.25,16.1],[35.168,16.409],[34.95,16.731],[34.29,17.4],[33.63,18.069],[33.413,18.391],[33.33,18.7],[33.408,19.129],[33.615,19.522],[34.235,20.25],[34.84,20.978],[35.028,21.371],[35.08,21.8],[34.973,22.094],[34.689,22.5],[33.83,23.5],[32.971,24.5],[32.687,24.906],[32.58,25.2],[32.694,25.566],[32.995,25.917],[33.894,26.588],[34.761,27.239],[35.021,27.567],[35.08,27.9],[34.913,28.216],[34.575,28.497],[33.61,29.0],[32.63,29.503],[32.274,29.784],[32.08,30.1],[32.084,30.264],[32.179,30.421],[32.593,30.714],[33.934,31.262],[34.646,31.538],[35.243,31.83],[35.617,32.147],[35.686,32.318],[35.66,32.5],[35.173,33.354],[34.598,34.116],[33.95,34.789],[33.241,35.375],[32.486,35.877],[31.699,36.297],[30.892,36.637],[30.08,36.9],[27.5,37.5],[25.625,38.062],[23.75,38.7],[22.94,38.855],[22.135,38.888],[21.345,38.827],[20.58,38.7],[19.205,38.55],[17.83,38.4],[16.635,38.252],[15.446,38.038],[14.305,37.655],[13.764,37.368],[13.25,37.0],[12.484,36.255],[11.803,35.388],[11.2,34.427],[10.67,33.4],[10.094,32.239],[9.618,31.013],[9.25,29.73],[9.0,28.4],[8.868,27.409],[8.821,26.4],[8.83,24.4],[8.898,23.277],[9.06,21.938],[9.41,19.1],[9.795,15.9],[9.984,14.291],[10.24,12.7],[10.629,11.164],[11.158,9.713],[11.809,8.355],[12.57,7.1],[13.519,5.947],[14.593,4.925],[15.759,4.091],[16.99,3.5],[18.655,3.138],[20.32,3.0],[20.4,3.0]]
+        }
+      ],
+      "id": "tooth-broken-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 2,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-2)",
+        "stroke": "var(--odon-tooth-outline, #c8c8c8)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "var(--odon-tooth-outline-width, 1)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.652,33.222],[10.662,32.95],[10.943,32.417],[11.479,31.892],[12.158,31.363],[12.863,30.819],[13.481,30.252],[13.898,29.649],[13.996,29.331],[14.0,29.0],[13.814,28.564],[13.479,28.211],[12.583,27.638],[12.131,27.358],[11.75,27.045],[11.495,26.669],[11.42,26.2],[11.511,25.338],[11.71,24.25],[11.909,23.163],[12.0,22.3],[12.047,21.963],[12.17,21.625],[12.551,20.95],[12.949,20.275],[13.17,19.6],[13.126,19.097],[12.903,18.631],[12.558,18.194],[12.149,17.775],[11.363,16.956],[11.1,16.538],[11.0,16.1],[11.047,15.625],[11.171,15.113],[11.561,14.05],[11.983,13.063],[12.25,12.3],[12.344,11.539],[12.341,10.827],[12.219,9.513],[12.188,8.895],[12.237,8.292],[12.41,7.697],[12.75,7.1],[13.699,5.947],[14.773,4.925],[15.939,4.091],[17.17,3.5],[18.835,3.138],[20.5,3.0],[20.42,3.0]]
+        }
+      ],
+      "id": "tooth-broken-distal"
+    },
+    {
+      "element": "path",
+      "layer": 3,
+      "style": {
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-3)",
+        "stroke": "var(--odon-tooth-outline, #c8c8c8)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "var(--odon-tooth-outline-width, 1)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "tooth-crownprep-outer"
+    },
+    {
+      "element": "path",
+      "layer": 3,
+      "style": {
+        "fill": "var(--odon-tooth-body, #eaeaea)",
+        "stroke": "var(--odon-tooth-outline, #c8c8c8)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "var(--odon-tooth-outline-width, 1)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[21.41,7.2],[23.42,7.325],[25.49,7.6],[26.899,7.738],[28.24,8.1],[29.82,8.8],[30.492,9.139],[31.124,9.562],[31.709,10.08],[32.24,10.7],[32.711,11.32],[33.118,11.988],[33.461,12.711],[33.74,13.5],[33.929,14.25],[33.99,15.0],[34.209,16.75],[34.259,17.616],[34.24,18.5],[34.24,21.1],[34.199,22.8],[34.101,23.659],[33.91,24.5],[33.379,26.775],[33.054,27.875],[32.66,28.9],[32.311,29.538],[31.895,30.105],[31.421,30.603],[30.901,31.037],[29.767,31.727],[28.58,32.2],[27.654,32.438],[26.66,32.6],[25.285,33.012],[23.91,33.5],[23.335,33.584],[22.745,33.575],[21.58,33.5],[20.55,33.387],[19.58,33.2],[18.694,33.155],[17.818,32.987],[16.99,32.652],[16.25,32.1],[15.67,31.537],[15.166,30.9],[14.724,30.187],[14.33,29.4],[13.581,27.675],[13.08,25.8],[12.943,24.3],[13.0,22.8],[13.146,20.85],[13.42,18.9],[13.721,16.512],[14.09,14.2],[14.386,13.081],[14.778,12.0],[15.263,10.994],[15.84,10.1],[16.56,9.242],[17.341,8.487],[18.184,7.864],[19.09,7.4],[19.679,7.212],[20.3,7.1],[20.921,7.062],[21.51,7.1]]
+        }
+      ],
+      "id": "tooth-crownprep-inner"
+    },
+    {
+      "element": "path",
+      "layer": 5,
+      "style": {
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-4)",
+        "stroke": "var(--odon-tooth-outline, #c8c8c8)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "var(--odon-tooth-outline-width, 1)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "background-cusp"
+    },
+    {
+      "element": "path",
+      "layer": 6,
+      "style": {
+        "fill": "var(--odon-tooth-cusp, #f4f1e8)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[12.09,13.47],[12.217,12.245],[12.578,11.173],[13.137,10.243],[13.863,9.446],[14.722,8.772],[15.681,8.209],[16.706,7.749],[17.765,7.38],[19.849,6.877],[21.667,6.619],[23.44,6.51],[25.438,6.588],[27.186,6.809],[28.702,7.152],[30.002,7.598],[31.102,8.124],[32.019,8.712],[32.77,9.341],[33.371,9.99],[33.84,10.639],[34.191,11.268],[34.613,12.383],[34.768,13.171],[34.79,13.47],[34.663,14.693],[34.302,15.764],[33.743,16.692],[33.017,17.488],[32.158,18.162],[31.199,18.723],[30.174,19.183],[29.115,19.551],[27.031,20.053],[25.213,20.311],[23.44,20.42],[21.442,20.342],[19.694,20.121],[18.178,19.779],[16.878,19.334],[15.778,18.808],[14.861,18.221],[14.11,17.593],[13.509,16.945],[13.04,16.297],[12.689,15.669],[12.267,14.556],[12.112,13.769]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 6,
+      "style": {
+        "fill": "var(--odon-tooth-cusp, #f4f1e8)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[12.09,28.42],[12.152,27.195],[12.325,26.123],[12.596,25.193],[12.946,24.396],[13.361,23.722],[13.824,23.159],[14.319,22.699],[14.83,22.33],[15.836,21.827],[16.714,21.569],[17.57,21.46],[18.533,21.538],[19.376,21.759],[20.106,22.102],[20.732,22.548],[21.263,23.074],[21.705,23.662],[22.066,24.291],[22.356,24.94],[22.752,26.218],[22.955,27.332],[23.04,28.42],[22.979,29.645],[22.805,30.717],[22.535,31.647],[22.185,32.444],[21.771,33.118],[21.309,33.681],[20.815,34.141],[20.305,34.51],[19.301,35.013],[18.425,35.271],[17.57,35.38],[16.605,35.302],[15.761,35.081],[15.029,34.738],[14.402,34.293],[13.871,33.766],[13.428,33.178],[13.065,32.549],[12.775,31.9],[12.379,30.622],[12.176,29.508]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 6,
+      "style": {
+        "fill": "var(--odon-tooth-cusp, #f4f1e8)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[23.85,28.42],[23.912,27.195],[24.085,26.123],[24.356,25.193],[24.706,24.396],[25.121,23.722],[25.584,23.159],[26.079,22.699],[26.59,22.33],[27.596,21.827],[28.474,21.569],[29.33,21.46],[30.293,21.538],[31.136,21.759],[31.866,22.102],[32.492,22.548],[33.023,23.074],[33.465,23.662],[33.826,24.291],[34.116,24.94],[34.512,26.218],[34.715,27.332],[34.8,28.42],[34.739,29.645],[34.565,30.717],[34.295,31.647],[33.945,32.444],[33.531,33.118],[33.069,33.681],[32.575,34.141],[32.065,34.51],[31.061,35.013],[30.185,35.271],[29.33,35.38],[28.365,35.302],[27.521,35.081],[26.789,34.738],[26.162,34.293],[25.631,33.766],[25.188,33.178],[24.825,32.549],[24.535,31.9],[24.139,30.622],[23.936,29.508]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 7,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-tooth-groove, #8f8f8f)",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "stroke-width": ".65px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[23.44,11.71],[22.08,20.94],[17.76,29.6]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 7,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-tooth-groove, #8f8f8f)",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "stroke-width": ".65px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[22.08,20.94],[28.43,30.76]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 9,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-caries, #0a1018)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[18.74,38.0],[19.54,38.32],[20.501,38.538],[21.54,38.661],[22.57,38.7],[24.06,38.608],[25.38,38.338],[26.482,37.898],[27.32,37.3],[28.0,36.613],[28.015,36.498],[27.99,36.3],[27.754,35.972],[27.343,35.7],[26.78,35.479],[26.092,35.306],[24.43,35.091],[22.553,35.025],[20.651,35.081],[18.92,35.231],[17.552,35.447],[16.74,35.7],[16.6,35.946],[16.653,36.227],[16.86,36.528],[17.178,36.838],[17.983,37.43],[18.74,37.9]]
+        }
+      ],
+      "id": "caries-lingual"
+    },
+    {
+      "element": "path",
+      "layer": 9,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-caries, #0a1018)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.41,5.8],[20.21,6.12],[21.171,6.338],[22.21,6.461],[23.24,6.5],[24.73,6.406],[26.05,6.125],[27.152,5.656],[27.607,5.352],[27.99,5.0],[28.67,4.275],[28.685,4.184],[28.66,4.0],[28.411,3.674],[27.99,3.404],[27.421,3.188],[26.728,3.022],[25.065,2.822],[23.193,2.775],[21.3,2.85],[19.578,3.016],[18.218,3.243],[17.41,3.5],[17.27,3.746],[17.323,4.027],[17.53,4.328],[17.848,4.638],[18.653,5.23],[19.41,5.7]]
+        }
+      ],
+      "id": "caries-buccal"
+    },
+    {
+      "element": "path",
+      "layer": 10,
+      "style": {
+        "fill": "var(--odon-caries, #0a1018)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.66,28.6],[35.917,28.576],[36.158,28.469],[36.592,28.027],[36.964,27.316],[37.278,26.378],[37.535,25.254],[37.738,23.984],[37.991,21.175],[38.058,18.282],[37.956,15.634],[37.707,13.564],[37.533,12.848],[37.33,12.4],[37.14,12.071],[36.894,11.884],[36.606,11.806],[36.289,11.8],[35.621,11.866],[35.298,11.867],[35.0,11.8],[34.776,11.756],[34.572,11.806],[34.214,12.145],[33.911,12.74],[33.648,13.513],[33.175,15.273],[32.934,16.105],[32.67,16.8],[32.573,17.079],[32.412,17.321],[31.945,17.722],[30.735,18.4],[30.167,18.794],[29.742,19.303],[29.61,19.619],[29.547,19.986],[29.563,20.41],[29.67,20.9],[30.027,21.749],[30.456,22.252],[30.927,22.494],[31.409,22.563],[32.284,22.517],[32.617,22.575],[32.84,22.8],[33.186,23.838],[33.601,25.325],[34.093,26.85],[34.37,27.498],[34.67,28.0],[35.59,28.7]]
+        }
+      ],
+      "id": "mesial-shape"
+    },
+    {
+      "element": "path",
+      "layer": 10,
+      "style": {
+        "fill": "var(--odon-caries-highlight, #fff)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.08,21.5],[34.543,21.548],[34.169,21.679],[33.941,21.879],[33.844,22.13],[33.862,22.415],[33.977,22.718],[34.435,23.312],[35.088,23.78],[35.447,23.925],[35.806,23.989],[36.148,23.955],[36.456,23.806],[36.716,23.527],[36.91,23.1],[36.968,22.769],[36.908,22.456],[36.753,22.172],[36.525,21.925],[35.94,21.581],[35.33,21.5],[35.0,21.5]]
+        }
+      ],
+      "id": "mesial-patch2"
+    },
+    {
+      "element": "path",
+      "layer": 10,
+      "style": {
+        "fill": "var(--odon-caries-highlight, #fff)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[36.91,14.6],[36.623,14.394],[36.303,14.259],[35.609,14.175],[34.919,14.298],[34.325,14.575],[33.918,14.955],[33.814,15.168],[33.791,15.387],[33.861,15.607],[34.034,15.82],[34.324,16.019],[34.74,16.2],[35.33,16.316],[35.841,16.303],[36.269,16.182],[36.605,15.975],[36.844,15.702],[36.979,15.384],[37.003,15.043],[36.91,14.7]]
+        }
+      ],
+      "id": "mesial-patch1"
+    },
+    {
+      "element": "path",
+      "layer": 11,
+      "style": {
+        "fill": "var(--odon-caries, #0a1018)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.4,25.9],[13.726,25.813],[13.961,25.668],[14.115,25.47],[14.199,25.225],[14.196,24.613],[14.036,23.875],[13.576,22.187],[13.441,21.323],[13.48,20.5],[14.031,18.025],[14.293,16.78],[14.457,15.625],[14.458,14.629],[14.376,14.213],[14.228,13.863],[14.006,13.587],[13.701,13.396],[13.305,13.297],[12.81,13.3],[12.221,13.308],[11.548,13.288],[10.923,13.398],[10.67,13.553],[10.48,13.8],[9.826,15.12],[9.315,16.745],[8.964,18.551],[8.791,20.413],[8.814,22.203],[9.05,23.798],[9.253,24.483],[9.516,25.072],[9.841,25.55],[10.23,25.9],[11.259,26.633],[11.381,26.77],[11.334,26.812],[11.002,26.786],[10.854,26.804],[10.81,26.9],[10.896,27.306],[11.123,27.6],[11.443,27.744],[11.81,27.7],[12.269,27.5],[12.48,27.3],[13.48,25.9]]
+        }
+      ],
+      "id": "distal-shape"
+    },
+    {
+      "element": "path",
+      "layer": 11,
+      "style": {
+        "fill": "var(--odon-caries-highlight, #fff)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[12.82,18.3],[13.133,17.962],[13.327,17.506],[13.406,16.985],[13.374,16.45],[13.237,15.952],[12.999,15.544],[12.665,15.276],[12.24,15.2],[12.023,15.257],[11.841,15.382],[11.576,15.797],[11.44,16.357],[11.428,16.975],[11.532,17.565],[11.748,18.041],[12.069,18.314],[12.267,18.349],[12.49,18.3]]
+        }
+      ],
+      "id": "distal-patch2"
+    },
+    {
+      "element": "path",
+      "layer": 11,
+      "style": {
+        "fill": "var(--odon-caries-highlight, #fff)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[11.07,24.8],[11.153,25.006],[11.361,25.175],[11.9,25.4],[12.254,25.475],[12.413,25.484],[12.48,25.4],[11.959,24.425],[11.31,23.6],[11.126,23.553],[11.001,23.619],[10.894,23.975],[10.912,24.444],[10.98,24.8],[11.01,24.8],[10.98,24.8]]
+        }
+      ],
+      "id": "distal-patch1"
+    },
+    {
+      "element": "path",
+      "layer": 12,
+      "style": {
+        "fill": "var(--odon-caries, #0a1018)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.41,27.2],[17.231,30.7],[18.395,32.684],[18.881,33.333],[19.24,33.6],[19.349,33.548],[19.398,33.4],[19.35,32.864],[18.866,31.163],[18.257,29.255],[18.052,28.461],[17.99,27.9],[18.156,25.863],[18.318,24.877],[18.57,24.2],[19.346,23.192],[20.289,22.138],[21.184,21.289],[21.548,21.021],[21.82,20.9],[22.116,20.872],[22.467,20.932],[23.303,21.269],[24.268,21.821],[25.3,22.5],[27.327,23.881],[28.2,24.405],[28.9,24.7],[29.305,24.75],[29.565,24.684],[29.705,24.518],[29.746,24.269],[29.62,23.582],[29.366,22.75],[29.164,21.899],[29.138,21.506],[29.191,21.156],[29.347,20.865],[29.627,20.648],[30.054,20.521],[30.65,20.5],[31.252,20.493],[31.692,20.404],[31.987,20.241],[32.153,20.014],[32.205,19.731],[32.162,19.401],[31.849,18.638],[30.778,16.942],[30.28,16.154],[29.98,15.5],[29.81,15.19],[29.586,15.001],[29.313,14.916],[28.999,14.919],[28.267,15.127],[27.44,15.5],[26.566,15.91],[25.694,16.231],[24.872,16.337],[24.496,16.269],[24.15,16.1],[23.85,15.829],[23.602,15.476],[23.233,14.578],[22.99,13.516],[22.816,12.4],[22.658,11.34],[22.461,10.447],[22.17,9.83],[21.972,9.66],[21.73,9.6],[21.488,9.672],[21.291,9.878],[21.003,10.62],[20.815,11.694],[20.675,12.963],[20.531,14.292],[20.332,15.548],[20.026,16.596],[19.816,16.999],[19.56,17.3],[18.309,18.364],[16.926,19.363],[16.241,19.723],[15.59,19.93],[14.996,19.937],[14.48,19.7],[13.782,19.011],[13.396,18.388],[13.072,17.745],[12.56,17.0],[12.25,16.686],[12.007,16.547],[11.827,16.554],[11.706,16.675],[11.625,17.141],[11.73,17.7],[12.98,21.5],[13.98,24.5],[15.31,27.1],[15.39,27.1]]
+        }
+      ],
+      "id": "occlusal-shape"
+    },
+    {
+      "element": "path",
+      "layer": 12,
+      "style": {
+        "fill": "var(--odon-caries-highlight, #fff)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[24.99,19.0],[24.905,19.511],[24.922,19.923],[25.029,20.243],[25.213,20.477],[25.461,20.631],[25.76,20.714],[26.46,20.688],[27.211,20.45],[27.909,20.055],[28.453,19.554],[28.74,19.0],[28.89,18.684],[28.967,18.345],[28.929,17.663],[28.671,17.073],[28.474,16.852],[28.24,16.7],[27.772,16.602],[27.309,16.663],[26.856,16.855],[26.417,17.15],[25.605,17.938],[24.91,18.8],[24.91,19.0]]
+        }
+      ],
+      "id": "occlusal-patch2"
+    },
+    {
+      "element": "path",
+      "layer": 12,
+      "style": {
+        "fill": "var(--odon-caries-highlight, #fff)",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.57,22.7],[15.591,23.24],[15.703,23.717],[15.887,24.108],[16.124,24.388],[16.396,24.531],[16.685,24.514],[16.973,24.312],[17.24,23.9],[17.47,23.036],[17.503,22.012],[17.433,21.544],[17.299,21.158],[17.096,20.896],[16.82,20.8],[16.287,20.927],[15.924,21.287],[15.716,21.855],[15.65,22.6],[15.65,22.8],[15.57,22.8]]
+        }
+      ],
+      "id": "occlusal-patch1"
+    },
+    {
+      "element": "path",
+      "layer": 13,
+      "style": {
+        "display": "none",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[18.74,38.0],[19.54,38.32],[20.501,38.538],[21.54,38.661],[22.57,38.7],[24.06,38.608],[25.38,38.338],[26.482,37.898],[27.32,37.3],[28.0,36.613],[28.015,36.498],[27.99,36.3],[27.754,35.972],[27.343,35.7],[26.78,35.479],[26.092,35.306],[24.43,35.091],[22.553,35.025],[20.651,35.081],[18.92,35.231],[17.552,35.447],[16.74,35.7],[16.6,35.946],[16.653,36.227],[16.86,36.528],[17.178,36.838],[17.983,37.43],[18.74,37.9]]
+        }
+      ],
+      "id": "subcaries-lingual"
+    },
+    {
+      "element": "path",
+      "layer": 13,
+      "style": {
+        "display": "none",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.41,5.8],[20.21,6.12],[21.171,6.338],[22.21,6.461],[23.24,6.5],[24.73,6.406],[26.05,6.125],[27.152,5.656],[27.607,5.352],[27.99,5.0],[28.67,4.275],[28.685,4.184],[28.66,4.0],[28.411,3.674],[27.99,3.404],[27.421,3.188],[26.728,3.022],[25.065,2.822],[23.193,2.775],[21.3,2.85],[19.578,3.016],[18.218,3.243],[17.41,3.5],[17.27,3.746],[17.323,4.027],[17.53,4.328],[17.848,4.638],[18.653,5.23],[19.41,5.7]]
+        }
+      ],
+      "id": "subcaries-buccal"
+    },
+    {
+      "element": "path",
+      "layer": 13,
+      "style": {
+        "display": "none",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.66,28.6],[35.917,28.576],[36.158,28.469],[36.592,28.027],[36.964,27.316],[37.278,26.378],[37.535,25.254],[37.738,23.984],[37.991,21.175],[38.058,18.282],[37.956,15.634],[37.707,13.564],[37.533,12.848],[37.33,12.4],[37.14,12.071],[36.894,11.884],[36.606,11.806],[36.289,11.8],[35.621,11.866],[35.298,11.867],[35.0,11.8],[34.776,11.756],[34.572,11.806],[34.214,12.145],[33.911,12.74],[33.648,13.513],[33.175,15.273],[32.934,16.105],[32.67,16.8],[32.573,17.079],[32.412,17.321],[31.945,17.722],[30.735,18.4],[30.167,18.794],[29.742,19.303],[29.61,19.619],[29.547,19.986],[29.563,20.41],[29.67,20.9],[30.027,21.749],[30.456,22.252],[30.927,22.494],[31.409,22.563],[32.284,22.517],[32.617,22.575],[32.84,22.8],[33.186,23.838],[33.601,25.325],[34.093,26.85],[34.37,27.498],[34.67,28.0],[35.59,28.7]]
+        }
+      ],
+      "id": "subcaries-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 13,
+      "style": {
+        "display": "none",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.4,25.9],[13.726,25.813],[13.961,25.668],[14.115,25.47],[14.199,25.225],[14.196,24.613],[14.036,23.875],[13.576,22.187],[13.441,21.323],[13.48,20.5],[14.031,18.025],[14.293,16.78],[14.457,15.625],[14.458,14.629],[14.376,14.213],[14.228,13.863],[14.006,13.587],[13.701,13.396],[13.305,13.297],[12.81,13.3],[12.221,13.308],[11.548,13.288],[10.923,13.398],[10.67,13.553],[10.48,13.8],[9.826,15.12],[9.315,16.745],[8.964,18.551],[8.791,20.413],[8.814,22.203],[9.05,23.798],[9.253,24.483],[9.516,25.072],[9.841,25.55],[10.23,25.9],[11.259,26.633],[11.381,26.77],[11.334,26.812],[11.002,26.786],[10.854,26.804],[10.81,26.9],[10.896,27.306],[11.123,27.6],[11.443,27.744],[11.81,27.7],[12.269,27.5],[12.48,27.3],[13.48,25.9]]
+        }
+      ],
+      "id": "subcaries-distal"
+    },
+    {
+      "element": "path",
+      "layer": 13,
+      "style": {
+        "display": "none",
+        "stroke": "var(--odon-caries-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.41,27.2],[17.231,30.7],[18.395,32.684],[18.881,33.333],[19.24,33.6],[19.349,33.548],[19.398,33.4],[19.35,32.864],[18.866,31.163],[18.257,29.255],[18.052,28.461],[17.99,27.9],[18.156,25.863],[18.318,24.877],[18.57,24.2],[19.346,23.192],[20.289,22.138],[21.184,21.289],[21.548,21.021],[21.82,20.9],[22.116,20.872],[22.467,20.932],[23.303,21.269],[24.268,21.821],[25.3,22.5],[27.327,23.881],[28.2,24.405],[28.9,24.7],[29.305,24.75],[29.565,24.684],[29.705,24.518],[29.746,24.269],[29.62,23.582],[29.366,22.75],[29.164,21.899],[29.138,21.506],[29.191,21.156],[29.347,20.865],[29.627,20.648],[30.054,20.521],[30.65,20.5],[31.252,20.493],[31.692,20.404],[31.987,20.241],[32.153,20.014],[32.205,19.731],[32.162,19.401],[31.849,18.638],[30.778,16.942],[30.28,16.154],[29.98,15.5],[29.81,15.19],[29.586,15.001],[29.313,14.916],[28.999,14.919],[28.267,15.127],[27.44,15.5],[26.566,15.91],[25.694,16.231],[24.872,16.337],[24.496,16.269],[24.15,16.1],[23.85,15.829],[23.602,15.476],[23.233,14.578],[22.99,13.516],[22.816,12.4],[22.658,11.34],[22.461,10.447],[22.17,9.83],[21.972,9.66],[21.73,9.6],[21.488,9.672],[21.291,9.878],[21.003,10.62],[20.815,11.694],[20.675,12.963],[20.531,14.292],[20.332,15.548],[20.026,16.596],[19.816,16.999],[19.56,17.3],[18.309,18.364],[16.926,19.363],[16.241,19.723],[15.59,19.93],[14.996,19.937],[14.48,19.7],[13.782,19.011],[13.396,18.388],[13.072,17.745],[12.56,17.0],[12.25,16.686],[12.007,16.547],[11.827,16.554],[11.706,16.675],[11.625,17.141],[11.73,17.7],[12.98,21.5],[13.98,24.5],[15.31,27.1],[15.39,27.1]]
+        }
+      ],
+      "id": "subcaries-occlusal"
+    },
+    {
+      "element": "path",
+      "layer": 15,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-amalgam, #aaa)",
+        "stroke": "var(--odon-fill-amalgam-outline, #c8c8c8)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.41,27.2],[17.231,30.7],[18.395,32.684],[18.881,33.333],[19.24,33.6],[19.349,33.548],[19.398,33.4],[19.35,32.864],[18.866,31.163],[18.257,29.255],[18.052,28.461],[17.99,27.9],[18.156,25.863],[18.318,24.877],[18.57,24.2],[19.346,23.192],[20.289,22.138],[21.184,21.289],[21.548,21.021],[21.82,20.9],[22.116,20.872],[22.467,20.932],[23.303,21.269],[24.268,21.821],[25.3,22.5],[27.327,23.881],[28.2,24.405],[28.9,24.7],[29.305,24.75],[29.565,24.684],[29.705,24.518],[29.746,24.269],[29.62,23.582],[29.366,22.75],[29.164,21.899],[29.138,21.506],[29.191,21.156],[29.347,20.865],[29.627,20.648],[30.054,20.521],[30.65,20.5],[31.252,20.493],[31.692,20.404],[31.987,20.241],[32.153,20.014],[32.205,19.731],[32.162,19.401],[31.849,18.638],[30.778,16.942],[30.28,16.154],[29.98,15.5],[29.81,15.19],[29.586,15.001],[29.313,14.916],[28.999,14.919],[28.267,15.127],[27.44,15.5],[26.566,15.91],[25.694,16.231],[24.872,16.337],[24.496,16.269],[24.15,16.1],[23.85,15.829],[23.602,15.476],[23.233,14.578],[22.99,13.516],[22.816,12.4],[22.658,11.34],[22.461,10.447],[22.17,9.83],[21.972,9.66],[21.73,9.6],[21.488,9.672],[21.291,9.878],[21.003,10.62],[20.815,11.694],[20.675,12.963],[20.531,14.292],[20.332,15.548],[20.026,16.596],[19.816,16.999],[19.56,17.3],[18.309,18.364],[16.926,19.363],[16.241,19.723],[15.59,19.93],[14.996,19.937],[14.48,19.7],[13.782,19.011],[13.396,18.388],[13.072,17.745],[12.56,17.0],[12.25,16.686],[12.007,16.547],[11.827,16.554],[11.706,16.675],[11.625,17.141],[11.73,17.7],[12.98,21.5],[13.98,24.5],[15.31,27.1],[15.39,27.1]]
+        }
+      ],
+      "id": "filling-amalgam-occlusal"
+    },
+    {
+      "element": "path",
+      "layer": 15,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-amalgam, #aaa)",
+        "stroke": "var(--odon-fill-amalgam-outline, #c8c8c8)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[18.74,38.0],[19.54,38.32],[20.501,38.538],[21.54,38.661],[22.57,38.7],[24.06,38.608],[25.38,38.338],[26.482,37.898],[27.32,37.3],[28.0,36.613],[28.015,36.498],[27.99,36.3],[27.754,35.972],[27.343,35.7],[26.78,35.479],[26.092,35.306],[24.43,35.091],[22.553,35.025],[20.651,35.081],[18.92,35.231],[17.552,35.447],[16.74,35.7],[16.6,35.946],[16.653,36.227],[16.86,36.528],[17.178,36.838],[17.983,37.43],[18.74,37.9]]
+        }
+      ],
+      "id": "filling-amalgam-lingual"
+    },
+    {
+      "element": "path",
+      "layer": 15,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-amalgam, #aaa)",
+        "stroke": "var(--odon-fill-amalgam-outline, #c8c8c8)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.41,5.8],[20.21,6.12],[21.171,6.338],[22.21,6.461],[23.24,6.5],[24.73,6.406],[26.05,6.125],[27.152,5.656],[27.607,5.352],[27.99,5.0],[28.67,4.275],[28.685,4.184],[28.66,4.0],[28.411,3.674],[27.99,3.404],[27.421,3.188],[26.728,3.022],[25.065,2.822],[23.193,2.775],[21.3,2.85],[19.578,3.016],[18.218,3.243],[17.41,3.5],[17.27,3.746],[17.323,4.027],[17.53,4.328],[17.848,4.638],[18.653,5.23],[19.41,5.7]]
+        }
+      ],
+      "id": "filling-amalgam-buccal"
+    },
+    {
+      "element": "path",
+      "layer": 15,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-amalgam, #aaa)",
+        "stroke": "var(--odon-fill-amalgam-outline, #c8c8c8)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.66,28.6],[35.917,28.576],[36.158,28.469],[36.592,28.027],[36.964,27.316],[37.278,26.378],[37.535,25.254],[37.738,23.984],[37.991,21.175],[38.058,18.282],[37.956,15.634],[37.707,13.564],[37.533,12.848],[37.33,12.4],[37.14,12.071],[36.894,11.884],[36.606,11.806],[36.289,11.8],[35.621,11.866],[35.298,11.867],[35.0,11.8],[34.776,11.756],[34.572,11.806],[34.214,12.145],[33.911,12.74],[33.648,13.513],[33.175,15.273],[32.934,16.105],[32.67,16.8],[32.573,17.079],[32.412,17.321],[31.945,17.722],[30.735,18.4],[30.167,18.794],[29.742,19.303],[29.61,19.619],[29.547,19.986],[29.563,20.41],[29.67,20.9],[30.027,21.749],[30.456,22.252],[30.927,22.494],[31.409,22.563],[32.284,22.517],[32.617,22.575],[32.84,22.8],[33.186,23.838],[33.601,25.325],[34.093,26.85],[34.37,27.498],[34.67,28.0],[35.59,28.7]]
+        }
+      ],
+      "id": "filling-amalgam-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 15,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-amalgam, #aaa)",
+        "stroke": "var(--odon-fill-amalgam-outline, #c8c8c8)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.4,25.9],[13.726,25.813],[13.961,25.668],[14.115,25.47],[14.199,25.225],[14.196,24.613],[14.036,23.875],[13.576,22.187],[13.441,21.323],[13.48,20.5],[14.031,18.025],[14.293,16.78],[14.457,15.625],[14.458,14.629],[14.376,14.213],[14.228,13.863],[14.006,13.587],[13.701,13.396],[13.305,13.297],[12.81,13.3],[12.221,13.308],[11.548,13.288],[10.923,13.398],[10.67,13.553],[10.48,13.8],[9.826,15.12],[9.315,16.745],[8.964,18.551],[8.791,20.413],[8.814,22.203],[9.05,23.798],[9.253,24.483],[9.516,25.072],[9.841,25.55],[10.23,25.9],[11.259,26.633],[11.381,26.77],[11.334,26.812],[11.002,26.786],[10.854,26.804],[10.81,26.9],[10.896,27.306],[11.123,27.6],[11.443,27.744],[11.81,27.7],[12.269,27.5],[12.48,27.3],[13.48,25.9]]
+        }
+      ],
+      "id": "filling-amalgam-distal"
+    },
+    {
+      "element": "path",
+      "layer": 16,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-composite, #2f7a4d)",
+        "stroke": "var(--odon-fill-composite-outline, #24603c)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.41,27.2],[17.231,30.7],[18.395,32.684],[18.881,33.333],[19.24,33.6],[19.349,33.548],[19.398,33.4],[19.35,32.864],[18.866,31.163],[18.257,29.255],[18.052,28.461],[17.99,27.9],[18.156,25.863],[18.318,24.877],[18.57,24.2],[19.346,23.192],[20.289,22.138],[21.184,21.289],[21.548,21.021],[21.82,20.9],[22.116,20.872],[22.467,20.932],[23.303,21.269],[24.268,21.821],[25.3,22.5],[27.327,23.881],[28.2,24.405],[28.9,24.7],[29.305,24.75],[29.565,24.684],[29.705,24.518],[29.746,24.269],[29.62,23.582],[29.366,22.75],[29.164,21.899],[29.138,21.506],[29.191,21.156],[29.347,20.865],[29.627,20.648],[30.054,20.521],[30.65,20.5],[31.252,20.493],[31.692,20.404],[31.987,20.241],[32.153,20.014],[32.205,19.731],[32.162,19.401],[31.849,18.638],[30.778,16.942],[30.28,16.154],[29.98,15.5],[29.81,15.19],[29.586,15.001],[29.313,14.916],[28.999,14.919],[28.267,15.127],[27.44,15.5],[26.566,15.91],[25.694,16.231],[24.872,16.337],[24.496,16.269],[24.15,16.1],[23.85,15.829],[23.602,15.476],[23.233,14.578],[22.99,13.516],[22.816,12.4],[22.658,11.34],[22.461,10.447],[22.17,9.83],[21.972,9.66],[21.73,9.6],[21.488,9.672],[21.291,9.878],[21.003,10.62],[20.815,11.694],[20.675,12.963],[20.531,14.292],[20.332,15.548],[20.026,16.596],[19.816,16.999],[19.56,17.3],[18.309,18.364],[16.926,19.363],[16.241,19.723],[15.59,19.93],[14.996,19.937],[14.48,19.7],[13.782,19.011],[13.396,18.388],[13.072,17.745],[12.56,17.0],[12.25,16.686],[12.007,16.547],[11.827,16.554],[11.706,16.675],[11.625,17.141],[11.73,17.7],[12.98,21.5],[13.98,24.5],[15.31,27.1],[15.39,27.1]]
+        }
+      ],
+      "id": "filling-composite-occlusal"
+    },
+    {
+      "element": "path",
+      "layer": 16,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-composite, #2f7a4d)",
+        "stroke": "var(--odon-fill-composite-outline, #24603c)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[18.74,38.0],[19.54,38.32],[20.501,38.538],[21.54,38.661],[22.57,38.7],[24.06,38.608],[25.38,38.338],[26.482,37.898],[27.32,37.3],[28.0,36.613],[28.015,36.498],[27.99,36.3],[27.754,35.972],[27.343,35.7],[26.78,35.479],[26.092,35.306],[24.43,35.091],[22.553,35.025],[20.651,35.081],[18.92,35.231],[17.552,35.447],[16.74,35.7],[16.6,35.946],[16.653,36.227],[16.86,36.528],[17.178,36.838],[17.983,37.43],[18.74,37.9]]
+        }
+      ],
+      "id": "filling-composite-lingual"
+    },
+    {
+      "element": "path",
+      "layer": 16,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-composite, #2f7a4d)",
+        "stroke": "var(--odon-fill-composite-outline, #24603c)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.41,5.8],[20.21,6.12],[21.171,6.338],[22.21,6.461],[23.24,6.5],[24.73,6.406],[26.05,6.125],[27.152,5.656],[27.607,5.352],[27.99,5.0],[28.67,4.275],[28.685,4.184],[28.66,4.0],[28.411,3.674],[27.99,3.404],[27.421,3.188],[26.728,3.022],[25.065,2.822],[23.193,2.775],[21.3,2.85],[19.578,3.016],[18.218,3.243],[17.41,3.5],[17.27,3.746],[17.323,4.027],[17.53,4.328],[17.848,4.638],[18.653,5.23],[19.41,5.7]]
+        }
+      ],
+      "id": "filling-composite-buccal"
+    },
+    {
+      "element": "path",
+      "layer": 16,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-composite, #2f7a4d)",
+        "stroke": "var(--odon-fill-composite-outline, #24603c)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.66,28.6],[35.917,28.576],[36.158,28.469],[36.592,28.027],[36.964,27.316],[37.278,26.378],[37.535,25.254],[37.738,23.984],[37.991,21.175],[38.058,18.282],[37.956,15.634],[37.707,13.564],[37.533,12.848],[37.33,12.4],[37.14,12.071],[36.894,11.884],[36.606,11.806],[36.289,11.8],[35.621,11.866],[35.298,11.867],[35.0,11.8],[34.776,11.756],[34.572,11.806],[34.214,12.145],[33.911,12.74],[33.648,13.513],[33.175,15.273],[32.934,16.105],[32.67,16.8],[32.573,17.079],[32.412,17.321],[31.945,17.722],[30.735,18.4],[30.167,18.794],[29.742,19.303],[29.61,19.619],[29.547,19.986],[29.563,20.41],[29.67,20.9],[30.027,21.749],[30.456,22.252],[30.927,22.494],[31.409,22.563],[32.284,22.517],[32.617,22.575],[32.84,22.8],[33.186,23.838],[33.601,25.325],[34.093,26.85],[34.37,27.498],[34.67,28.0],[35.59,28.7]]
+        }
+      ],
+      "id": "filling-composite-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 16,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-composite, #2f7a4d)",
+        "stroke": "var(--odon-fill-composite-outline, #24603c)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.4,25.9],[13.726,25.813],[13.961,25.668],[14.115,25.47],[14.199,25.225],[14.196,24.613],[14.036,23.875],[13.576,22.187],[13.441,21.323],[13.48,20.5],[14.031,18.025],[14.293,16.78],[14.457,15.625],[14.458,14.629],[14.376,14.213],[14.228,13.863],[14.006,13.587],[13.701,13.396],[13.305,13.297],[12.81,13.3],[12.221,13.308],[11.548,13.288],[10.923,13.398],[10.67,13.553],[10.48,13.8],[9.826,15.12],[9.315,16.745],[8.964,18.551],[8.791,20.413],[8.814,22.203],[9.05,23.798],[9.253,24.483],[9.516,25.072],[9.841,25.55],[10.23,25.9],[11.259,26.633],[11.381,26.77],[11.334,26.812],[11.002,26.786],[10.854,26.804],[10.81,26.9],[10.896,27.306],[11.123,27.6],[11.443,27.744],[11.81,27.7],[12.269,27.5],[12.48,27.3],[13.48,25.9]]
+        }
+      ],
+      "id": "filling-composite-distal"
+    },
+    {
+      "element": "path",
+      "layer": 17,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-gic, #f9ae94)",
+        "stroke": "var(--odon-fill-gic-outline, #f99)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.41,27.2],[17.231,30.7],[18.395,32.684],[18.881,33.333],[19.24,33.6],[19.349,33.548],[19.398,33.4],[19.35,32.864],[18.866,31.163],[18.257,29.255],[18.052,28.461],[17.99,27.9],[18.156,25.863],[18.318,24.877],[18.57,24.2],[19.346,23.192],[20.289,22.138],[21.184,21.289],[21.548,21.021],[21.82,20.9],[22.116,20.872],[22.467,20.932],[23.303,21.269],[24.268,21.821],[25.3,22.5],[27.327,23.881],[28.2,24.405],[28.9,24.7],[29.305,24.75],[29.565,24.684],[29.705,24.518],[29.746,24.269],[29.62,23.582],[29.366,22.75],[29.164,21.899],[29.138,21.506],[29.191,21.156],[29.347,20.865],[29.627,20.648],[30.054,20.521],[30.65,20.5],[31.252,20.493],[31.692,20.404],[31.987,20.241],[32.153,20.014],[32.205,19.731],[32.162,19.401],[31.849,18.638],[30.778,16.942],[30.28,16.154],[29.98,15.5],[29.81,15.19],[29.586,15.001],[29.313,14.916],[28.999,14.919],[28.267,15.127],[27.44,15.5],[26.566,15.91],[25.694,16.231],[24.872,16.337],[24.496,16.269],[24.15,16.1],[23.85,15.829],[23.602,15.476],[23.233,14.578],[22.99,13.516],[22.816,12.4],[22.658,11.34],[22.461,10.447],[22.17,9.83],[21.972,9.66],[21.73,9.6],[21.488,9.672],[21.291,9.878],[21.003,10.62],[20.815,11.694],[20.675,12.963],[20.531,14.292],[20.332,15.548],[20.026,16.596],[19.816,16.999],[19.56,17.3],[18.309,18.364],[16.926,19.363],[16.241,19.723],[15.59,19.93],[14.996,19.937],[14.48,19.7],[13.782,19.011],[13.396,18.388],[13.072,17.745],[12.56,17.0],[12.25,16.686],[12.007,16.547],[11.827,16.554],[11.706,16.675],[11.625,17.141],[11.73,17.7],[12.98,21.5],[13.98,24.5],[15.31,27.1],[15.39,27.1]]
+        }
+      ],
+      "id": "filling-gic-occlusal"
+    },
+    {
+      "element": "path",
+      "layer": 17,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-gic, #f9ae94)",
+        "stroke": "var(--odon-fill-gic-outline, #f99)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[18.74,38.0],[19.54,38.32],[20.501,38.538],[21.54,38.661],[22.57,38.7],[24.06,38.608],[25.38,38.338],[26.482,37.898],[27.32,37.3],[28.0,36.613],[28.015,36.498],[27.99,36.3],[27.754,35.972],[27.343,35.7],[26.78,35.479],[26.092,35.306],[24.43,35.091],[22.553,35.025],[20.651,35.081],[18.92,35.231],[17.552,35.447],[16.74,35.7],[16.6,35.946],[16.653,36.227],[16.86,36.528],[17.178,36.838],[17.983,37.43],[18.74,37.9]]
+        }
+      ],
+      "id": "filling-gic-lingual"
+    },
+    {
+      "element": "path",
+      "layer": 17,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-gic, #f9ae94)",
+        "stroke": "var(--odon-fill-gic-outline, #f99)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.41,5.8],[20.21,6.12],[21.171,6.338],[22.21,6.461],[23.24,6.5],[24.73,6.406],[26.05,6.125],[27.152,5.656],[27.607,5.352],[27.99,5.0],[28.67,4.275],[28.685,4.184],[28.66,4.0],[28.411,3.674],[27.99,3.404],[27.421,3.188],[26.728,3.022],[25.065,2.822],[23.193,2.775],[21.3,2.85],[19.578,3.016],[18.218,3.243],[17.41,3.5],[17.27,3.746],[17.323,4.027],[17.53,4.328],[17.848,4.638],[18.653,5.23],[19.41,5.7]]
+        }
+      ],
+      "id": "filling-gic-buccal"
+    },
+    {
+      "element": "path",
+      "layer": 17,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-gic, #f9ae94)",
+        "stroke": "var(--odon-fill-gic-outline, #f99)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.66,28.6],[35.917,28.576],[36.158,28.469],[36.592,28.027],[36.964,27.316],[37.278,26.378],[37.535,25.254],[37.738,23.984],[37.991,21.175],[38.058,18.282],[37.956,15.634],[37.707,13.564],[37.533,12.848],[37.33,12.4],[37.14,12.071],[36.894,11.884],[36.606,11.806],[36.289,11.8],[35.621,11.866],[35.298,11.867],[35.0,11.8],[34.776,11.756],[34.572,11.806],[34.214,12.145],[33.911,12.74],[33.648,13.513],[33.175,15.273],[32.934,16.105],[32.67,16.8],[32.573,17.079],[32.412,17.321],[31.945,17.722],[30.735,18.4],[30.167,18.794],[29.742,19.303],[29.61,19.619],[29.547,19.986],[29.563,20.41],[29.67,20.9],[30.027,21.749],[30.456,22.252],[30.927,22.494],[31.409,22.563],[32.284,22.517],[32.617,22.575],[32.84,22.8],[33.186,23.838],[33.601,25.325],[34.093,26.85],[34.37,27.498],[34.67,28.0],[35.59,28.7]]
+        }
+      ],
+      "id": "filling-gic-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 17,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-gic, #f9ae94)",
+        "stroke": "var(--odon-fill-gic-outline, #f99)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.4,25.9],[13.726,25.813],[13.961,25.668],[14.115,25.47],[14.199,25.225],[14.196,24.613],[14.036,23.875],[13.576,22.187],[13.441,21.323],[13.48,20.5],[14.031,18.025],[14.293,16.78],[14.457,15.625],[14.458,14.629],[14.376,14.213],[14.228,13.863],[14.006,13.587],[13.701,13.396],[13.305,13.297],[12.81,13.3],[12.221,13.308],[11.548,13.288],[10.923,13.398],[10.67,13.553],[10.48,13.8],[9.826,15.12],[9.315,16.745],[8.964,18.551],[8.791,20.413],[8.814,22.203],[9.05,23.798],[9.253,24.483],[9.516,25.072],[9.841,25.55],[10.23,25.9],[11.259,26.633],[11.381,26.77],[11.334,26.812],[11.002,26.786],[10.854,26.804],[10.81,26.9],[10.896,27.306],[11.123,27.6],[11.443,27.744],[11.81,27.7],[12.269,27.5],[12.48,27.3],[13.48,25.9]]
+        }
+      ],
+      "id": "filling-gic-distal"
+    },
+    {
+      "element": "path",
+      "layer": 18,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-temporary, #fff)",
+        "stroke": "var(--odon-fill-temporary-outline, #eee)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.41,27.2],[17.231,30.7],[18.395,32.684],[18.881,33.333],[19.24,33.6],[19.349,33.548],[19.398,33.4],[19.35,32.864],[18.866,31.163],[18.257,29.255],[18.052,28.461],[17.99,27.9],[18.156,25.863],[18.318,24.877],[18.57,24.2],[19.346,23.192],[20.289,22.138],[21.184,21.289],[21.548,21.021],[21.82,20.9],[22.116,20.872],[22.467,20.932],[23.303,21.269],[24.268,21.821],[25.3,22.5],[27.327,23.881],[28.2,24.405],[28.9,24.7],[29.305,24.75],[29.565,24.684],[29.705,24.518],[29.746,24.269],[29.62,23.582],[29.366,22.75],[29.164,21.899],[29.138,21.506],[29.191,21.156],[29.347,20.865],[29.627,20.648],[30.054,20.521],[30.65,20.5],[31.252,20.493],[31.692,20.404],[31.987,20.241],[32.153,20.014],[32.205,19.731],[32.162,19.401],[31.849,18.638],[30.778,16.942],[30.28,16.154],[29.98,15.5],[29.81,15.19],[29.586,15.001],[29.313,14.916],[28.999,14.919],[28.267,15.127],[27.44,15.5],[26.566,15.91],[25.694,16.231],[24.872,16.337],[24.496,16.269],[24.15,16.1],[23.85,15.829],[23.602,15.476],[23.233,14.578],[22.99,13.516],[22.816,12.4],[22.658,11.34],[22.461,10.447],[22.17,9.83],[21.972,9.66],[21.73,9.6],[21.488,9.672],[21.291,9.878],[21.003,10.62],[20.815,11.694],[20.675,12.963],[20.531,14.292],[20.332,15.548],[20.026,16.596],[19.816,16.999],[19.56,17.3],[18.309,18.364],[16.926,19.363],[16.241,19.723],[15.59,19.93],[14.996,19.937],[14.48,19.7],[13.782,19.011],[13.396,18.388],[13.072,17.745],[12.56,17.0],[12.25,16.686],[12.007,16.547],[11.827,16.554],[11.706,16.675],[11.625,17.141],[11.73,17.7],[12.98,21.5],[13.98,24.5],[15.31,27.1],[15.39,27.1]]
+        }
+      ],
+      "id": "filling-temporary-occlusal"
+    },
+    {
+      "element": "path",
+      "layer": 18,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-temporary, #fff)",
+        "stroke": "var(--odon-fill-temporary-outline, #eee)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[18.74,38.0],[19.54,38.32],[20.501,38.538],[21.54,38.661],[22.57,38.7],[24.06,38.608],[25.38,38.338],[26.482,37.898],[27.32,37.3],[28.0,36.613],[28.015,36.498],[27.99,36.3],[27.754,35.972],[27.343,35.7],[26.78,35.479],[26.092,35.306],[24.43,35.091],[22.553,35.025],[20.651,35.081],[18.92,35.231],[17.552,35.447],[16.74,35.7],[16.6,35.946],[16.653,36.227],[16.86,36.528],[17.178,36.838],[17.983,37.43],[18.74,37.9]]
+        }
+      ],
+      "id": "filling-temporary-lingual"
+    },
+    {
+      "element": "path",
+      "layer": 18,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-temporary, #fff)",
+        "stroke": "var(--odon-fill-temporary-outline, #eee)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.41,5.8],[20.21,6.12],[21.171,6.338],[22.21,6.461],[23.24,6.5],[24.73,6.406],[26.05,6.125],[27.152,5.656],[27.607,5.352],[27.99,5.0],[28.67,4.275],[28.685,4.184],[28.66,4.0],[28.411,3.674],[27.99,3.404],[27.421,3.188],[26.728,3.022],[25.065,2.822],[23.193,2.775],[21.3,2.85],[19.578,3.016],[18.218,3.243],[17.41,3.5],[17.27,3.746],[17.323,4.027],[17.53,4.328],[17.848,4.638],[18.653,5.23],[19.41,5.7]]
+        }
+      ],
+      "id": "filling-temporary-buccal"
+    },
+    {
+      "element": "path",
+      "layer": 18,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-temporary, #fff)",
+        "stroke": "var(--odon-fill-temporary-outline, #eee)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[35.66,28.6],[35.917,28.576],[36.158,28.469],[36.592,28.027],[36.964,27.316],[37.278,26.378],[37.535,25.254],[37.738,23.984],[37.991,21.175],[38.058,18.282],[37.956,15.634],[37.707,13.564],[37.533,12.848],[37.33,12.4],[37.14,12.071],[36.894,11.884],[36.606,11.806],[36.289,11.8],[35.621,11.866],[35.298,11.867],[35.0,11.8],[34.776,11.756],[34.572,11.806],[34.214,12.145],[33.911,12.74],[33.648,13.513],[33.175,15.273],[32.934,16.105],[32.67,16.8],[32.573,17.079],[32.412,17.321],[31.945,17.722],[30.735,18.4],[30.167,18.794],[29.742,19.303],[29.61,19.619],[29.547,19.986],[29.563,20.41],[29.67,20.9],[30.027,21.749],[30.456,22.252],[30.927,22.494],[31.409,22.563],[32.284,22.517],[32.617,22.575],[32.84,22.8],[33.186,23.838],[33.601,25.325],[34.093,26.85],[34.37,27.498],[34.67,28.0],[35.59,28.7]]
+        }
+      ],
+      "id": "filling-temporary-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 18,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-temporary, #fff)",
+        "stroke": "var(--odon-fill-temporary-outline, #eee)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[13.4,25.9],[13.726,25.813],[13.961,25.668],[14.115,25.47],[14.199,25.225],[14.196,24.613],[14.036,23.875],[13.576,22.187],[13.441,21.323],[13.48,20.5],[14.031,18.025],[14.293,16.78],[14.457,15.625],[14.458,14.629],[14.376,14.213],[14.228,13.863],[14.006,13.587],[13.701,13.396],[13.305,13.297],[12.81,13.3],[12.221,13.308],[11.548,13.288],[10.923,13.398],[10.67,13.553],[10.48,13.8],[9.826,15.12],[9.315,16.745],[8.964,18.551],[8.791,20.413],[8.814,22.203],[9.05,23.798],[9.253,24.483],[9.516,25.072],[9.841,25.55],[10.23,25.9],[11.259,26.633],[11.381,26.77],[11.334,26.812],[11.002,26.786],[10.854,26.804],[10.81,26.9],[10.896,27.306],[11.123,27.6],[11.443,27.744],[11.81,27.7],[12.269,27.5],[12.48,27.3],[13.48,25.9]]
+        }
+      ],
+      "id": "filling-temporary-distal"
+    },
+    {
+      "element": "polygon",
+      "layer": 19,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-defect, #f5ff15)",
+        "stroke": "var(--odon-fill-defect-outline, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.32,16.5],[20.57,16.0],[19.82,17.3],[17.82,19.1],[16.66,19.6],[17.41,18.4]]
+        }
+      ],
+      "id": "defect-occlusal"
+    },
+    {
+      "element": "polygon",
+      "layer": 19,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-defect, #f5ff15)",
+        "stroke": "var(--odon-fill-defect-outline, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[23.32,38.3],[23.99,38.9],[23.24,39.4],[21.82,39.3],[21.16,38.7],[21.91,38.1]]
+        }
+      ],
+      "id": "defect-lingual"
+    },
+    {
+      "element": "polygon",
+      "layer": 19,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-defect, #f5ff15)",
+        "stroke": "var(--odon-fill-defect-outline, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[21.99,3.4],[21.32,2.9],[21.99,2.3],[23.49,2.3],[24.16,2.9],[23.49,3.4]]
+        }
+      ],
+      "id": "defect-buccal"
+    },
+    {
+      "element": "polygon",
+      "layer": 19,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-defect, #f5ff15)",
+        "stroke": "var(--odon-fill-defect-outline, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.57,20.6],[8.99,21.9],[8.65,20.5],[8.99,17.6],[9.65,16.3],[9.9,17.8]]
+        }
+      ],
+      "id": "defect-distal"
+    },
+    {
+      "element": "polygon",
+      "layer": 19,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-fill-defect, #f5ff15)",
+        "stroke": "var(--odon-fill-defect-outline, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[38.49,21.6],[37.99,23.0],[37.58,21.6],[37.58,18.7],[37.99,17.3],[38.49,18.7]]
+        }
+      ],
+      "id": "defect-mesial"
+    },
+    {
+      "element": "path",
+      "layer": 21,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-contact-point, #aaa)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[36.66,15.5],[37.951,20.163],[39.49,24.9]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 21,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-contact-point, #aaa)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[36.49,25.4],[36.91,24.148],[37.219,23.038],[37.82,20.9],[38.64,18.325],[39.4,15.6]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 22,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-contact-point, #aaa)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[7.4,16.4],[8.018,18.759],[8.721,21.175],[10.23,26.1]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 22,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-contact-point, #aaa)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[7.24,26.2],[7.695,24.966],[8.01,23.9],[8.295,22.909],[8.66,21.9],[9.514,19.5],[10.24,16.8]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 24,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-fissure-sealing, #3fb6ff)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[20.99,37.3],[21.021,37.409],[20.944,37.252],[20.561,36.387],[19.57,34.2],[19.131,33.464],[18.621,32.737],[18.129,31.992],[17.74,31.2],[16.773,28.875],[16.393,27.684],[16.281,27.057],[16.24,26.4],[16.141,25.419],[15.869,24.494],[15.462,23.616],[14.959,22.775],[13.814,21.169],[12.74,19.6],[12.42,18.924],[12.095,17.959],[11.511,15.7],[11.147,13.891],[11.096,13.489],[11.113,13.472],[11.16,13.6]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 24,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-fissure-sealing, #3fb6ff)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[24.32,18.7],[24.458,18.715],[24.619,18.819],[24.975,19.2],[25.57,20.0],[27.559,22.4],[28.606,23.825],[28.996,24.495],[29.24,25.1],[29.539,25.658],[30.063,26.317],[31.44,27.713],[32.674,28.827],[33.02,29.135],[33.07,29.2]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 24,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-fissure-sealing, #3fb6ff)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[15.16,23.6],[15.76,22.873],[16.346,22.363],[16.964,21.87],[17.66,21.2],[20.41,18.7],[20.78,18.198],[21.119,17.613],[21.396,16.97],[21.58,16.3],[21.564,15.745],[21.374,15.313],[21.182,14.823],[21.16,14.1],[21.181,12.813],[21.232,12.089],[21.33,11.6],[21.615,10.638],[21.602,10.125],[21.496,9.8],[21.5,9.4],[21.335,6.5],[21.222,4.759],[21.184,4.268],[21.174,4.173],[21.17,4.2]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 24,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-fissure-sealing, #3fb6ff)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[34.24,21.2],[34.388,21.247],[34.147,21.183],[32.874,20.837],[29.82,20.1],[28.746,20.012],[28.145,19.889],[27.74,19.7],[27.375,19.58],[26.875,19.488],[26.39,19.377],[26.07,19.2],[25.737,18.981],[25.225,18.8],[24.698,18.694],[24.32,18.7]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 24,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-fissure-sealing, #3fb6ff)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[33.08,12.0],[33.217,11.812],[33.042,11.955],[31.975,12.988],[28.5,16.3],[27.803,16.795],[26.784,17.338],[25.748,17.861],[25.0,18.3],[24.446,18.688],[24.08,18.7],[23.506,18.675],[23.0,18.5],[22.515,18.311],[22.071,18.038],[21.674,17.67],[21.33,17.2]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 27,
+      "style": {
+        "fill": "var(--odon-implant-fill, #145d2a)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[24.57,35.1],[22.24,35.1],[21.66,32.9],[20.7,32.625],[19.74,32.2],[18.24,33.8],[16.24,32.4],[16.74,30.1],[16.0,29.287],[15.32,28.4],[13.4,29.0],[12.23,26.6],[13.56,24.8],[12.98,22.5],[11.15,21.8],[11.15,19.0],[12.98,18.3],[13.56,16.0],[12.23,14.2],[13.4,11.8],[15.32,12.4],[15.966,11.55],[16.74,10.7],[16.24,8.3],[18.24,6.9],[19.66,8.5],[20.62,8.125],[21.58,7.9],[22.16,5.7],[24.49,5.7],[24.99,7.9],[25.95,8.162],[26.91,8.5],[28.41,6.9],[30.41,8.3],[29.91,10.6],[30.62,11.375],[31.33,12.3],[33.25,11.7],[34.42,14.1],[33.09,15.8],[33.67,18.1],[35.5,18.8],[35.5,21.6],[33.67,22.3],[33.41,23.487],[33.09,24.6],[34.42,26.4],[33.25,28.8],[31.33,28.2],[30.684,29.037],[29.91,29.8],[30.41,32.2],[28.41,33.6],[26.91,32.0],[25.95,32.375],[24.99,32.6],[24.49,34.8],[24.49,35.1]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 27,
+      "style": {
+        "fill": "var(--odon-implant-fill, #c8c8c8)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[24.99,32.4],[24.82,32.4],[24.32,34.5],[22.57,34.5],[22.07,32.5],[22.049,32.4],[21.9,32.3],[21.339,32.233],[20.785,32.062],[19.73,31.6],[18.31,33.2],[16.81,32.2],[17.23,29.9],[16.331,28.937],[15.56,27.9],[13.64,28.5],[12.81,26.7],[14.14,25.0],[13.745,23.637],[13.47,22.2],[11.72,21.5],[11.72,19.4],[13.39,18.8],[13.539,18.725],[13.56,18.5],[13.786,17.2],[14.14,15.9],[12.81,14.2],[13.64,12.4],[15.56,13.0],[16.361,11.962],[17.23,11.0],[16.73,8.7],[18.23,7.7],[19.56,9.2],[19.655,9.237],[19.81,9.2],[20.905,8.812],[22.06,8.5],[22.64,6.3],[24.39,6.3],[24.89,8.3],[24.911,8.437],[25.06,8.5],[26.175,8.775],[27.23,9.2],[28.65,7.6],[30.15,8.7],[29.65,11.0],[30.549,11.962],[31.32,13.0],[33.24,12.4],[34.07,14.2],[32.74,15.9],[33.135,17.262],[33.41,18.7],[35.16,19.4],[35.16,21.5],[33.49,22.1],[33.469,22.162],[33.32,22.3],[33.265,22.958],[33.124,23.587],[32.74,24.8],[32.635,25.169],[32.646,25.2],[32.74,25.0],[33.99,26.6],[33.16,28.4],[31.24,27.8],[30.439,28.837],[29.57,29.8],[30.07,32.1],[28.57,33.1],[27.15,31.5],[26.065,31.925],[24.98,32.2],[24.98,32.4]]
+        }
+      ]
+    },
+    {
+      "element": "circle",
+      "layer": 27,
+      "style": {
+        "fill": "var(--odon-implant-fill, #eaeaea)",
+        "stroke": "#1b3f1c",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[14.1,20.4],[14.183,21.645],[14.425,22.853],[14.82,24.009],[15.359,25.1],[16.035,26.112],[16.839,27.033],[17.763,27.846],[18.8,28.541],[19.92,29.092],[21.087,29.485],[22.285,29.721],[23.5,29.8],[24.715,29.721],[25.913,29.485],[27.08,29.092],[28.2,28.541],[29.237,27.846],[30.161,27.033],[30.965,26.112],[31.641,25.1],[32.18,24.009],[32.575,22.853],[32.817,21.645],[32.9,20.4],[32.817,19.155],[32.575,17.947],[32.18,16.791],[31.641,15.7],[30.965,14.688],[30.161,13.767],[29.237,12.954],[28.2,12.259],[27.08,11.708],[25.913,11.315],[24.715,11.079],[23.5,11.0],[22.285,11.079],[21.087,11.315],[19.92,11.708],[18.8,12.259],[17.763,12.954],[16.839,13.767],[16.035,14.688],[15.359,15.7],[14.82,16.791],[14.425,17.947],[14.183,19.155]]
+        }
+      ]
+    },
+    {
+      "element": "circle",
+      "layer": 27,
+      "style": {
+        "fill": "var(--odon-implant-fill, #fff)",
+        "stroke": "#1b3f1c",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[17.7,20.4],[17.818,21.569],[18.156,22.658],[18.691,23.643],[19.399,24.501],[20.257,25.209],[21.242,25.744],[22.331,26.082],[23.5,26.2],[24.669,26.082],[25.758,25.744],[26.743,25.209],[27.601,24.501],[28.309,23.643],[28.844,22.658],[29.182,21.569],[29.3,20.4],[29.182,19.231],[28.844,18.142],[28.309,17.157],[27.601,16.299],[26.743,15.591],[25.758,15.056],[24.669,14.718],[23.5,14.6],[22.331,14.718],[21.242,15.056],[20.257,15.591],[19.399,16.299],[18.691,17.157],[18.156,18.142],[17.818,19.231]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 26,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-11)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[4.57,15.7],[4.095,17.095],[3.728,18.494],[3.464,19.884],[3.297,21.252],[3.223,22.582],[3.235,23.862],[3.329,25.076],[3.5,26.212],[3.742,27.256],[4.05,28.193],[4.419,29.01],[4.843,29.692],[5.317,30.226],[5.837,30.598],[6.396,30.794],[6.99,30.8],[9.943,31.03],[13.543,31.137],[21.865,31.1],[30.314,30.912],[37.25,30.8],[39.638,30.689],[40.541,30.547],[41.274,30.344],[41.856,30.077],[42.305,29.745],[42.639,29.345],[42.876,28.875],[43.036,28.332],[43.135,27.714],[43.228,26.244],[43.301,24.445],[43.5,22.3],[43.641,20.928],[43.693,19.595],[43.658,18.312],[43.541,17.087],[43.346,15.934],[43.077,14.861],[42.737,13.879],[42.33,13.0],[41.469,11.903],[40.527,11.123],[39.525,10.604],[38.484,10.287],[37.423,10.116],[36.363,10.033],[34.33,9.9],[31.203,9.909],[28.246,9.975],[25.351,10.153],[22.41,10.5],[20.76,10.674],[19.124,10.766],[15.886,10.825],[12.68,10.922],[11.084,11.061],[9.49,11.3],[8.824,11.353],[8.146,11.517],[7.469,11.801],[6.802,12.212],[6.16,12.76],[5.552,13.452],[4.992,14.296],[4.49,15.3],[4.49,15.9],[4.49,15.7],[4.52,15.7],[4.49,15.7]]
+        }
+      ],
+      "id": "implant-bar"
+    },
+    {
+      "element": "circle",
+      "layer": 26,
+      "style": {
+        "display": "none",
+        "fill": "#475563",
+        "stroke": "#1b3f1c",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[12.0,20.5],[12.1,22.01],[12.395,23.474],[12.873,24.877],[13.527,26.2],[14.346,27.428],[15.321,28.544],[16.442,29.531],[17.7,30.373],[19.058,31.041],[20.473,31.518],[21.927,31.805],[23.4,31.9],[24.873,31.805],[26.327,31.518],[27.742,31.041],[29.1,30.373],[30.358,29.531],[31.479,28.544],[32.454,27.428],[33.273,26.2],[33.927,24.877],[34.405,23.474],[34.7,22.01],[34.8,20.5],[34.7,18.99],[34.405,17.526],[33.927,16.123],[33.273,14.8],[32.454,13.572],[31.479,12.456],[30.358,11.469],[29.1,10.627],[27.742,9.959],[26.327,9.482],[24.873,9.195],[23.4,9.1],[21.927,9.195],[20.473,9.482],[19.058,9.959],[17.7,10.627],[16.442,11.469],[15.321,12.456],[14.346,13.572],[13.527,14.8],[12.873,16.123],[12.395,17.526],[12.1,18.99]]
+        }
+      ],
+      "id": "implant-healing-abutment"
+    },
+    {
+      "element": "circle",
+      "layer": 26,
+      "style": {
+        "fill": "url(#toothgen-18_occl-linear-gradient-16-occl-12)",
+        "isolation": "isolate",
+        "opacity": ".8",
+        "stroke": "#1b3f1c",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[15.3,20.4],[15.342,21.238],[15.467,22.053],[15.669,22.838],[15.944,23.592],[16.29,24.309],[16.7,24.985],[17.172,25.616],[17.702,26.198],[18.284,26.728],[18.915,27.2],[19.591,27.61],[20.308,27.956],[21.062,28.231],[21.847,28.433],[22.662,28.558],[23.5,28.6],[24.338,28.558],[25.153,28.433],[25.938,28.231],[26.692,27.956],[27.409,27.61],[28.085,27.2],[28.716,26.728],[29.298,26.198],[29.828,25.616],[30.3,24.985],[30.71,24.309],[31.056,23.592],[31.331,22.838],[31.533,22.053],[31.658,21.238],[31.7,20.4],[31.658,19.562],[31.533,18.747],[31.331,17.962],[31.056,17.208],[30.71,16.491],[30.3,15.815],[29.828,15.184],[29.298,14.602],[28.716,14.072],[28.085,13.6],[27.409,13.19],[26.692,12.844],[25.938,12.569],[25.153,12.367],[24.338,12.242],[23.5,12.2],[22.662,12.242],[21.847,12.367],[21.062,12.569],[20.308,12.844],[19.591,13.19],[18.915,13.6],[18.284,14.072],[17.702,14.602],[17.172,15.184],[16.7,15.815],[16.29,16.491],[15.944,17.208],[15.669,17.962],[15.467,18.747],[15.342,19.562]]
+        }
+      ],
+      "id": "implant-locator-screw"
+    },
+    {
+      "element": "path",
+      "layer": 28,
+      "style": {
+        "fill": "var(--odon-rest-denture-base, #f9ae94)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[43.49,23.2],[43.011,24.571],[42.399,25.664],[41.667,26.506],[40.83,27.125],[39.904,27.547],[38.901,27.798],[37.837,27.907],[36.726,27.9],[34.423,27.645],[32.106,27.25],[29.893,26.93],[28.862,26.865],[27.9,26.9],[26.635,26.796],[25.287,26.805],[22.403,27.056],[19.369,27.448],[16.305,27.775],[14.799,27.849],[13.331,27.83],[11.915,27.691],[10.567,27.406],[9.301,26.951],[8.133,26.298],[7.078,25.423],[6.15,24.3],[5.586,23.168],[5.099,21.903],[4.721,20.549],[4.484,19.15],[4.418,17.751],[4.557,16.397],[4.93,15.132],[5.215,14.546],[5.57,14.0],[6.401,13.248],[7.382,12.598],[8.494,12.045],[9.72,11.58],[11.042,11.196],[12.44,10.887],[15.395,10.462],[18.44,10.249],[21.43,10.189],[26.66,10.3],[32.49,10.653],[34.06,10.812],[35.614,11.049],[37.12,11.387],[38.549,11.85],[39.869,12.463],[41.05,13.251],[42.062,14.238],[42.494,14.813],[42.873,15.447],[43.193,16.143],[43.453,16.903],[43.646,17.732],[43.771,18.632],[43.822,19.605],[43.797,20.656],[43.5,23.0],[43.5,23.4],[43.5,23.2]]
+        }
+      ],
+      "id": "prosthesis-implant-gum"
+    },
+    {
+      "element": "path",
+      "layer": 28,
+      "style": {
+        "fill": "var(--odon-rest-denture-base, #f9ae94)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.82,5.7],[21.973,5.748],[23.165,5.863],[25.57,6.1],[26.38,6.138],[27.185,6.25],[27.975,6.438],[28.74,6.7],[30.57,7.5],[31.316,7.914],[32.039,8.412],[32.715,9.005],[33.32,9.7],[33.862,10.412],[34.343,11.2],[34.729,12.062],[34.99,13.0],[35.189,13.812],[35.32,14.7],[35.579,16.75],[35.65,18.8],[35.629,20.462],[35.48,21.9],[35.375,23.887],[35.15,25.8],[34.597,28.425],[34.222,29.709],[33.73,30.9],[33.314,31.613],[32.823,32.252],[32.27,32.818],[31.666,33.312],[31.023,33.737],[30.354,34.092],[28.98,34.6],[26.81,35.1],[23.64,36.1],[22.953,36.255],[22.275,36.288],[21.612,36.227],[20.97,36.1],[19.805,35.95],[18.64,35.8],[17.631,35.655],[16.62,35.463],[15.639,35.139],[14.72,34.6],[14.076,33.947],[13.511,33.2],[12.55,31.5],[12.081,30.506],[11.682,29.475],[11.363,28.406],[11.13,27.3],[10.998,26.459],[10.951,25.6],[10.96,23.9],[11.146,21.8],[11.46,19.4],[11.761,16.7],[12.13,14.0],[12.452,12.689],[12.909,11.463],[13.476,10.33],[14.13,9.3],[14.938,8.309],[15.847,7.45],[16.836,6.741],[17.88,6.2],[19.299,5.888],[20.71,5.8],[20.71,5.6],[20.79,5.6]]
+        }
+      ],
+      "id": "prosthesis-implant-crown"
+    },
+    {
+      "element": "path",
+      "layer": 29,
+      "style": {
+        "fill": "var(--odon-rest-denture-base, #f9ae94)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[43.49,23.2],[43.011,24.571],[42.399,25.664],[41.667,26.506],[40.83,27.125],[39.904,27.547],[38.901,27.798],[37.837,27.907],[36.726,27.9],[34.423,27.645],[32.106,27.25],[29.893,26.93],[28.862,26.865],[27.9,26.9],[26.635,26.796],[25.287,26.805],[22.403,27.056],[19.369,27.448],[16.305,27.775],[14.799,27.849],[13.331,27.83],[11.915,27.691],[10.567,27.406],[9.301,26.951],[8.133,26.298],[7.078,25.423],[6.15,24.3],[5.586,23.168],[5.099,21.903],[4.721,20.549],[4.484,19.15],[4.418,17.751],[4.557,16.397],[4.93,15.132],[5.215,14.546],[5.57,14.0],[6.401,13.248],[7.382,12.598],[8.494,12.045],[9.72,11.58],[11.042,11.196],[12.44,10.887],[15.395,10.462],[18.44,10.249],[21.43,10.189],[26.66,10.3],[32.49,10.653],[34.06,10.812],[35.614,11.049],[37.12,11.387],[38.549,11.85],[39.869,12.463],[41.05,13.251],[42.062,14.238],[42.494,14.813],[42.873,15.447],[43.193,16.143],[43.453,16.903],[43.646,17.732],[43.771,18.632],[43.822,19.605],[43.797,20.656],[43.5,23.0],[43.5,23.4],[43.5,23.2]]
+        }
+      ],
+      "id": "prosthesis-connector"
+    },
+    {
+      "element": "path",
+      "layer": 29,
+      "style": {
+        "fill": "var(--odon-rest-denture-tooth, #a8ddb9)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "prosthesis-crown"
+    },
+    {
+      "element": "path",
+      "layer": 30,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-telescope-connector, #0051bf)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "telescope-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 31,
+      "style": {
+        "fill": "var(--odon-rest-telescope, #0051bf)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "telescope-crown-outside"
+    },
+    {
+      "element": "path",
+      "layer": 31,
+      "style": {
+        "fill": "var(--odon-rest-telescope-inner, #aaa)",
+        "stroke": "#ffffff",
+        "stroke-miterlimit": "10",
+        "stroke-width": "1.6",
+        "paint-order": "stroke"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.99,7.3],[22.015,7.348],[23.081,7.463],[25.24,7.7],[26.719,7.838],[28.07,8.2],[28.89,8.55],[29.65,8.9],[30.323,9.253],[30.964,9.7],[32.15,10.8],[32.632,11.436],[33.057,12.137],[33.404,12.895],[33.65,13.7],[33.849,14.45],[33.98,15.2],[34.209,17.05],[34.31,18.9],[34.31,21.6],[34.269,23.387],[34.171,24.258],[33.98,25.1],[33.449,27.425],[33.124,28.559],[32.73,29.6],[32.352,30.242],[31.913,30.82],[31.421,31.335],[30.886,31.788],[29.719,32.511],[28.48,33.0],[27.49,33.237],[26.56,33.4],[25.111,33.812],[23.73,34.3],[23.12,34.384],[22.524,34.375],[21.31,34.3],[20.206,34.188],[19.23,34.0],[18.343,33.955],[17.456,33.788],[16.602,33.452],[15.81,32.9],[15.229,32.323],[14.716,31.662],[13.81,30.2],[13.394,29.339],[13.031,28.412],[12.745,27.43],[12.56,26.4],[12.432,24.887],[12.56,23.3],[12.603,22.267],[12.716,21.262],[13.06,19.3],[13.361,16.862],[13.517,15.658],[13.73,14.5],[14.027,13.322],[14.427,12.2],[14.937,11.153],[15.56,10.2],[16.293,9.328],[17.101,8.55],[17.972,7.922],[18.89,7.5],[20.14,7.187],[21.39,7.1],[21.14,7.3],[20.97,7.3]]
+        }
+      ],
+      "id": "telescope-crown-inside"
+    },
+    {
+      "element": "path",
+      "layer": 32,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-zircon, #cfe3ee)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "zircon-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 32,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-zircon, #cfe3ee)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "zircon-crown"
+    },
+    {
+      "element": "path",
+      "layer": 32,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-zircon, #cfe3ee)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.033,2.965],[21.596,3.142],[22.587,3.713],[23.47,4.377],[24.33,4.9],[25.075,5.345],[26.04,6.063],[27.005,6.798],[27.75,7.3],[28.367,7.44],[29.274,7.447],[31.554,7.275],[32.726,7.204],[33.787,7.216],[34.635,7.363],[34.948,7.504],[35.17,7.7],[35.824,8.562],[36.391,9.5],[36.848,10.513],[37.17,11.6],[37.59,13.6],[37.605,14.19],[37.488,14.702],[37.019,15.588],[36.503,16.455],[36.327,16.943],[36.26,17.5],[36.335,18.104],[36.531,18.709],[37.114,19.9],[37.665,21.016],[37.821,21.528],[37.84,22.0],[37.83,23.142],[37.77,23.626],[37.633,24.013],[37.385,24.272],[36.996,24.377],[36.435,24.296],[35.67,24.0],[34.791,23.845],[34.138,23.925],[33.686,24.212],[33.41,24.677],[33.285,25.292],[33.288,26.03],[33.578,27.763],[34.082,29.649],[34.604,31.467],[34.949,32.992],[34.993,33.575],[34.92,34.0],[34.408,34.789],[33.767,35.381],[33.026,35.814],[32.21,36.125],[30.465,36.531],[28.75,36.9],[28.383,36.621],[27.78,35.928],[26.229,34.15],[25.466,33.492],[25.128,33.314],[24.834,33.272],[24.595,33.393],[24.424,33.704],[24.332,34.23],[24.33,35.0],[24.362,37.422],[24.261,37.943],[24.081,38.175],[23.824,38.248],[23.488,38.291],[23.073,38.432],[22.58,38.8],[22.104,39.21],[21.729,39.419],[21.438,39.468],[21.215,39.4],[20.904,39.081],[20.66,38.8],[19.731,38.784],[18.482,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.64,37.323],[15.387,36.611],[15.211,35.728],[15.094,34.737],[14.956,32.695],[14.82,31.0],[14.405,29.809],[13.694,28.375],[12.32,25.9],[11.609,24.627],[10.624,22.762],[10.158,21.753],[9.779,20.767],[9.539,19.864],[9.49,19.1],[9.875,15.9],[10.064,14.291],[10.32,12.7],[10.449,12.322],[10.669,11.976],[11.344,11.367],[12.254,10.86],[13.311,10.437],[15.513,9.789],[17.24,9.3],[17.442,9.18],[17.642,8.943],[18.038,8.189],[18.821,6.037],[19.607,3.942],[20.005,3.258],[20.207,3.067],[20.41,3.0],[20.41,2.8]]
+        }
+      ],
+      "id": "zircon-onlay"
+    },
+    {
+      "element": "path",
+      "layer": 32,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-zircon, #cfe3ee)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[20.731,2.994],[21.04,3.262],[21.337,3.678],[21.623,4.22],[22.164,5.584],[22.671,7.162],[23.609,10.198],[24.053,11.274],[24.272,11.618],[24.49,11.8],[25.74,12.213],[26.388,12.433],[26.99,12.7],[27.264,12.73],[27.639,12.608],[28.631,12.003],[29.847,11.065],[31.169,9.975],[32.479,8.913],[33.66,8.059],[34.165,7.767],[34.593,7.595],[34.929,7.565],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.513],[37.16,11.6],[37.58,13.6],[37.567,13.881],[37.444,14.091],[37.227,14.242],[36.931,14.344],[36.162,14.437],[35.259,14.45],[34.344,14.463],[33.54,14.556],[33.217,14.658],[32.968,14.809],[32.807,15.019],[32.75,15.3],[32.809,15.642],[32.975,16.027],[33.568,16.895],[34.402,17.851],[35.354,18.837],[37.108,20.686],[37.661,21.437],[37.801,21.746],[37.83,22.0],[37.82,23.142],[37.76,23.626],[37.623,24.013],[37.375,24.272],[36.986,24.377],[36.425,24.296],[35.66,24.0],[34.781,23.845],[34.128,23.925],[33.676,24.212],[33.4,24.677],[33.275,25.292],[33.278,26.03],[33.568,27.763],[34.072,29.649],[34.594,31.467],[34.939,32.992],[34.983,33.575],[34.91,34.0],[34.78,34.172],[34.612,34.241],[34.407,34.214],[34.169,34.097],[33.599,33.622],[32.923,32.866],[31.327,30.72],[29.531,28.075],[27.689,25.346],[25.954,22.947],[25.173,22.001],[24.476,21.293],[23.882,20.876],[23.63,20.792],[23.41,20.8],[23.314,20.898],[23.244,21.147],[23.169,22.041],[23.224,25.025],[23.66,32.7],[23.704,34.233],[23.654,35.361],[23.516,36.168],[23.296,36.738],[23.002,37.152],[22.64,37.495],[21.74,38.3],[21.057,38.983],[20.825,39.113],[20.781,38.961],[20.747,38.865],[20.66,38.8],[19.731,38.784],[18.483,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.812,37.596],[15.68,37.328],[15.532,36.627],[15.506,35.759],[15.564,34.788],[15.766,32.78],[15.832,31.868],[15.82,31.1],[15.029,27.675],[14.485,25.728],[13.99,24.4],[13.623,23.935],[13.018,23.377],[11.459,22.063],[10.686,21.346],[10.04,20.617],[9.611,19.895],[9.506,19.543],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.47,12.505],[10.752,12.394],[11.149,12.441],[11.644,12.623],[12.861,13.301],[14.271,14.238],[15.74,15.244],[17.133,16.133],[18.318,16.714],[18.79,16.831],[19.16,16.8],[19.34,16.597],[19.479,16.125],[19.659,14.533],[19.785,9.838],[19.911,5.198],[20.091,3.676],[20.23,3.251],[20.41,3.1]]
+        }
+      ],
+      "id": "zircon-inlay"
+    },
+    {
+      "element": "path",
+      "layer": 32,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-zircon, #cfe3ee)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.523,13.753],[37.311,13.894],[36.464,14.14],[35.122,14.337],[33.368,14.487],[28.957,14.648],[23.89,14.625],[18.831,14.424],[14.442,14.05],[12.705,13.799],[11.384,13.507],[10.561,13.174],[10.363,12.992],[10.32,12.8],[10.709,11.264],[11.237,9.812],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.672,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.237],[20.4,3.1],[22.504,3.137],[24.336,3.227],[25.98,3.4]]
+        }
+      ],
+      "id": "zircon-veneer"
+    },
+    {
+      "element": "path",
+      "layer": 33,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-metal, #0051bf)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "metal-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 33,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-metal, #0051bf)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "metal-crown"
+    },
+    {
+      "element": "path",
+      "layer": 34,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-0)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "metal-ceramic-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 34,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-1)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "metal-ceramic-crown"
+    },
+    {
+      "element": "path",
+      "layer": 35,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gold, #e0a80d)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "gold-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 35,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gold, #e0a80d)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "gold-crown"
+    },
+    {
+      "element": "path",
+      "layer": 35,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gold, #e0a80d)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.033,2.965],[21.596,3.142],[22.587,3.713],[23.47,4.377],[24.33,4.9],[25.075,5.345],[26.04,6.063],[27.005,6.798],[27.75,7.3],[28.367,7.44],[29.274,7.447],[31.554,7.275],[32.726,7.204],[33.787,7.216],[34.635,7.363],[34.948,7.504],[35.17,7.7],[35.824,8.562],[36.391,9.5],[36.848,10.513],[37.17,11.6],[37.59,13.6],[37.605,14.19],[37.488,14.702],[37.019,15.588],[36.503,16.455],[36.327,16.943],[36.26,17.5],[36.335,18.104],[36.531,18.709],[37.114,19.9],[37.665,21.016],[37.821,21.528],[37.84,22.0],[37.83,23.142],[37.77,23.626],[37.633,24.013],[37.385,24.272],[36.996,24.377],[36.435,24.296],[35.67,24.0],[34.791,23.845],[34.138,23.925],[33.686,24.212],[33.41,24.677],[33.285,25.292],[33.288,26.03],[33.578,27.763],[34.082,29.649],[34.604,31.467],[34.949,32.992],[34.993,33.575],[34.92,34.0],[34.408,34.789],[33.767,35.381],[33.026,35.814],[32.21,36.125],[30.465,36.531],[28.75,36.9],[28.383,36.621],[27.78,35.928],[26.229,34.15],[25.466,33.492],[25.128,33.314],[24.834,33.272],[24.595,33.393],[24.424,33.704],[24.332,34.23],[24.33,35.0],[24.362,37.422],[24.261,37.943],[24.081,38.175],[23.824,38.248],[23.488,38.291],[23.073,38.432],[22.58,38.8],[22.104,39.21],[21.729,39.419],[21.438,39.468],[21.215,39.4],[20.904,39.081],[20.66,38.8],[19.731,38.784],[18.482,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.64,37.323],[15.387,36.611],[15.211,35.728],[15.094,34.737],[14.956,32.695],[14.82,31.0],[14.405,29.809],[13.694,28.375],[12.32,25.9],[11.609,24.627],[10.624,22.762],[10.158,21.753],[9.779,20.767],[9.539,19.864],[9.49,19.1],[9.875,15.9],[10.064,14.291],[10.32,12.7],[10.449,12.322],[10.669,11.976],[11.344,11.367],[12.254,10.86],[13.311,10.437],[15.513,9.789],[17.24,9.3],[17.442,9.18],[17.642,8.943],[18.038,8.189],[18.821,6.037],[19.607,3.942],[20.005,3.258],[20.207,3.067],[20.41,3.0],[20.41,2.8]]
+        }
+      ],
+      "id": "gold-onlay"
+    },
+    {
+      "element": "path",
+      "layer": 35,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gold, #e0a80d)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[20.731,2.994],[21.04,3.262],[21.337,3.678],[21.623,4.22],[22.164,5.584],[22.671,7.162],[23.609,10.198],[24.053,11.274],[24.272,11.618],[24.49,11.8],[25.74,12.213],[26.388,12.433],[26.99,12.7],[27.264,12.73],[27.639,12.608],[28.631,12.003],[29.847,11.065],[31.169,9.975],[32.479,8.913],[33.66,8.059],[34.165,7.767],[34.593,7.595],[34.929,7.565],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.513],[37.16,11.6],[37.58,13.6],[37.567,13.881],[37.444,14.091],[37.227,14.242],[36.931,14.344],[36.162,14.437],[35.259,14.45],[34.344,14.463],[33.54,14.556],[33.217,14.658],[32.968,14.809],[32.807,15.019],[32.75,15.3],[32.809,15.642],[32.975,16.027],[33.568,16.895],[34.402,17.851],[35.354,18.837],[37.108,20.686],[37.661,21.437],[37.801,21.746],[37.83,22.0],[37.82,23.142],[37.76,23.626],[37.623,24.013],[37.375,24.272],[36.986,24.377],[36.425,24.296],[35.66,24.0],[34.781,23.845],[34.128,23.925],[33.676,24.212],[33.4,24.677],[33.275,25.292],[33.278,26.03],[33.568,27.763],[34.072,29.649],[34.594,31.467],[34.939,32.992],[34.983,33.575],[34.91,34.0],[34.78,34.172],[34.612,34.241],[34.407,34.214],[34.169,34.097],[33.599,33.622],[32.923,32.866],[31.327,30.72],[29.531,28.075],[27.689,25.346],[25.954,22.947],[25.173,22.001],[24.476,21.293],[23.882,20.876],[23.63,20.792],[23.41,20.8],[23.314,20.898],[23.244,21.147],[23.169,22.041],[23.224,25.025],[23.66,32.7],[23.704,34.233],[23.654,35.361],[23.516,36.168],[23.296,36.738],[23.002,37.152],[22.64,37.495],[21.74,38.3],[21.057,38.983],[20.825,39.113],[20.781,38.961],[20.747,38.865],[20.66,38.8],[19.731,38.784],[18.483,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.812,37.596],[15.68,37.328],[15.532,36.627],[15.506,35.759],[15.564,34.788],[15.766,32.78],[15.832,31.868],[15.82,31.1],[15.029,27.675],[14.485,25.728],[13.99,24.4],[13.623,23.935],[13.018,23.377],[11.459,22.063],[10.686,21.346],[10.04,20.617],[9.611,19.895],[9.506,19.543],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.47,12.505],[10.752,12.394],[11.149,12.441],[11.644,12.623],[12.861,13.301],[14.271,14.238],[15.74,15.244],[17.133,16.133],[18.318,16.714],[18.79,16.831],[19.16,16.8],[19.34,16.597],[19.479,16.125],[19.659,14.533],[19.785,9.838],[19.911,5.198],[20.091,3.676],[20.23,3.251],[20.41,3.1]]
+        }
+      ],
+      "id": "gold-inlay"
+    },
+    {
+      "element": "path",
+      "layer": 35,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gold, #e0a80d)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.523,13.753],[37.311,13.894],[36.464,14.14],[35.122,14.337],[33.368,14.487],[28.957,14.648],[23.89,14.625],[18.831,14.424],[14.442,14.05],[12.705,13.799],[11.384,13.507],[10.561,13.174],[10.363,12.992],[10.32,12.8],[10.709,11.264],[11.237,9.812],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.672,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.237],[20.4,3.1],[22.504,3.137],[24.336,3.227],[25.98,3.4]]
+        }
+      ],
+      "id": "gold-veneer"
+    },
+    {
+      "element": "path",
+      "layer": 36,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-2)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "emax-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 36,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-3)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "emax-crown"
+    },
+    {
+      "element": "path",
+      "layer": 36,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-4)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.033,2.965],[21.596,3.142],[22.587,3.713],[23.47,4.377],[24.33,4.9],[25.075,5.345],[26.04,6.063],[27.005,6.798],[27.75,7.3],[28.367,7.44],[29.274,7.447],[31.554,7.275],[32.726,7.204],[33.787,7.216],[34.635,7.363],[34.948,7.504],[35.17,7.7],[35.824,8.562],[36.391,9.5],[36.848,10.513],[37.17,11.6],[37.59,13.6],[37.605,14.19],[37.488,14.702],[37.019,15.588],[36.503,16.455],[36.327,16.943],[36.26,17.5],[36.335,18.104],[36.531,18.709],[37.114,19.9],[37.665,21.016],[37.821,21.528],[37.84,22.0],[37.83,23.142],[37.77,23.626],[37.633,24.013],[37.385,24.272],[36.996,24.377],[36.435,24.296],[35.67,24.0],[34.791,23.845],[34.138,23.925],[33.686,24.212],[33.41,24.677],[33.285,25.292],[33.288,26.03],[33.578,27.763],[34.082,29.649],[34.604,31.467],[34.949,32.992],[34.993,33.575],[34.92,34.0],[34.408,34.789],[33.767,35.381],[33.026,35.814],[32.21,36.125],[30.465,36.531],[28.75,36.9],[28.383,36.621],[27.78,35.928],[26.229,34.15],[25.466,33.492],[25.128,33.314],[24.834,33.272],[24.595,33.393],[24.424,33.704],[24.332,34.23],[24.33,35.0],[24.362,37.422],[24.261,37.943],[24.081,38.175],[23.824,38.248],[23.488,38.291],[23.073,38.432],[22.58,38.8],[22.104,39.21],[21.729,39.419],[21.438,39.468],[21.215,39.4],[20.904,39.081],[20.66,38.8],[19.731,38.784],[18.482,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.64,37.323],[15.387,36.611],[15.211,35.728],[15.094,34.737],[14.956,32.695],[14.82,31.0],[14.405,29.809],[13.694,28.375],[12.32,25.9],[11.609,24.627],[10.624,22.762],[10.158,21.753],[9.779,20.767],[9.539,19.864],[9.49,19.1],[9.875,15.9],[10.064,14.291],[10.32,12.7],[10.449,12.322],[10.669,11.976],[11.344,11.367],[12.254,10.86],[13.311,10.437],[15.513,9.789],[17.24,9.3],[17.442,9.18],[17.642,8.943],[18.038,8.189],[18.821,6.037],[19.607,3.942],[20.005,3.258],[20.207,3.067],[20.41,3.0],[20.41,2.8]]
+        }
+      ],
+      "id": "emax-onlay"
+    },
+    {
+      "element": "path",
+      "layer": 36,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-5)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[20.731,2.994],[21.04,3.262],[21.337,3.678],[21.623,4.22],[22.164,5.584],[22.671,7.162],[23.609,10.198],[24.053,11.274],[24.272,11.618],[24.49,11.8],[25.74,12.213],[26.388,12.433],[26.99,12.7],[27.264,12.73],[27.639,12.608],[28.631,12.003],[29.847,11.065],[31.169,9.975],[32.479,8.913],[33.66,8.059],[34.165,7.767],[34.593,7.595],[34.929,7.565],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.513],[37.16,11.6],[37.58,13.6],[37.567,13.881],[37.444,14.091],[37.227,14.242],[36.931,14.344],[36.162,14.437],[35.259,14.45],[34.344,14.463],[33.54,14.556],[33.217,14.658],[32.968,14.809],[32.807,15.019],[32.75,15.3],[32.809,15.642],[32.975,16.027],[33.568,16.895],[34.402,17.851],[35.354,18.837],[37.108,20.686],[37.661,21.437],[37.801,21.746],[37.83,22.0],[37.82,23.142],[37.76,23.626],[37.623,24.013],[37.375,24.272],[36.986,24.377],[36.425,24.296],[35.66,24.0],[34.781,23.845],[34.128,23.925],[33.676,24.212],[33.4,24.677],[33.275,25.292],[33.278,26.03],[33.568,27.763],[34.072,29.649],[34.594,31.467],[34.939,32.992],[34.983,33.575],[34.91,34.0],[34.78,34.172],[34.612,34.241],[34.407,34.214],[34.169,34.097],[33.599,33.622],[32.923,32.866],[31.327,30.72],[29.531,28.075],[27.689,25.346],[25.954,22.947],[25.173,22.001],[24.476,21.293],[23.882,20.876],[23.63,20.792],[23.41,20.8],[23.314,20.898],[23.244,21.147],[23.169,22.041],[23.224,25.025],[23.66,32.7],[23.704,34.233],[23.654,35.361],[23.516,36.168],[23.296,36.738],[23.002,37.152],[22.64,37.495],[21.74,38.3],[21.057,38.983],[20.825,39.113],[20.781,38.961],[20.747,38.865],[20.66,38.8],[19.731,38.784],[18.483,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.812,37.596],[15.68,37.328],[15.532,36.627],[15.506,35.759],[15.564,34.788],[15.766,32.78],[15.832,31.868],[15.82,31.1],[15.029,27.675],[14.485,25.728],[13.99,24.4],[13.623,23.935],[13.018,23.377],[11.459,22.063],[10.686,21.346],[10.04,20.617],[9.611,19.895],[9.506,19.543],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.47,12.505],[10.752,12.394],[11.149,12.441],[11.644,12.623],[12.861,13.301],[14.271,14.238],[15.74,15.244],[17.133,16.133],[18.318,16.714],[18.79,16.831],[19.16,16.8],[19.34,16.597],[19.479,16.125],[19.659,14.533],[19.785,9.838],[19.911,5.198],[20.091,3.676],[20.23,3.251],[20.41,3.1]]
+        }
+      ],
+      "id": "emax-inlay"
+    },
+    {
+      "element": "path",
+      "layer": 36,
+      "style": {
+        "display": "none",
+        "fill": "url(#toothgen-18_occl-radial-gradient-16-occl-6)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.523,13.753],[37.311,13.894],[36.464,14.14],[35.122,14.337],[33.368,14.487],[28.957,14.648],[23.89,14.625],[18.831,14.424],[14.442,14.05],[12.705,13.799],[11.384,13.507],[10.561,13.174],[10.363,12.992],[10.32,12.8],[10.709,11.264],[11.237,9.812],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.672,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.237],[20.4,3.1],[22.504,3.137],[24.336,3.227],[25.98,3.4]]
+        }
+      ],
+      "id": "emax-veneer"
+    },
+    {
+      "element": "path",
+      "layer": 37,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gradia, #57b285)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "gradia-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 37,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gradia, #57b285)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "gradia-crown"
+    },
+    {
+      "element": "path",
+      "layer": 37,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gradia, #57b285)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.033,2.965],[21.596,3.142],[22.587,3.713],[23.47,4.377],[24.33,4.9],[25.075,5.345],[26.04,6.063],[27.005,6.798],[27.75,7.3],[28.367,7.44],[29.274,7.447],[31.554,7.275],[32.726,7.204],[33.787,7.216],[34.635,7.363],[34.948,7.504],[35.17,7.7],[35.824,8.562],[36.391,9.5],[36.848,10.513],[37.17,11.6],[37.59,13.6],[37.605,14.19],[37.488,14.702],[37.019,15.588],[36.503,16.455],[36.327,16.943],[36.26,17.5],[36.335,18.104],[36.531,18.709],[37.114,19.9],[37.665,21.016],[37.821,21.528],[37.84,22.0],[37.83,23.142],[37.77,23.626],[37.633,24.013],[37.385,24.272],[36.996,24.377],[36.435,24.296],[35.67,24.0],[34.791,23.845],[34.138,23.925],[33.686,24.212],[33.41,24.677],[33.285,25.292],[33.288,26.03],[33.578,27.763],[34.082,29.649],[34.604,31.467],[34.949,32.992],[34.993,33.575],[34.92,34.0],[34.408,34.789],[33.767,35.381],[33.026,35.814],[32.21,36.125],[30.465,36.531],[28.75,36.9],[28.383,36.621],[27.78,35.928],[26.229,34.15],[25.466,33.492],[25.128,33.314],[24.834,33.272],[24.595,33.393],[24.424,33.704],[24.332,34.23],[24.33,35.0],[24.362,37.422],[24.261,37.943],[24.081,38.175],[23.824,38.248],[23.488,38.291],[23.073,38.432],[22.58,38.8],[22.104,39.21],[21.729,39.419],[21.438,39.468],[21.215,39.4],[20.904,39.081],[20.66,38.8],[19.731,38.784],[18.482,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.64,37.323],[15.387,36.611],[15.211,35.728],[15.094,34.737],[14.956,32.695],[14.82,31.0],[14.405,29.809],[13.694,28.375],[12.32,25.9],[11.609,24.627],[10.624,22.762],[10.158,21.753],[9.779,20.767],[9.539,19.864],[9.49,19.1],[9.875,15.9],[10.064,14.291],[10.32,12.7],[10.449,12.322],[10.669,11.976],[11.344,11.367],[12.254,10.86],[13.311,10.437],[15.513,9.789],[17.24,9.3],[17.442,9.18],[17.642,8.943],[18.038,8.189],[18.821,6.037],[19.607,3.942],[20.005,3.258],[20.207,3.067],[20.41,3.0],[20.41,2.8]]
+        }
+      ],
+      "id": "gradia-onlay"
+    },
+    {
+      "element": "path",
+      "layer": 37,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gradia, #57b285)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[20.731,2.994],[21.04,3.262],[21.337,3.678],[21.623,4.22],[22.164,5.584],[22.671,7.162],[23.609,10.198],[24.053,11.274],[24.272,11.618],[24.49,11.8],[25.74,12.213],[26.388,12.433],[26.99,12.7],[27.264,12.73],[27.639,12.608],[28.631,12.003],[29.847,11.065],[31.169,9.975],[32.479,8.913],[33.66,8.059],[34.165,7.767],[34.593,7.595],[34.929,7.565],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.513],[37.16,11.6],[37.58,13.6],[37.567,13.881],[37.444,14.091],[37.227,14.242],[36.931,14.344],[36.162,14.437],[35.259,14.45],[34.344,14.463],[33.54,14.556],[33.217,14.658],[32.968,14.809],[32.807,15.019],[32.75,15.3],[32.809,15.642],[32.975,16.027],[33.568,16.895],[34.402,17.851],[35.354,18.837],[37.108,20.686],[37.661,21.437],[37.801,21.746],[37.83,22.0],[37.82,23.142],[37.76,23.626],[37.623,24.013],[37.375,24.272],[36.986,24.377],[36.425,24.296],[35.66,24.0],[34.781,23.845],[34.128,23.925],[33.676,24.212],[33.4,24.677],[33.275,25.292],[33.278,26.03],[33.568,27.763],[34.072,29.649],[34.594,31.467],[34.939,32.992],[34.983,33.575],[34.91,34.0],[34.78,34.172],[34.612,34.241],[34.407,34.214],[34.169,34.097],[33.599,33.622],[32.923,32.866],[31.327,30.72],[29.531,28.075],[27.689,25.346],[25.954,22.947],[25.173,22.001],[24.476,21.293],[23.882,20.876],[23.63,20.792],[23.41,20.8],[23.314,20.898],[23.244,21.147],[23.169,22.041],[23.224,25.025],[23.66,32.7],[23.704,34.233],[23.654,35.361],[23.516,36.168],[23.296,36.738],[23.002,37.152],[22.64,37.495],[21.74,38.3],[21.057,38.983],[20.825,39.113],[20.781,38.961],[20.747,38.865],[20.66,38.8],[19.731,38.784],[18.483,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.812,37.596],[15.68,37.328],[15.532,36.627],[15.506,35.759],[15.564,34.788],[15.766,32.78],[15.832,31.868],[15.82,31.1],[15.029,27.675],[14.485,25.728],[13.99,24.4],[13.623,23.935],[13.018,23.377],[11.459,22.063],[10.686,21.346],[10.04,20.617],[9.611,19.895],[9.506,19.543],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.47,12.505],[10.752,12.394],[11.149,12.441],[11.644,12.623],[12.861,13.301],[14.271,14.238],[15.74,15.244],[17.133,16.133],[18.318,16.714],[18.79,16.831],[19.16,16.8],[19.34,16.597],[19.479,16.125],[19.659,14.533],[19.785,9.838],[19.911,5.198],[20.091,3.676],[20.23,3.251],[20.41,3.1]]
+        }
+      ],
+      "id": "gradia-inlay"
+    },
+    {
+      "element": "path",
+      "layer": 37,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-gradia, #57b285)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.523,13.753],[37.311,13.894],[36.464,14.14],[35.122,14.337],[33.368,14.487],[28.957,14.648],[23.89,14.625],[18.831,14.424],[14.442,14.05],[12.705,13.799],[11.384,13.507],[10.561,13.174],[10.363,12.992],[10.32,12.8],[10.709,11.264],[11.237,9.812],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.672,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.237],[20.4,3.1],[22.504,3.137],[24.336,3.227],[25.98,3.4]]
+        }
+      ],
+      "id": "gradia-veneer"
+    },
+    {
+      "element": "path",
+      "layer": 38,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-temporary, #fff)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".5px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[9.455,19.544],[12.955,19.544],[12.955,22.344],[9.455,22.344]]
+        },
+        {
+          "closed": true,
+          "points": [[34.326,19.544],[37.826,19.544],[37.826,22.344],[34.326,22.344]]
+        }
+      ],
+      "id": "temporary-bridge-connector"
+    },
+    {
+      "element": "path",
+      "layer": 38,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-temporary, #fff)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.763,2.95],[23.17,3.075],[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.884,16.038],[38.0,18.4],[37.979,20.35],[37.83,22.0],[37.714,24.338],[37.41,26.6],[36.733,29.675],[36.296,31.184],[35.74,32.6],[35.253,33.454],[34.678,34.216],[34.03,34.889],[33.321,35.475],[32.566,35.977],[31.779,36.397],[30.972,36.737],[30.16,37.0],[27.58,37.6],[25.705,38.163],[23.83,38.8],[23.02,38.955],[22.215,38.988],[21.425,38.927],[20.66,38.8],[19.285,38.65],[17.91,38.5],[16.715,38.352],[15.526,38.138],[14.385,37.755],[13.844,37.468],[13.33,37.1],[12.564,36.355],[11.883,35.488],[11.28,34.527],[10.75,33.5],[10.174,32.339],[9.698,31.113],[9.33,29.83],[9.08,28.5],[8.948,27.509],[8.901,26.5],[8.91,24.5],[8.978,23.377],[9.14,22.038],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.709,11.264],[11.238,9.813],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.673,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.238],[20.4,3.1],[20.4,2.9]]
+        }
+      ],
+      "id": "temporary-crown"
+    },
+    {
+      "element": "path",
+      "layer": 38,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-temporary, #fff)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[21.033,2.965],[21.596,3.142],[22.587,3.713],[23.47,4.377],[24.33,4.9],[25.075,5.345],[26.04,6.063],[27.005,6.798],[27.75,7.3],[28.367,7.44],[29.274,7.447],[31.554,7.275],[32.726,7.204],[33.787,7.216],[34.635,7.363],[34.948,7.504],[35.17,7.7],[35.824,8.562],[36.391,9.5],[36.848,10.513],[37.17,11.6],[37.59,13.6],[37.605,14.19],[37.488,14.702],[37.019,15.588],[36.503,16.455],[36.327,16.943],[36.26,17.5],[36.335,18.104],[36.531,18.709],[37.114,19.9],[37.665,21.016],[37.821,21.528],[37.84,22.0],[37.83,23.142],[37.77,23.626],[37.633,24.013],[37.385,24.272],[36.996,24.377],[36.435,24.296],[35.67,24.0],[34.791,23.845],[34.138,23.925],[33.686,24.212],[33.41,24.677],[33.285,25.292],[33.288,26.03],[33.578,27.763],[34.082,29.649],[34.604,31.467],[34.949,32.992],[34.993,33.575],[34.92,34.0],[34.408,34.789],[33.767,35.381],[33.026,35.814],[32.21,36.125],[30.465,36.531],[28.75,36.9],[28.383,36.621],[27.78,35.928],[26.229,34.15],[25.466,33.492],[25.128,33.314],[24.834,33.272],[24.595,33.393],[24.424,33.704],[24.332,34.23],[24.33,35.0],[24.362,37.422],[24.261,37.943],[24.081,38.175],[23.824,38.248],[23.488,38.291],[23.073,38.432],[22.58,38.8],[22.104,39.21],[21.729,39.419],[21.438,39.468],[21.215,39.4],[20.904,39.081],[20.66,38.8],[19.731,38.784],[18.482,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.64,37.323],[15.387,36.611],[15.211,35.728],[15.094,34.737],[14.956,32.695],[14.82,31.0],[14.405,29.809],[13.694,28.375],[12.32,25.9],[11.609,24.627],[10.624,22.762],[10.158,21.753],[9.779,20.767],[9.539,19.864],[9.49,19.1],[9.875,15.9],[10.064,14.291],[10.32,12.7],[10.449,12.322],[10.669,11.976],[11.344,11.367],[12.254,10.86],[13.311,10.437],[15.513,9.789],[17.24,9.3],[17.442,9.18],[17.642,8.943],[18.038,8.189],[18.821,6.037],[19.607,3.942],[20.005,3.258],[20.207,3.067],[20.41,3.0],[20.41,2.8]]
+        }
+      ],
+      "id": "temporary-onlay"
+    },
+    {
+      "element": "path",
+      "layer": 38,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-temporary, #fff)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.9],[20.731,2.994],[21.04,3.262],[21.337,3.678],[21.623,4.22],[22.164,5.584],[22.671,7.162],[23.609,10.198],[24.053,11.274],[24.272,11.618],[24.49,11.8],[25.74,12.213],[26.388,12.433],[26.99,12.7],[27.264,12.73],[27.639,12.608],[28.631,12.003],[29.847,11.065],[31.169,9.975],[32.479,8.913],[33.66,8.059],[34.165,7.767],[34.593,7.595],[34.929,7.565],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.513],[37.16,11.6],[37.58,13.6],[37.567,13.881],[37.444,14.091],[37.227,14.242],[36.931,14.344],[36.162,14.437],[35.259,14.45],[34.344,14.463],[33.54,14.556],[33.217,14.658],[32.968,14.809],[32.807,15.019],[32.75,15.3],[32.809,15.642],[32.975,16.027],[33.568,16.895],[34.402,17.851],[35.354,18.837],[37.108,20.686],[37.661,21.437],[37.801,21.746],[37.83,22.0],[37.82,23.142],[37.76,23.626],[37.623,24.013],[37.375,24.272],[36.986,24.377],[36.425,24.296],[35.66,24.0],[34.781,23.845],[34.128,23.925],[33.676,24.212],[33.4,24.677],[33.275,25.292],[33.278,26.03],[33.568,27.763],[34.072,29.649],[34.594,31.467],[34.939,32.992],[34.983,33.575],[34.91,34.0],[34.78,34.172],[34.612,34.241],[34.407,34.214],[34.169,34.097],[33.599,33.622],[32.923,32.866],[31.327,30.72],[29.531,28.075],[27.689,25.346],[25.954,22.947],[25.173,22.001],[24.476,21.293],[23.882,20.876],[23.63,20.792],[23.41,20.8],[23.314,20.898],[23.244,21.147],[23.169,22.041],[23.224,25.025],[23.66,32.7],[23.704,34.233],[23.654,35.361],[23.516,36.168],[23.296,36.738],[23.002,37.152],[22.64,37.495],[21.74,38.3],[21.057,38.983],[20.825,39.113],[20.781,38.961],[20.747,38.865],[20.66,38.8],[19.731,38.784],[18.483,38.675],[17.156,38.378],[16.538,38.13],[15.99,37.8],[15.812,37.596],[15.68,37.328],[15.532,36.627],[15.506,35.759],[15.564,34.788],[15.766,32.78],[15.832,31.868],[15.82,31.1],[15.029,27.675],[14.485,25.728],[13.99,24.4],[13.623,23.935],[13.018,23.377],[11.459,22.063],[10.686,21.346],[10.04,20.617],[9.611,19.895],[9.506,19.543],[9.49,19.2],[9.875,16.0],[10.064,14.391],[10.32,12.8],[10.47,12.505],[10.752,12.394],[11.149,12.441],[11.644,12.623],[12.861,13.301],[14.271,14.238],[15.74,15.244],[17.133,16.133],[18.318,16.714],[18.79,16.831],[19.16,16.8],[19.34,16.597],[19.479,16.125],[19.659,14.533],[19.785,9.838],[19.911,5.198],[20.091,3.676],[20.23,3.251],[20.41,3.1]]
+        }
+      ],
+      "id": "temporary-inlay"
+    },
+    {
+      "element": "path",
+      "layer": 38,
+      "style": {
+        "display": "none",
+        "fill": "var(--odon-rest-temporary, #fff)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[25.99,3.4],[26.939,3.439],[27.895,3.562],[28.836,3.78],[29.74,4.1],[31.91,5.1],[32.782,5.591],[33.629,6.175],[34.429,6.872],[35.16,7.7],[35.814,8.562],[36.381,9.5],[36.838,10.512],[37.16,11.6],[37.58,13.6],[37.523,13.753],[37.311,13.894],[36.464,14.14],[35.122,14.337],[33.368,14.487],[28.957,14.648],[23.89,14.625],[18.831,14.424],[14.442,14.05],[12.705,13.799],[11.384,13.507],[10.561,13.174],[10.363,12.992],[10.32,12.8],[10.709,11.264],[11.237,9.812],[11.889,8.455],[12.65,7.2],[13.599,6.047],[14.672,5.025],[15.839,4.191],[17.07,3.6],[18.735,3.237],[20.4,3.1],[22.504,3.137],[24.336,3.227],[25.98,3.4]]
+        }
+      ],
+      "id": "temporary-veneer"
+    },
+    {
+      "element": "path",
+      "layer": 40,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[9.4,4.0],[12.558,5.924],[13.963,6.908],[15.254,7.904],[16.431,8.913],[17.496,9.932],[18.45,10.962],[19.294,12.002],[20.029,13.049],[20.657,14.104],[21.177,15.166],[21.592,16.233],[21.903,17.304],[22.11,18.38],[22.214,19.458],[22.218,20.537],[22.121,21.618],[21.925,22.699],[21.631,23.779],[21.241,24.856],[20.754,25.931],[20.173,27.003],[19.499,28.069],[18.732,29.13],[16.925,31.23],[14.762,33.297],[12.25,35.323],[9.4,37.3]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 40,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-outline, #000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[37.08,36.5],[33.905,34.61],[32.49,33.641],[31.189,32.657],[30.0,31.66],[28.922,30.65],[27.955,29.629],[27.098,28.597],[26.348,27.555],[25.706,26.505],[25.17,25.446],[24.739,24.382],[24.413,23.311],[24.189,22.236],[24.067,21.157],[24.046,20.075],[24.125,18.991],[24.303,17.907],[24.579,16.823],[24.951,15.74],[25.419,14.66],[25.982,13.582],[26.638,12.509],[27.387,11.441],[29.157,9.324],[31.285,7.239],[33.762,5.196],[36.58,3.2]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 39,
+      "style": {
+        "display": "none",
+        "fill": "none",
+        "stroke": "var(--odon-ortho-metal, #737373)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "2px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.66,2.6],[21.967,2.65],[23.35,2.775],[26.16,3.1],[27.108,3.139],[28.055,3.263],[28.973,3.48],[29.83,3.8],[30.904,4.262],[31.91,4.8],[32.781,5.291],[33.619,5.875],[34.395,6.572],[35.08,7.4],[35.684,8.262],[36.234,9.2],[36.707,10.213],[37.08,11.3],[37.32,12.263],[37.5,13.3],[37.804,15.737],[37.92,18.1],[37.889,20.05],[37.67,21.7],[37.524,24.038],[37.25,26.3],[36.584,29.375],[36.174,30.884],[35.67,32.3],[35.183,33.154],[34.61,33.916],[33.964,34.589],[33.261,35.175],[32.516,35.677],[31.742,36.097],[30.17,36.7],[27.59,37.3],[25.755,37.863],[23.92,38.5],[23.124,38.655],[22.35,38.688],[21.591,38.627],[20.84,38.5],[19.509,38.35],[18.17,38.2],[16.989,38.052],[15.836,37.838],[14.746,37.455],[14.234,37.168],[13.75,36.8],[12.984,36.055],[12.303,35.188],[11.7,34.227],[11.17,33.2],[10.595,32.039],[10.129,30.813],[9.788,29.53],[9.59,28.2],[9.445,27.209],[9.371,26.2],[9.34,24.2],[9.407,23.077],[9.56,21.738],[9.84,18.9],[10.225,15.7],[10.414,14.091],[10.67,12.5],[11.059,10.964],[11.588,9.513],[12.239,8.155],[13.0,6.9],[13.937,5.747],[14.981,4.725],[16.118,3.891],[17.33,3.3],[18.985,2.938],[20.58,2.8],[20.58,2.6],[20.33,2.6]]
+        }
+      ],
+      "id": "ortho-ring"
+    },
+    {
+      "element": "ellipse",
+      "layer": 41,
+      "style": {
+        "fill": "var(--odon-ortho-metal-light, #bfbfbf)"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[19.0,3.4],[19.047,3.612],[19.187,3.817],[19.723,4.2],[20.573,4.529],[21.7,4.786],[23.014,4.946],[24.4,5.0],[25.786,4.946],[27.1,4.786],[28.227,4.529],[29.077,4.2],[29.613,3.817],[29.753,3.612],[29.8,3.4],[29.753,3.188],[29.613,2.983],[29.077,2.6],[28.227,2.271],[27.1,2.014],[25.786,1.854],[24.4,1.8],[23.014,1.854],[21.7,2.014],[20.573,2.271],[19.723,2.6],[19.187,2.983],[19.047,3.188]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 41,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-metal, #737373)",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[23.41,4.7],[20.99,4.7],[20.635,4.555],[20.343,4.287],[20.143,3.927],[20.07,3.5],[20.132,3.042],[20.319,2.612],[20.631,2.277],[21.07,2.1],[27.74,2.1],[28.153,2.205],[28.498,2.488],[28.733,2.902],[28.82,3.4],[28.744,3.898],[28.527,4.312],[28.187,4.595],[27.74,4.7],[25.49,4.7]]
+        }
+      ]
+    },
+    {
+      "element": "line",
+      "layer": 43,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[4.7,16.8],[1.2,20.4]]
+        }
+      ]
+    },
+    {
+      "element": "line",
+      "layer": 43,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[7.2,20.6],[1.1,20.6]]
+        }
+      ]
+    },
+    {
+      "element": "line",
+      "layer": 43,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[4.7,24.2],[1.2,20.6]]
+        }
+      ]
+    },
+    {
+      "element": "line",
+      "layer": 44,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[43.3,24.2],[47.6,20.6]]
+        }
+      ]
+    },
+    {
+      "element": "line",
+      "layer": 44,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[40.2,20.4],[47.8,20.4]]
+        }
+      ]
+    },
+    {
+      "element": "line",
+      "layer": 44,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[43.3,16.8],[47.6,20.4]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 45,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[39.58,37.5],[39.401,37.427],[39.161,37.212],[38.923,36.867],[38.75,36.4],[38.656,35.662],[38.75,35.3]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 45,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-ortho-arrow, #2e3192)",
+        "stroke-miterlimit": "10",
+        "stroke-width": ".8px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[38.33,32.8],[38.553,32.579],[38.838,32.402],[39.548,32.188],[40.366,32.16],[41.196,32.325],[41.945,32.687],[42.259,32.943],[42.516,33.25],[42.706,33.609],[42.816,34.02],[42.835,34.483],[42.75,35.0],[42.607,35.578],[42.35,36.008],[42.004,36.306],[41.591,36.484],[41.134,36.559],[40.657,36.543],[39.737,36.3],[39.017,35.869],[38.79,35.619],[38.683,35.366],[38.719,35.123],[38.922,34.904],[39.314,34.725],[39.92,34.6]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 47,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-plan-extraction, #b70000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "3px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[9.32,36.8],[9.881,36.019],[10.979,34.67],[14.477,30.6],[24.501,19.3],[34.415,8.225],[37.774,4.436],[39.24,2.7]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 47,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-plan-extraction, #b70000)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "3px"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[9.74,3.0],[10.424,3.645],[11.417,4.717],[14.159,7.922],[17.624,12.172],[21.47,17.025],[28.938,26.766],[31.877,30.768],[33.83,33.6],[34.776,35.025],[35.91,36.3]]
+        }
+      ]
+    },
+    {
+      "element": "path",
+      "layer": 48,
+      "style": {
+        "fill": "var(--odon-plan-crown, #c83014)",
+        "stroke": "var(--odon-outline-dark, #000)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.41,2.3],[21.775,2.35],[23.211,2.475],[26.08,2.8],[27.076,2.839],[28.059,2.962],[29.009,3.18],[29.91,3.5],[32.08,4.5],[32.965,4.991],[33.832,5.575],[34.637,6.272],[35.33,7.1],[35.985,7.962],[36.561,8.9],[37.041,9.912],[37.41,11.0],[37.65,11.963],[37.83,13.0],[38.134,15.45],[38.25,17.9],[38.219,19.887],[38.0,21.5],[37.854,23.85],[37.58,26.2],[36.869,29.287],[36.428,30.827],[35.91,32.3],[35.419,33.154],[34.836,33.917],[34.174,34.594],[33.45,35.188],[32.679,35.701],[31.877,36.139],[30.24,36.8],[27.57,37.4],[25.655,37.962],[23.74,38.6],[22.93,38.755],[22.125,38.788],[21.335,38.727],[20.57,38.6],[19.195,38.45],[17.82,38.3],[16.587,38.152],[15.402,37.938],[14.282,37.555],[13.75,37.268],[13.24,36.9],[12.461,36.155],[11.751,35.288],[11.118,34.327],[10.57,33.3],[9.956,32.138],[9.484,30.9],[9.137,29.588],[8.9,28.2],[8.755,27.209],[8.681,26.2],[8.65,24.2],[8.718,23.075],[8.88,21.725],[9.23,18.8],[9.626,15.588],[9.842,13.948],[10.15,12.3],[10.552,10.763],[11.109,9.3],[11.791,7.913],[12.57,6.6],[13.521,5.447],[14.602,4.425],[15.793,3.591],[17.07,3.0],[18.776,2.638],[20.49,2.5],[20.49,2.3],[20.24,2.3]]
+        }
+      ],
+      "id": "crown-needed-shape"
+    },
+    {
+      "element": "path",
+      "layer": 48,
+      "style": {
+        "fill": "var(--odon-plan-crown-fill, #feffbf)",
+        "stroke": "var(--odon-rest-outline, #1b3f1c)",
+        "stroke-miterlimit": "10"
+      },
+      "rings": [
+        {
+          "closed": false,
+          "points": [[21.57,3.1],[13.9,14.2],[13.48,14.78],[12.957,15.392],[11.866,16.688],[11.434,17.359],[11.168,18.039],[11.134,18.721],[11.225,19.061],[11.4,19.4],[11.92,19.716],[12.414,19.731],[12.88,19.512],[13.316,19.125],[14.093,18.106],[14.73,17.2],[16.118,15.372],[17.447,13.453],[18.774,11.501],[20.157,9.575],[21.654,7.733],[23.322,6.034],[24.238,5.257],[25.218,4.537],[26.27,3.882],[27.4,3.3],[28.067,3.15],[28.314,3.187],[28.48,3.3],[28.576,3.502],[28.607,3.787],[28.48,4.5],[27.915,5.885],[27.2,7.266],[26.358,8.641],[25.409,10.012],[23.276,12.741],[20.969,15.45],[18.658,18.141],[16.511,20.812],[15.553,22.141],[14.699,23.466],[13.971,24.785],[13.39,26.1],[12.465,28.369],[11.829,30.174],[11.457,31.547],[11.323,32.52],[11.402,33.126],[11.513,33.301],[11.668,33.397],[12.097,33.365],[12.662,33.062],[13.339,32.522],[14.102,31.777],[15.783,29.798],[17.504,27.387],[19.06,24.8],[21.734,20.58],[24.876,15.863],[26.564,13.526],[28.298,11.314],[30.054,9.311],[31.81,7.6],[32.328,7.335],[32.76,7.206],[33.113,7.199],[33.393,7.3],[33.607,7.495],[33.76,7.769],[33.912,8.5],[33.901,9.381],[33.776,10.3],[33.39,11.8],[32.973,13.118],[32.369,14.411],[31.607,15.684],[30.717,16.941],[28.668,19.418],[26.459,21.875],[24.324,24.341],[23.358,25.587],[22.499,26.847],[21.776,28.124],[21.219,29.423],[20.857,30.747],[20.72,32.1],[20.852,32.598],[21.028,32.971],[21.245,33.227],[21.5,33.371],[21.791,33.411],[22.114,33.353],[22.848,32.97],[23.68,32.276],[24.588,31.325],[26.545,28.863],[28.546,26.011],[30.415,23.198],[31.978,20.852],[33.06,19.4],[33.919,18.469],[34.457,17.98],[35.006,17.575],[35.52,17.33],[35.953,17.319],[36.124,17.425],[36.258,17.617],[36.39,18.3],[36.253,19.815],[35.875,21.347],[35.301,22.874],[34.579,24.375],[33.755,25.829],[32.876,27.216],[31.14,29.7],[30.117,31.375],[29.708,32.259],[29.47,33.2],[29.686,33.591],[30.011,33.767],[30.43,33.752],[30.928,33.572],[31.489,33.25],[32.098,32.81],[33.396,31.675],[34.699,30.362],[35.881,29.066],[37.39,27.3]]
+        }
+      ],
+      "id": "crown-needed-path"
+    },
+    {
+      "element": "path",
+      "layer": 49,
+      "style": {
+        "fill": "none",
+        "stroke": "var(--odon-plan-crown, #c83014)",
+        "stroke-miterlimit": "10",
+        "stroke-width": "3px"
+      },
+      "rings": [
+        {
+          "closed": true,
+          "points": [[20.49,3.4],[21.797,3.45],[23.18,3.575],[25.99,3.9],[26.926,3.939],[27.855,4.062],[28.769,4.28],[29.66,4.6],[30.7,5.062],[31.74,5.6],[32.611,6.075],[33.449,6.625],[34.225,7.287],[34.91,8.1],[35.514,8.947],[36.064,9.85],[36.537,10.828],[36.91,11.9],[37.15,12.85],[37.33,13.8],[37.634,16.137],[37.75,18.4],[37.719,20.262],[37.5,21.9],[37.354,24.137],[37.08,26.3],[36.414,29.237],[36.004,30.702],[35.5,32.1],[35.017,32.92],[34.452,33.656],[33.818,34.308],[33.125,34.875],[32.385,35.358],[31.61,35.756],[30.811,36.07],[30.0,36.3],[27.5,36.9],[25.665,37.462],[23.83,38.1],[23.034,38.255],[22.26,38.288],[21.501,38.227],[20.75,38.1],[19.419,37.95],[18.08,37.8],[16.899,37.653],[15.746,37.45],[14.656,37.097],[14.144,36.835],[13.66,36.5],[12.895,35.77],[12.222,34.938],[11.643,34.011],[11.16,33.0],[10.598,31.898],[10.152,30.713],[9.816,29.47],[9.58,28.2],[9.435,27.225],[9.361,26.25],[9.33,24.3],[9.397,23.194],[9.55,21.9],[9.83,19.2],[10.215,16.138],[10.404,14.573],[10.66,13.0],[11.049,11.523],[11.577,10.113],[12.229,8.795],[12.99,7.6],[13.927,6.505],[14.971,5.513],[16.108,4.689],[17.32,4.1],[18.975,3.738],[20.57,3.6],[20.57,3.4],[20.32,3.4]]
+        }
+      ],
+      "id": "crown-replace-shape"
+    }
+  ]
+}

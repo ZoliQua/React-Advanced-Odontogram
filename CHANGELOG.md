@@ -92,6 +92,45 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   arch-adjacent, so it never qualified as periodontitis and its extent came back `na`. Pinning the expectations to the real derivation is
   what caught it.
 
+- **`spec/geometry/` — the 40 measured tooth templates published as polygon geometry.** The three artifacts above publish the clinical
+  contract; this publishes the ANATOMY, which is the part a second implementation cannot reproduce from a description. One JSON document
+  per template (plus `index.json`), built by `buildGeometry` in `tools/toothgen/geometry.py` and published by `npm run spec:geometry`
+  (`python3 tools/toothgen/build_geometry.py`). A repo artifact, not an npm one, like `fhir/` and the rest of `spec/`; `files` is
+  unchanged.
+
+  **Why flattened rather than published as SVG.** The templates already ship as SVG, and anything that wants to draw the same teeth from
+  them has to implement Bezier curves, elliptical arcs, `transform` matrices and inline CSS first. Flattened, each drawing is a list of
+  points — `grid::polygonGrob` in R, `matplotlib.patches.Polygon` in Python, a vertex buffer anywhere else, with no system dependency
+  and nothing to approximate. The planned R package's whole graphics case rests on this: two implementations drawing from the same rings
+  are identical by construction rather than by effort.
+
+  What flattening changes is stated in each document and bounded. Curves become polylines within `flattenTolerance` = 0.05 template
+  units — 0.06% of a tooth's height, 0.58 of a device pixel on a 1000 px-tall rendering of a SINGLE tooth, which is already far larger
+  than any chart draws one; coordinates keep three decimals, so rounding stays a tenth of that. `transform` matrices are applied and do
+  not survive into the output, so a consumer never composes a matrix. Paint is NOT flattened: `style` is published declaration by
+  declaration, verbatim, including the `var(--odon-*, #fallback)` theme tokens that are the engine's own colour vocabulary, and gradient
+  fills keep their `url(#id)` with the gradient under `paints` — so a second implementation renders the same colours under the same
+  token names instead of guessing them. The clinical layer vocabulary (`caries-mesial`, `amalgam`, `calculus`, …) is published as an
+  ordered tree with each layer's ancestor path, and every registration attribute (`data-cej-y`, `data-implant-platform-y`, the crown and
+  cervical extents, the bridge anchors) verbatim as a string — the same values `measured.ts` derives the perio baseline from, not
+  reformatted into numbers and rounded a second time.
+
+  **The freshness contract is inverted, because the generator is Python.** Every other `spec/` artifact is rebuilt inside its own vitest
+  test; reimplementing `tools/toothgen/svgpath.py` in TypeScript to do the same here would be a second definition of the hardest part of
+  the artwork pipeline. So `index.json` records the sha256 of every template it was flattened from AND of every file it published, and
+  `src/__tests__/spec-geometry.test.ts` (15 tests) hashes both on disk: regenerating the artwork without regenerating the geometry, or
+  hand-editing a coordinate, fails `npm test` in CI, naming the template. It also asserts every fact the template's MARKUP carries —
+  viewBox, registration, the layer ids in document order, one shape per drawable element in paint order, every gradient reference
+  resolved, `data-active` uniformly `"1"` so omitting 16 000 copies of it stays honest.
+
+  What a byte comparison cannot see is whether a polyline is still within tolerance of the curve it replaced — the generator would have
+  to be wrong the same way twice. `tools/toothgen/test_geometry.py` (26 tests) checks that by SAMPLING the original Bezier and measuring
+  each sample's distance to the published polygon, sharing no code with the flattener. That test immediately found a real defect in the
+  first implementation: flatness measured against the chord's infinite LINE instead of the chord segment, which passes a cubic whose
+  handles are collinear with the chord but overshoot its ends. Template 34 contains one (`c8.63,0,1.4,0,1.9,0` on a crown-margin
+  outline), and it would have been published as a straight line 1.26 u from the curve it replaced. Both suites were mutation-probed nine
+  ways; a cubic that is still not flat after 24 subdivisions now raises instead of silently degrading to a chord.
+
 ### Changed
 
 - **`PAYLOAD_VERSION` (`src/state/payload.ts`) is now the single definition of the payload version the engine writes.** It was a literal

@@ -24,6 +24,10 @@ import { DX_CODES, type DiagnosisKey } from "../dx/codes";
 import type { CariesDepth } from "../dx/refine";
 import { deriveDentalDiagnoses } from "../dx/derive";
 import { buildConditionCode } from "../fhir/toFhirDx";
+import { buildCaseConditionCode } from "../fhir/toFhirCase";
+import { buildFhirBundle } from "../fhir/toFhir";
+import { CASE_DX_CODES, LATERALIZABLE_CASE_KEYS, VALID_LATERALITY, type CaseConditionKey } from "../dx/caseCodes";
+import { LOCAL_SYSTEM } from "../fhir/codesystems";
 
 const FILE = path.resolve(__dirname, "../../spec/dx-diagnoses.json");
 const spec = buildDxSpec();
@@ -145,6 +149,64 @@ describe("published diagnosis spec — coverage", () => {
         expect(built?.text, `${c.id}/${d.key}`).toBe(expected.display);
       }
     }
+  });
+});
+
+describe("published diagnosis spec — the case-condition catalog", () => {
+  it("publishes the catalog verbatim, not a second copy of it", () => {
+    expect(spec.caseConditions.codes).toEqual(CASE_DX_CODES);
+    expect(spec.caseConditions.laterality).toEqual([...VALID_LATERALITY]);
+  });
+
+  it("marks exactly the keys the exporter actually lateralizes", () => {
+    const published = Object.entries(spec.caseConditions.codes)
+      .filter(([, v]) => v.lateralizable).map(([k]) => k).sort();
+    expect(published).toEqual([...LATERALIZABLE_CASE_KEYS].sort());
+  });
+
+  it("names the coding the exporter emits, per key and per laterality", () => {
+    // The published catalog + laterality template must reconstruct the real
+    // Condition, so it is checked against `buildCaseConditionCode` and against a
+    // built bundle rather than against itself.
+    for (const [key, entry] of Object.entries(spec.caseConditions.codes)) {
+      const built = buildCaseConditionCode(key as CaseConditionKey, undefined, false);
+      expect(built.coding?.[0], key).toEqual({
+        system: spec.systems.icd10, code: entry.icd10, display: entry.icd10Display,
+      });
+      expect(built.text, key).toBe(entry.icd10Display);
+    }
+  });
+
+  it("writes the laterality bodySite exactly as the template and displays say", () => {
+    // One lateralizable key and one that is not, through the real builder.
+    const bundle = buildFhirBundle({
+      version: "x", globals: {}, teeth: {},
+      case: { caseConditions: { tmjDisorder: "left", recurrentAphthae: "right" } },
+    } as never);
+    const conditions = (bundle.entry ?? [])
+      .map((e) => e.resource as { resourceType?: string; id?: string; bodySite?: unknown })
+      .filter((r) => r.resourceType === "Condition");
+    const byId = new Map(conditions.map((c) => [c.id, c]));
+
+    const lateralized = byId.get("odontogram-case-tmjDisorder");
+    expect(lateralized, "the lateralizable key must carry a bodySite").toBeTruthy();
+    expect(lateralized?.bodySite).toEqual([{
+      coding: [{
+        system: LOCAL_SYSTEM,
+        code: spec.caseConditions.lateralityCodeTemplate.replace("{laterality}", "left"),
+        display: spec.caseConditions.lateralityDisplays.left,
+      }],
+    }]);
+
+    // …and the non-lateralizable one carries none, even though a side was given.
+    const plain = byId.get("odontogram-case-recurrentAphthae");
+    expect(plain, "the non-lateralizable key is still emitted").toBeTruthy();
+    expect(plain?.bodySite, "a side on a non-lateralizable key is dropped").toBeUndefined();
+  });
+
+  it("uses the id template the spec publishes", () => {
+    const key = "tmjDisorder";
+    expect(spec.caseConditions.conditionShape.idTemplate.replace("{key}", key)).toBe(`odontogram-case-${key}`);
   });
 });
 

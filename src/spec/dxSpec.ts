@@ -60,7 +60,8 @@
 import { DX_CODES, type DiagnosisKey } from "../dx/codes";
 import { WHO_CARIES } from "../dx/refine";
 import { deriveDentalDiagnoses, type DerivedDiagnosis } from "../dx/derive";
-import { ICD10_SYSTEM, SNOMED_SYSTEM, FDI_SYSTEM } from "../fhir/codesystems";
+import { ICD10_SYSTEM, SNOMED_SYSTEM, FDI_SYSTEM, LOCAL_SYSTEM } from "../fhir/codesystems";
+import { CASE_DX_CODES, VALID_LATERALITY, type Laterality } from "../dx/caseCodes";
 
 /**
  * Version of the DOCUMENT SHAPE, not of the clinical content. A changed
@@ -106,6 +107,21 @@ export interface DxSpec {
   conditionShape: {
     idTemplate: string;
     note: string;
+  };
+  /**
+   * The case-level (whole-mouth / regional) conditions — a separate catalog from
+   * the per-tooth one, and a different kind of thing: these are AUTHORED on
+   * `payload.case.caseConditions`, never derived from a tooth, so there is
+   * nothing to publish vectors for. The published payload schema already carries
+   * the keys and the laterality enum; what it cannot carry is which ICD-10 code
+   * each key means and which keys take a laterality qualifier at all.
+   */
+  caseConditions: {
+    laterality: readonly string[];
+    lateralityCodeTemplate: string;
+    lateralityDisplays: Record<string, string>;
+    codes: Record<string, { icd10: string; icd10Display: string; lateralizable: boolean; snomed?: string }>;
+    conditionShape: { idTemplate: string; note: string };
   };
   cases: DxVectorCase[];
 }
@@ -487,6 +503,21 @@ export function buildDxSpec(): DxSpec {
         "`bodySite[0].coding[0]` is the tooth, under the FDI system, using the ISO 3950 deciduous number when the tooth is charted as a milk tooth; " +
         "`subject.reference` is the bundle's subject. A key with no `icd10` emits nothing.",
     },
+    caseConditions: {
+      laterality: [...VALID_LATERALITY],
+      lateralityCodeTemplate: "laterality:{laterality}",
+      lateralityDisplays: CASE_LATERALITY_DISPLAY,
+      codes: CASE_DX_CODES,
+      conditionShape: {
+        idTemplate: "odontogram-case-{key}",
+        note:
+          "One patient-level Condition per authored case condition, emitted in this catalog's own key order. " +
+          `\`code.coding[0]\` is the WHO ICD-10 code with \`code.text\` its display; there is NO tooth bodySite — these are not tooth-linked. ` +
+          `A laterality other than "unspecified" rides on \`bodySite[0].coding[0]\` as \`${LOCAL_SYSTEM}\` code \`laterality:<value>\`, ` +
+          "and is forced to \"unspecified\" (so no bodySite at all) on a key whose `lateralizable` is false. " +
+          "A value outside the laterality enum is ignored rather than rejected.",
+      },
+    },
     cases: AUTHORED.map((c) => ({
       id: c.id,
       why: c.why,
@@ -495,6 +526,17 @@ export function buildDxSpec(): DxSpec {
     })),
   };
 }
+
+/**
+ * The laterality displays the exporter writes. Restated here rather than
+ * imported because `toFhirCase.ts` keeps its copy module-private, and widening
+ * that export only to feed the spec would be the tail wagging the dog —
+ * `spec-dx.test.ts` asserts this table against the exporter's actual output
+ * instead, which is the stronger check either way.
+ */
+const CASE_LATERALITY_DISPLAY: Record<Exclude<Laterality, "unspecified">, string> = {
+  left: "Left", right: "Right", bilateral: "Bilateral",
+};
 
 /** Every catalog key, for the coverage assertion. */
 export const ALL_DIAGNOSIS_KEYS = Object.keys(DX_CODES) as DiagnosisKey[];

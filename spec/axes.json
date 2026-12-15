@@ -1,9 +1,652 @@
 {
-  "specVersion": "1.0.0",
+  "specVersion": "1.1.0",
   "payloadVersion": "2.22",
   "localSystem": "https://github.com/ZoliQua/React-Advanced-Odontogram/fhir/CodeSystem/odontogram",
   "notice": "GENERATED from src/registry/axes.ts by `npm run spec:axes` — do not edit by hand; src/__tests__/spec-axes.test.ts fails if this file drifts from the registry.",
   "gatingNote": "`gated` and `conditional` mark axes and options the engine filters by tooth/render context. The predicate itself is engine-only and is NOT published, so a gated axis missing from a tooth record may mean either 'not charted' or 'did not apply to this tooth' — never assume the former.",
+  "valueGroupNote": "`valueGroups` is the COMPLETE group → value → coding map the exporter reads. Use it, not `axes[].values`, when you need a value's coding by group: three groups (`fillingSurfaces`, `radiographicDepth`, `fillingDefect`) have no axis, and a code belonging to several groups has a different display in each.",
+  "valueGroups": {
+    "toothSelection": {
+      "none": {
+        "local": "none",
+        "display": "No tooth status"
+      },
+      "tooth-base": {
+        "local": "tooth-base",
+        "display": "Present tooth"
+      },
+      "milktooth": {
+        "local": "milktooth",
+        "display": "Primary (deciduous) tooth"
+      },
+      "implant": {
+        "local": "implant",
+        "display": "Dental implant"
+      },
+      "tooth-under-gum": {
+        "local": "tooth-under-gum",
+        "display": "Tooth under gum"
+      },
+      "no-tooth-after-extraction": {
+        "local": "no-tooth-after-extraction",
+        "display": "Missing after extraction"
+      }
+    },
+    "endo": {
+      "none": {
+        "local": "none",
+        "display": "No endodontic treatment"
+      },
+      "endo-medical-filling": {
+        "local": "endo-medical-filling",
+        "display": "Endodontic medical filling"
+      },
+      "endo-filling": {
+        "local": "endo-filling",
+        "display": "Root canal filling"
+      },
+      "endo-filling-incomplete": {
+        "local": "endo-filling-incomplete",
+        "display": "Incomplete root canal filling"
+      },
+      "endo-glass-pin": {
+        "local": "endo-glass-pin",
+        "display": "Glass fiber post"
+      },
+      "endo-metal-pin": {
+        "local": "endo-metal-pin",
+        "display": "Metal post"
+      }
+    },
+    "fillingMaterial": {
+      "none": {
+        "local": "none",
+        "display": "No filling"
+      },
+      "amalgam": {
+        "local": "amalgam",
+        "display": "Amalgam filling"
+      },
+      "composite": {
+        "local": "composite",
+        "display": "Composite filling"
+      },
+      "gic": {
+        "local": "gic",
+        "display": "Glass ionomer cement filling"
+      },
+      "temporary": {
+        "local": "temporary",
+        "display": "Temporary filling"
+      }
+    },
+    "prosthesis": {
+      "none": {
+        "local": "none",
+        "display": "No prosthesis"
+      },
+      "healing-abutment": {
+        "local": "healing-abutment",
+        "display": "Healing abutment"
+      },
+      "locator": {
+        "local": "locator",
+        "display": "Locator attachment"
+      },
+      "locator-denture": {
+        "local": "locator-denture",
+        "display": "Locator overdenture"
+      },
+      "bar": {
+        "local": "bar",
+        "display": "Bar attachment"
+      },
+      "bar-denture": {
+        "local": "bar-denture",
+        "display": "Bar overdenture"
+      },
+      "removable-partial": {
+        "local": "removable-partial",
+        "display": "Partial removable denture"
+      },
+      "removable-full": {
+        "local": "removable-full",
+        "display": "Full removable denture"
+      }
+    },
+    "mobility": {
+      "none": {
+        "local": "none",
+        "display": "No mobility"
+      },
+      "m1": {
+        "local": "m1",
+        "display": "Mobility grade 1"
+      },
+      "m2": {
+        "local": "m2",
+        "display": "Mobility grade 2"
+      },
+      "m3": {
+        "local": "m3",
+        "display": "Mobility grade 3"
+      }
+    },
+    "mods": {
+      "inflammation": {
+        "local": "inflammation",
+        "display": "Inflammation"
+      },
+      "parodontal": {
+        "local": "parodontal",
+        "display": "Periodontal involvement"
+      },
+      "mobility": {
+        "local": "mobility",
+        "display": "Mobility"
+      }
+    },
+    "periapicalType": {
+      "none": {
+        "local": "none",
+        "display": "No periapical lesion"
+      },
+      "granuloma": {
+        "local": "granuloma",
+        "display": "Periapical granuloma"
+      },
+      "cyst": {
+        "local": "cyst",
+        "display": "Radicular cyst"
+      },
+      "abscess": {
+        "local": "abscess",
+        "display": "Periapical abscess"
+      }
+    },
+    "caries": {
+      "caries-subcrown": {
+        "local": "caries-subcrown",
+        "display": "Subcrown caries"
+      },
+      "caries-buccal": {
+        "local": "caries-buccal",
+        "display": "Buccal caries"
+      },
+      "caries-lingual": {
+        "local": "caries-lingual",
+        "display": "Lingual caries"
+      },
+      "caries-mesial": {
+        "local": "caries-mesial",
+        "display": "Mesial caries"
+      },
+      "caries-distal": {
+        "local": "caries-distal",
+        "display": "Distal caries"
+      },
+      "caries-occlusal": {
+        "local": "caries-occlusal",
+        "display": "Occlusal caries"
+      }
+    },
+    "fillingSurfaces": {
+      "buccal": {
+        "local": "buccal",
+        "display": "Buccal surface"
+      },
+      "lingual": {
+        "local": "lingual",
+        "display": "Lingual surface"
+      },
+      "mesial": {
+        "local": "mesial",
+        "display": "Mesial surface"
+      },
+      "distal": {
+        "local": "distal",
+        "display": "Distal surface"
+      },
+      "occlusal": {
+        "local": "occlusal",
+        "display": "Occlusal surface"
+      }
+    },
+    "toothSubstrate": {
+      "natural": {
+        "local": "natural",
+        "display": "Natural substrate"
+      },
+      "radix": {
+        "local": "radix",
+        "display": "Root remnant (radix)"
+      },
+      "broken": {
+        "local": "broken",
+        "display": "Broken tooth"
+      },
+      "crownprep": {
+        "local": "crownprep",
+        "display": "Prepared for crown"
+      }
+    },
+    "restorationType": {
+      "none": {
+        "local": "none",
+        "display": "No restoration"
+      },
+      "crown": {
+        "local": "crown",
+        "display": "Crown"
+      },
+      "inlay": {
+        "local": "inlay",
+        "display": "Inlay"
+      },
+      "onlay": {
+        "local": "onlay",
+        "display": "Onlay"
+      },
+      "veneer": {
+        "local": "veneer",
+        "display": "Veneer"
+      },
+      "bridge": {
+        "local": "bridge",
+        "display": "Bridge unit"
+      }
+    },
+    "restorationMaterial": {
+      "none": {
+        "local": "none",
+        "display": "No material"
+      },
+      "emax": {
+        "local": "emax",
+        "display": "Lithium disilicate (e.max)"
+      },
+      "gold": {
+        "local": "gold",
+        "display": "Gold"
+      },
+      "gradia": {
+        "local": "gradia",
+        "display": "Indirect composite (Gradia)"
+      },
+      "zircon": {
+        "local": "zircon",
+        "display": "Zirconia"
+      },
+      "metal": {
+        "local": "metal",
+        "display": "Full-cast metal"
+      },
+      "metal-ceramic": {
+        "local": "metal-ceramic",
+        "display": "Metal-ceramic (PFM)"
+      },
+      "telescope": {
+        "local": "telescope",
+        "display": "Telescopic crown"
+      },
+      "temporary": {
+        "local": "temporary",
+        "display": "Temporary"
+      }
+    },
+    "pulpDx": {
+      "normal": {
+        "local": "normal",
+        "display": "Normal pulp"
+      },
+      "reversible-pulpitis": {
+        "local": "reversible-pulpitis",
+        "display": "Reversible pulpitis"
+      },
+      "irreversible-pulpitis": {
+        "local": "irreversible-pulpitis",
+        "display": "Irreversible pulpitis"
+      },
+      "necrosis": {
+        "local": "necrosis",
+        "display": "Pulp necrosis"
+      }
+    },
+    "pulpLatin": {
+      "none": {
+        "local": "none",
+        "display": "No Latin pulp subtype"
+      },
+      "pulpa-sana": {
+        "local": "pulpa-sana",
+        "display": "Pulpa sana"
+      },
+      "hyperaemia-pulpae": {
+        "local": "hyperaemia-pulpae",
+        "display": "Hyperaemia pulpae"
+      },
+      "pulpitis-acuta-serosa": {
+        "local": "pulpitis-acuta-serosa",
+        "display": "Pulpitis acuta serosa"
+      },
+      "pulpitis-acuta-purulenta": {
+        "local": "pulpitis-acuta-purulenta",
+        "display": "Pulpitis acuta purulenta"
+      },
+      "pulpitis-chronica-clausa": {
+        "local": "pulpitis-chronica-clausa",
+        "display": "Pulpitis chronica clausa"
+      },
+      "pulpitis-chronica-ulcerosa": {
+        "local": "pulpitis-chronica-ulcerosa",
+        "display": "Pulpitis chronica ulcerosa (aperta)"
+      },
+      "pulpitis-chronica-hyperplastica": {
+        "local": "pulpitis-chronica-hyperplastica",
+        "display": "Pulpitis chronica hyperplastica (pulpa-polyp)"
+      },
+      "necrosis-pulpae": {
+        "local": "necrosis-pulpae",
+        "display": "Necrosis pulpae"
+      },
+      "gangraena-pulpae": {
+        "local": "gangraena-pulpae",
+        "display": "Gangraena pulpae"
+      }
+    },
+    "apicalDx": {
+      "normal": {
+        "local": "normal",
+        "display": "No apical pathology"
+      },
+      "symptomatic-apical-periodontitis": {
+        "local": "symptomatic-apical-periodontitis",
+        "display": "Symptomatic apical periodontitis"
+      },
+      "asymptomatic-apical-periodontitis": {
+        "local": "asymptomatic-apical-periodontitis",
+        "display": "Asymptomatic apical periodontitis"
+      },
+      "acute-apical-abscess": {
+        "local": "acute-apical-abscess",
+        "display": "Acute apical abscess"
+      },
+      "chronic-apical-abscess": {
+        "local": "chronic-apical-abscess",
+        "display": "Chronic apical abscess"
+      },
+      "condensing-osteitis": {
+        "local": "condensing-osteitis",
+        "display": "Condensing osteitis"
+      }
+    },
+    "resorptionType": {
+      "none": {
+        "local": "none",
+        "display": "No root resorption"
+      },
+      "internal": {
+        "local": "internal",
+        "display": "Internal root resorption"
+      },
+      "external-cervical": {
+        "local": "external-cervical",
+        "display": "External cervical root resorption"
+      }
+    },
+    "wearEdge": {
+      "none": {
+        "local": "none",
+        "display": "No incisal/occlusal wear"
+      },
+      "attrition": {
+        "local": "attrition",
+        "display": "Attrition (tooth-to-tooth wear)"
+      },
+      "erosion": {
+        "local": "erosion",
+        "display": "Erosion (chemical/acid wear)"
+      }
+    },
+    "wearCervical": {
+      "none": {
+        "local": "none",
+        "display": "No cervical wear"
+      },
+      "abrasion": {
+        "local": "abrasion",
+        "display": "Abrasion (mechanical cervical wear)"
+      },
+      "abfraction": {
+        "local": "abfraction",
+        "display": "Abfraction (cervical stress lesion)"
+      },
+      "erosion": {
+        "local": "erosion",
+        "display": "Erosion (chemical/acid wear)"
+      }
+    },
+    "discoloration": {
+      "none": {
+        "local": "none",
+        "display": "No discoloration"
+      },
+      "tetracycline": {
+        "local": "tetracycline",
+        "display": "Tetracycline staining"
+      },
+      "fluorosis": {
+        "local": "fluorosis",
+        "display": "Dental fluorosis"
+      },
+      "nonvital": {
+        "local": "nonvital",
+        "display": "Non-vital (pulp-death) darkening"
+      },
+      "extrinsic": {
+        "local": "extrinsic",
+        "display": "Extrinsic staining"
+      },
+      "other": {
+        "local": "other",
+        "display": "Other / unknown discoloration"
+      }
+    },
+    "orthoAppliance": {
+      "none": {
+        "local": "none",
+        "display": "No orthodontic appliance"
+      },
+      "bracket": {
+        "local": "bracket",
+        "display": "Fixed bracket"
+      },
+      "band": {
+        "local": "band",
+        "display": "Orthodontic band"
+      }
+    },
+    "orthoDrift": {
+      "none": {
+        "local": "none",
+        "display": "No drift"
+      },
+      "mesial": {
+        "local": "mesial",
+        "display": "Mesial drift"
+      },
+      "distal": {
+        "local": "distal",
+        "display": "Distal drift"
+      }
+    },
+    "orthoVertical": {
+      "none": {
+        "local": "none",
+        "display": "No vertical malposition"
+      },
+      "extrusion": {
+        "local": "extrusion",
+        "display": "Extrusion"
+      },
+      "intrusion": {
+        "local": "intrusion",
+        "display": "Intrusion"
+      }
+    },
+    "rootCaries": {
+      "none": {
+        "local": "none",
+        "display": "No root caries"
+      },
+      "active": {
+        "local": "active",
+        "display": "Active root caries"
+      },
+      "arrested": {
+        "local": "arrested",
+        "display": "Arrested root caries"
+      },
+      "active-cavitated": {
+        "local": "active-cavitated",
+        "display": "Active cavitated root caries"
+      }
+    },
+    "cejVisibility": {
+      "none": {
+        "local": "none",
+        "display": "CEJ visibility not assessed"
+      },
+      "detectable": {
+        "local": "detectable",
+        "display": "CEJ detectable"
+      },
+      "not-detectable": {
+        "local": "not-detectable",
+        "display": "CEJ not detectable"
+      }
+    },
+    "rootConcavity": {
+      "none": {
+        "local": "none",
+        "display": "No root concavity"
+      },
+      "mild": {
+        "local": "mild",
+        "display": "Mild root concavity"
+      },
+      "deep": {
+        "local": "deep",
+        "display": "Deep root concavity"
+      }
+    },
+    "gingivalThickness": {
+      "unknown": {
+        "local": "unknown",
+        "display": "Gingival thickness not assessed"
+      },
+      "thin": {
+        "local": "thin",
+        "display": "Thin gingival phenotype"
+      },
+      "medium": {
+        "local": "medium",
+        "display": "Medium gingival phenotype"
+      },
+      "thick": {
+        "local": "thick",
+        "display": "Thick gingival phenotype"
+      }
+    },
+    "millerClass": {
+      "none": {
+        "local": "none",
+        "display": "No recession class assigned"
+      },
+      "i": {
+        "local": "i",
+        "display": "Miller Class I"
+      },
+      "ii": {
+        "local": "ii",
+        "display": "Miller Class II"
+      },
+      "iii": {
+        "local": "iii",
+        "display": "Miller Class III"
+      },
+      "iv": {
+        "local": "iv",
+        "display": "Miller Class IV"
+      }
+    },
+    "periImplant": {
+      "none": {
+        "local": "none",
+        "display": "Peri-implant health"
+      },
+      "mucositis": {
+        "local": "mucositis",
+        "display": "Peri-implant mucositis"
+      },
+      "peri-implantitis-mild": {
+        "local": "peri-implantitis-mild",
+        "display": "Peri-implantitis, mild bone loss"
+      },
+      "peri-implantitis-moderate": {
+        "local": "peri-implantitis-moderate",
+        "display": "Peri-implantitis, moderate bone loss"
+      },
+      "peri-implantitis-severe": {
+        "local": "peri-implantitis-severe",
+        "display": "Peri-implantitis, severe bone loss"
+      }
+    },
+    "radiographicDepth": {
+      "none": {
+        "local": "none",
+        "display": "No radiographic caries depth recorded"
+      },
+      "E1": {
+        "local": "E1",
+        "display": "Enamel, outer half (E1)"
+      },
+      "E2": {
+        "local": "E2",
+        "display": "Enamel, inner half (E2)"
+      },
+      "D1": {
+        "local": "D1",
+        "display": "Dentin, outer third (D1)"
+      },
+      "D2": {
+        "local": "D2",
+        "display": "Dentin, middle third (D2)"
+      },
+      "D3": {
+        "local": "D3",
+        "display": "Dentin, inner third (D3)"
+      }
+    },
+    "fillingDefect": {
+      "none": {
+        "local": "none",
+        "display": "No filling defect"
+      },
+      "marginal": {
+        "local": "marginal",
+        "display": "Marginal defect (overhang / deficient margin)"
+      },
+      "fracture": {
+        "local": "fracture",
+        "display": "Fractured / chipped filling"
+      },
+      "wear": {
+        "local": "wear",
+        "display": "Worn / deficient filling material"
+      }
+    }
+  },
   "axes": [
     {
       "id": "toothSelection",

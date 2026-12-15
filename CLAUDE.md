@@ -143,6 +143,14 @@ Each tooth has:
   the artifact on every release, which is exactly the churn the `fhir/`
   artifacts suffer (36 files, 71 lines, version string only, at 2.9.1).
   `specVersion` versions the document SHAPE; bump it only on a breaking change.
+- `axes.json` also publishes **`valueGroups`** — the COMPLETE group → value →
+  coding map, read verbatim from `LOCAL_VALUE_MAPS`. Read THAT, not
+  `axes[].values`, when you need a coding by group: three groups
+  (`fillingSurfaces`, `radiographicDepth`, `fillingDefect`) are per-surface
+  scalar maps with NO axis, and a code in several groups has a different display
+  in each. Reconstructing them from the CodeSystem is ambiguous — a multi-group
+  code keeps one group's display and scatters the rest as unordered
+  `designation` values. `radiographicDepth`'s `none` is the reachable case.
 - **The registry's predicates are not published.** `ClinicalAxis.appliesWhen`
   and `uiOptions[].when` are functions; the spec records only that a gate exists
   (`gated`, `conditional`). A consumer must treat a gated axis's absence from a

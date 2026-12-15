@@ -31,7 +31,7 @@
 
 import { AXES } from "../registry/axes";
 import type { AxisValue, ClinicalAxis, ConceptRef } from "../registry/types";
-import { LOCAL_SYSTEM } from "../fhir/codesystems";
+import { LOCAL_SYSTEM, LOCAL_VALUE_MAPS } from "../fhir/codesystems";
 import { PAYLOAD_VERSION } from "../state/payload";
 
 /**
@@ -44,7 +44,7 @@ import { PAYLOAD_VERSION } from "../state/payload";
  * already suffer (36 files, 71 lines, version string only, at 2.9.1). This
  * document changes when the AXES change.
  */
-export const AXIS_SPEC_VERSION = "1.0.0";
+export const AXIS_SPEC_VERSION = "1.1.0";
 
 /** One allowed value of an axis, as published. */
 export interface SpecAxisValue {
@@ -86,6 +86,28 @@ export interface AxisSpec {
   localSystem: string;
   notice: string;
   gatingNote: string;
+  valueGroupNote: string;
+  /**
+   * EVERY local value group, verbatim: group name → value id → its coding.
+   *
+   * `axes[].values` covers only the groups an axis owns. Three groups have no
+   * axis at all — `fillingSurfaces`, `radiographicDepth` and `fillingDefect`
+   * are per-surface scalar maps the exporter special-cases outside the
+   * registry — and their codes appeared nowhere in this document, so a consumer
+   * writing those components had to reconstruct them from the CodeSystem
+   * resource. That reconstruction is AMBIGUOUS where it matters: a code in
+   * several groups carries one group's display verbatim and the others as
+   * unordered `designation` values, with nothing saying which designation
+   * belongs to which group. `radiographicDepth`'s `none` is the reachable case —
+   * the published payload schema admits it, the exporter emits a component for
+   * it, and the CodeSystem would hand back `toothSelection`'s "No tooth status"
+   * instead of "No radiographic caries depth recorded".
+   *
+   * Published here per group, so there is nothing to reconstruct. The groups an
+   * axis also owns are repeated rather than cross-referenced: a consumer reads
+   * one map, and `spec-axes.test.ts` asserts the two agree.
+   */
+  valueGroups: Record<string, Record<string, { local: string; display: string }>>;
   axes: SpecAxis[];
 }
 
@@ -137,6 +159,16 @@ export function buildAxisSpec(): AxisSpec {
       "`gated` and `conditional` mark axes and options the engine filters by tooth/render context. " +
       "The predicate itself is engine-only and is NOT published, so a gated axis missing from a tooth " +
       "record may mean either 'not charted' or 'did not apply to this tooth' — never assume the former.",
+    valueGroupNote:
+      "`valueGroups` is the COMPLETE group → value → coding map the exporter reads. Use it, not `axes[].values`, " +
+      "when you need a value's coding by group: three groups (`fillingSurfaces`, `radiographicDepth`, `fillingDefect`) " +
+      "have no axis, and a code belonging to several groups has a different display in each.",
+    valueGroups: Object.fromEntries(
+      Object.entries(LOCAL_VALUE_MAPS).map(([group, entries]) => [
+        group,
+        Object.fromEntries(Object.entries(entries).map(([id, e]) => [id, { local: e.code, display: e.display }])),
+      ]),
+    ),
     axes: AXES.map(specAxis),
   };
 }

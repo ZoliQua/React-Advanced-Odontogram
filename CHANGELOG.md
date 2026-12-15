@@ -9,6 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`spec/axes.json` now publishes `valueGroups` — the complete group → value → coding map** (document shape 1.0.0 → 1.1.0, additive;
+  all 44 axes byte-identical). `axes[].values` covers only the groups an axis OWNS. Three groups have no axis at all —
+  `fillingSurfaces`, `radiographicDepth` and `fillingDefect` are per-surface scalar maps the exporter special-cases outside the
+  registry — and their codes appeared nowhere in the document, so a consumer writing those components had to reconstruct them from
+  the CodeSystem resource.
+
+  That reconstruction is **ambiguous exactly where it matters**: a code belonging to several groups carries one group's display
+  verbatim and the others as *unordered* `designation` values, with nothing saying which designation belongs to which group.
+  `radiographicDepth`'s `none` is the reachable case — the published payload schema admits it, the exporter emits a component for
+  it, and a CodeSystem-based reconstruction hands back `toothSelection`'s "No tooth status" instead of "No radiographic caries depth
+  recorded". `orthoDrift`'s `mesial` against `fillingSurfaces`' `mesial` is the same trap on a different code.
+
+  Published per group, read verbatim from `LOCAL_VALUE_MAPS`, so there is nothing to reconstruct. The groups an axis also owns are
+  repeated rather than cross-referenced — a consumer reads one map — and the suite asserts the two copies agree, that the orphan set
+  is exactly those three groups, that the two ambiguous displays really do differ, and that every published coding is what
+  `valueConcept` actually emits.
+
 - **`perio-classification-vectors.json` now publishes the payload REDUCTION as well as the derivation** (document shape 1.0.0 → 1.1.0,
   additive). The file published the clinical rules — input struct in, staging out — and nothing at all about where that input comes
   from. A second implementation could be exactly right about every one of the twenty-odd thresholds and still stage the wrong mouth,

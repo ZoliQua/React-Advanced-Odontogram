@@ -18,7 +18,8 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { buildAxisSpec, AXIS_SPEC_VERSION } from "../spec/axisSpec";
 import { AXES } from "../registry/axes";
-import { LOCAL_SYSTEM } from "../fhir/codesystems";
+import { LOCAL_SYSTEM, LOCAL_VALUE_MAPS } from "../fhir/codesystems";
+import { valueConcept } from "../fhir/primitives";
 import { PAYLOAD_VERSION } from "../state/payload";
 import { __resetChartStateForTest, getStatusChart, getPlanChart, setChartMode } from "../odontogram";
 
@@ -134,5 +135,65 @@ describe("published axis spec — header values are real, not restated", () => {
     expect(spec.notice).toContain("npm run spec:axes");
     expect(spec.gatingNote).toMatch(/not published/i);
     expect(spec.gatingNote).toMatch(/never assume/i);
+  });
+});
+
+
+describe("published axis spec — the value groups are complete and unambiguous", () => {
+  // `axes[].values` covers only the groups an axis owns. Three groups have no
+  // axis at all, and their codes used to appear nowhere in this document — a
+  // consumer writing those components had to reconstruct them from the
+  // CodeSystem, where a code in several groups keeps one group's display and
+  // scatters the rest as unordered designations.
+  it("publishes every group the exporter can decode a value from", () => {
+    expect(Object.keys(spec.valueGroups).sort()).toEqual(Object.keys(LOCAL_VALUE_MAPS).sort());
+  });
+
+  it("agrees with every group an axis also owns", () => {
+    // The overlap is published twice on purpose, so a consumer reads one map.
+    // Asserted, so the two copies cannot drift.
+    for (const axis of spec.axes) {
+      if (!axis.valueGroup || !axis.values) continue;
+      const group = spec.valueGroups[axis.valueGroup];
+      expect(group, axis.id).toBeTruthy();
+      for (const v of axis.values) {
+        expect(group[v.id], `${axis.id}/${v.id}`).toEqual(v.coding);
+      }
+    }
+  });
+
+  it("covers the three groups that have no axis", () => {
+    const axisOwned = new Set(spec.axes.map((a) => a.valueGroup).filter(Boolean));
+    const orphans = Object.keys(spec.valueGroups).filter((g) => !axisOwned.has(g)).sort();
+    expect(orphans).toEqual(["fillingDefect", "fillingSurfaces", "radiographicDepth"]);
+    for (const g of orphans) expect(Object.keys(spec.valueGroups[g]).length, g).toBeGreaterThan(0);
+  });
+
+  it("gives a per-group display where the CodeSystem alone would be ambiguous", () => {
+    // The reachable case: `radiographicDepth`'s `none`. The published payload
+    // schema admits it, the exporter emits a component for it, and the
+    // CodeSystem hands back `toothSelection`'s display for that code instead.
+    expect(spec.valueGroups.radiographicDepth.none.display).not.toBe(
+      spec.valueGroups.toothSelection.none.display,
+    );
+    // …and the same code really does mean different things in different groups,
+    // which is why the per-group map is the one to read.
+    expect(spec.valueGroups.orthoDrift.mesial.display).not.toBe(
+      spec.valueGroups.fillingSurfaces.mesial.display,
+    );
+  });
+
+  it("decodes to exactly what the exporter writes", () => {
+    // Joins the published map to the exporter: `valueConcept` is what builds a
+    // component's code, so the published display has to be the one it emits.
+    for (const [group, values] of Object.entries(spec.valueGroups)) {
+      for (const [id, coding] of Object.entries(values)) {
+        const cc = valueConcept(group, id);
+        expect(cc.coding?.[0], `${group}/${id}`).toEqual({
+          system: spec.localSystem, code: coding.local, display: coding.display,
+        });
+        expect(cc.text, `${group}/${id}`).toBe(coding.display);
+      }
+    }
   });
 });

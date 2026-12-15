@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`spec/axes.json` now publishes `planService` per axis** (document shape 1.1.0 → 1.2.0, additive; all 44 axes otherwise
+  byte-identical, every other published value unchanged). The flag says whether a PLANNED change on that axis becomes a
+  `ServiceRequest` — i.e. whether the axis describes an INTERVENTION rather than a finding or an outcome.
+
+  It is the one thing about an axis that its own shape cannot say. The plan chart may differ from the status chart on ANY axis, and
+  `appendPlanServiceRequests` emits a request for only fourteen of them: the rest are expected OUTCOMES of some other planned service
+  (the pulp is normal again after endodontic treatment, the pocket is shallower), and a `ServiceRequest` asking for "pulp: normal"
+  would be nonsense. `PLAN_SERVICE_AXES` lived in `toFhirPlan.ts` and appeared nowhere in the published contract, so a second
+  implementation writing bundles had no way to tell the two kinds apart and had to retype the list — with only the FIVE axes the
+  `plan` conformance fixture happens to exercise to check it against, and nine left to drift in silence.
+
+  The suite asserts the flag equals `PLAN_SERVICE_AXES` membership axis by axis, that the counts match, and — separately — that every
+  id in that list names a real axis. The exporter filters `AXES` by the list, so an id naming no axis does nothing at all and says
+  nothing about it; before the flag was published there was nothing that would have noticed.
+
 - **`spec/axes.json` now publishes `valueGroups` — the complete group → value → coding map** (document shape 1.0.0 → 1.1.0, additive;
   all 44 axes byte-identical). `axes[].values` covers only the groups an axis OWNS. Three groups have no axis at all —
   `fillingSurfaces`, `radiographicDepth` and `fillingDefect` are per-surface scalar maps the exporter special-cases outside the

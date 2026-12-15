@@ -151,6 +151,14 @@ Each tooth has:
   in each. Reconstructing them from the CodeSystem is ambiguous — a multi-group
   code keeps one group's display and scatters the rest as unordered
   `designation` values. `radiographicDepth`'s `none` is the reachable case.
+- `axes.json` also publishes **`planService`** per axis: whether a PLANNED change
+  on it becomes a `ServiceRequest`. It cannot be inferred — the plan chart can
+  differ on any axis, and only an INTERVENTION is a service; the rest are
+  expected outcomes of one. Nothing in an axis's own shape says which it is, so a
+  second implementation had to retype `PLAN_SERVICE_AXES` with only the five
+  axes the `plan` fixture exercises to check against. `spec-axes.test.ts` also
+  asserts every id in that list names a real axis — `appendPlanServiceRequests`
+  filters `AXES` by it, so a wrong id silently does nothing.
 - **The registry's predicates are not published.** `ClinicalAxis.appliesWhen`
   and `uiOptions[].when` are functions; the spec records only that a gate exists
   (`gated`, `conditional`). A consumer must treat a gated axis's absence from a

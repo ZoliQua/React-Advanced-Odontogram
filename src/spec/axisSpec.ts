@@ -32,6 +32,7 @@
 import { AXES } from "../registry/axes";
 import type { AxisValue, ClinicalAxis, ConceptRef } from "../registry/types";
 import { LOCAL_SYSTEM, LOCAL_VALUE_MAPS } from "../fhir/codesystems";
+import { PLAN_SERVICE_AXES } from "../fhir/toFhirPlan";
 import { PAYLOAD_VERSION } from "../state/payload";
 
 /**
@@ -44,7 +45,7 @@ import { PAYLOAD_VERSION } from "../state/payload";
  * already suffer (36 files, 71 lines, version string only, at 2.9.1). This
  * document changes when the AXES change.
  */
-export const AXIS_SPEC_VERSION = "1.1.0";
+export const AXIS_SPEC_VERSION = "1.2.0";
 
 /** One allowed value of an axis, as published. */
 export interface SpecAxisValue {
@@ -75,6 +76,22 @@ export interface SpecAxis {
   svgLayer?: string;
   /** Present and `true` when the engine gates this axis on render context. */
   gated?: true;
+  /**
+   * Present and `true` when a PLANNED change on this axis becomes a
+   * `ServiceRequest` — i.e. the axis describes an INTERVENTION rather than a
+   * finding or an outcome.
+   *
+   * Published because it cannot be inferred. The plan chart can differ from the
+   * status chart on any axis at all, and the exporter emits a request for only
+   * these: the rest are expected outcomes of some other planned service (the
+   * pulp is normal again after endodontic treatment, the pocket is shallower),
+   * and a `ServiceRequest` asking for "pulp: normal" would be nonsense. Nothing
+   * in an axis's own shape says which kind it is, so a second implementation
+   * had no way to tell and would have had to retype the list — with only the
+   * five axes the `plan` conformance fixture happens to exercise to check it
+   * against, and nine left to drift silently.
+   */
+  planService?: true;
   values?: SpecAxisValue[];
   uiOptions?: SpecUiOption[];
 }
@@ -132,6 +149,7 @@ function specAxis(a: ClinicalAxis): SpecAxis {
     flag: a.flag,
     svgLayer: a.svgLayer,
     gated: a.appliesWhen ? (true as const) : undefined,
+    planService: PLAN_SERVICE_AXES.includes(a.id) ? (true as const) : undefined,
     values: a.values?.map(specValue),
     uiOptions: a.uiOptions?.map((o) =>
       compact({ value: o.value, labelKey: o.labelKey, conditional: o.when ? (true as const) : undefined }),

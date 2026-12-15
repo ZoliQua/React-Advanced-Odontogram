@@ -20,6 +20,7 @@ import { buildAxisSpec, AXIS_SPEC_VERSION } from "../spec/axisSpec";
 import { AXES } from "../registry/axes";
 import { LOCAL_SYSTEM, LOCAL_VALUE_MAPS } from "../fhir/codesystems";
 import { valueConcept } from "../fhir/primitives";
+import { PLAN_SERVICE_AXES } from "../fhir/toFhirPlan";
 import { PAYLOAD_VERSION } from "../state/payload";
 import { __resetChartStateForTest, getStatusChart, getPlanChart, setChartMode } from "../odontogram";
 
@@ -181,6 +182,27 @@ describe("published axis spec — the value groups are complete and unambiguous"
     expect(spec.valueGroups.orthoDrift.mesial.display).not.toBe(
       spec.valueGroups.fillingSurfaces.mesial.display,
     );
+  });
+
+  it("flags exactly the axes a planned change becomes a service request for", () => {
+    // The flag is the one thing about an axis that its own shape does not say:
+    // the plan chart can differ on ANY axis, and only an intervention becomes a
+    // ServiceRequest. Read from the exporter's own list rather than restated.
+    for (const axis of spec.axes) {
+      expect(axis.planService, axis.id).toBe(
+        PLAN_SERVICE_AXES.includes(axis.id) ? true : undefined,
+      );
+    }
+    expect(spec.axes.filter((a) => a.planService).length).toBe(PLAN_SERVICE_AXES.length);
+  });
+
+  it("names a real axis for every plan service id", () => {
+    // `appendPlanServiceRequests` filters AXES by this list, so an id naming no
+    // axis does nothing at all and says nothing about it. Before the flag was
+    // published that was invisible; the count above only matches when every id
+    // lands, so this states plainly what it is matching.
+    const ids = new Set(AXES.map((a) => a.id));
+    expect(PLAN_SERVICE_AXES.filter((id) => !ids.has(id))).toEqual([]);
   });
 
   it("decodes to exactly what the exporter writes", () => {

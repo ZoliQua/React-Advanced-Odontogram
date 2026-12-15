@@ -1,5 +1,5 @@
 {
-  "specVersion": "1.1.0",
+  "specVersion": "1.2.0",
   "payloadVersion": "2.22",
   "localSystem": "https://github.com/ZoliQua/React-Advanced-Odontogram/fhir/CodeSystem/odontogram",
   "notice": "GENERATED from src/registry/axes.ts by `npm run spec:axes` — do not edit by hand; src/__tests__/spec-axes.test.ts fails if this file drifts from the registry.",
@@ -658,6 +658,7 @@
       },
       "valueGroup": "toothSelection",
       "skipValue": "tooth-base",
+      "planService": true,
       "values": [
         {
           "id": "none",
@@ -739,6 +740,7 @@
       },
       "valueGroup": "endo",
       "skipValue": "none",
+      "planService": true,
       "values": [
         {
           "id": "none",
@@ -835,6 +837,7 @@
       },
       "valueGroup": "toothSubstrate",
       "skipValue": "natural",
+      "planService": true,
       "values": [
         {
           "id": "natural",
@@ -876,6 +879,7 @@
       },
       "valueGroup": "restorationType",
       "skipValue": "none",
+      "planService": true,
       "values": [
         {
           "id": "none",
@@ -931,6 +935,7 @@
       },
       "valueGroup": "restorationMaterial",
       "skipValue": "none",
+      "planService": true,
       "values": [
         {
           "id": "none",
@@ -1007,6 +1012,7 @@
       },
       "valueGroup": "prosthesis",
       "skipValue": "none",
+      "planService": true,
       "values": [
         {
           "id": "none",
@@ -1358,7 +1364,8 @@
         "display": "Apicoectomy / root resection"
       },
       "svgLayer": "endo-resection",
-      "gated": true
+      "gated": true,
+      "planService": true
     },
     {
       "id": "fissureSealing",
@@ -1369,7 +1376,8 @@
         "display": "Fissure sealing"
       },
       "svgLayer": "fissure-sealing",
-      "gated": true
+      "gated": true,
+      "planService": true
     },
     {
       "id": "contactMesial",
@@ -1429,7 +1437,8 @@
         "display": "Parapulpal pin"
       },
       "svgLayer": "parapulpal-pin",
-      "gated": true
+      "gated": true,
+      "planService": true
     },
     {
       "id": "bridgePillar",
@@ -1438,7 +1447,8 @@
       "finding": {
         "local": "bridge-pillar",
         "display": "Bridge abutment (pillar)"
-      }
+      },
+      "planService": true
     },
     {
       "id": "extractionWound",
@@ -1458,7 +1468,8 @@
         "display": "Planned extraction"
       },
       "svgLayer": "extraction-plan",
-      "gated": true
+      "gated": true,
+      "planService": true
     },
     {
       "id": "crownReplace",
@@ -1469,7 +1480,8 @@
         "display": "Planned crown replacement"
       },
       "svgLayer": "crown-replace",
-      "gated": true
+      "gated": true,
+      "planService": true
     },
     {
       "id": "crownNeeded",
@@ -1480,7 +1492,8 @@
         "display": "Crown needed"
       },
       "svgLayer": "crown-needed",
-      "gated": true
+      "gated": true,
+      "planService": true
     },
     {
       "id": "missingClosed",
@@ -1866,6 +1879,7 @@
       "skipValue": "none",
       "svgLayer": "ortho-bracket",
       "gated": true,
+      "planService": true,
       "values": [
         {
           "id": "none",

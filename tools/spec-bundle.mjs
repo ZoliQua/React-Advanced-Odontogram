@@ -33,7 +33,10 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
  *
  * `roundtrip-golden.json` and `fhir-golden.json` describe the two formats the
  * contract is about — the chart payload and the FHIR bundle — so a second
- * implementation can be held to them. The rest of `src/__tests__/parity/`
+ * implementation can be held to them, in BOTH directions: `fhir-golden.json`
+ * publishes each bundle together with the payload that produced it, so a
+ * writer has an input to be held to and not only an output to be compared
+ * against. The rest of `src/__tests__/parity/`
  * (`api-surface-golden.json`, `shell-dom-golden.html`, `svg-fingerprints.json`)
  * pins THIS implementation's TypeScript exports, React DOM and SVG attribute
  * output. Those say nothing to an implementation that is not this one, and
@@ -154,7 +157,7 @@ Built from \`${engine.package}\` ${engine.version}${engine.commit ? ` (commit \`
 | \`perio-classification-vectors.json\` | Input/output vectors for the 2017 AAP/EFP staging, grading and extent derivation — one per branch. |
 | \`geometry/\` | The ${counts.geometryTemplates} measured tooth templates flattened to polygon rings (${geometryFiles} files incl. \`index.json\`). Document shape \`${contract.geometryVersion}\`. |
 | \`terminology/\` | The engine's FHIR R4 CodeSystem and ValueSets (${counts.terminology} files), canonical base \`${contract.fhirCanonical}\`. |
-| \`conformance/\` | Golden fixtures a second implementation can be held to. |
+| \`conformance/\` | Golden fixtures a second implementation can be held to, in both directions. |
 | \`MANIFEST.json\` | Every file above with its size and sha256. |
 
 ## How to use it
@@ -181,6 +184,23 @@ as the engine's own \`var(--odon-*, #fallback)\` theme tokens, and gradient fill
 keep their \`url(#id)\` reference with the gradient under \`paints\`. Fill a
 shape's several rings as ONE path under the nonzero rule, or holes stop being
 holes; a ring with \`"closed": false\` is a stroke and must not be closed.
+
+## Using the conformance fixtures
+
+Both files are arrays of ${CONFORMANCE.length === 2 ? "the same seven cases" : "cases"}, positionally aligned and
+identified by \`name\`. Take them as a matched set:
+
+| Direction | Assertion |
+|---|---|
+| Writing | \`yourBuildBundle(fhir-golden[i].payload)\` equals \`fhir-golden[i].bundle\` |
+| Reading | \`yourParseBundle(fhir-golden[i].bundle)\` equals \`roundtrip-golden[i].parsed\` |
+
+The reading expectation is deliberately NOT the writing input: parsing is
+lossy, and the fixtures publish exactly where. Suppuration is exported nowhere,
+so it cannot come back. Of the case-level fields only the four with evidence
+Observations survive. The plan chart has no import representation at all, so a
+payload carrying one parses back without it. And \`parsed.version\` is the
+version the importer stamps, not the version the input declared.
 
 ## Known defects in the conformance fixtures
 

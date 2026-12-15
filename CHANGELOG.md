@@ -9,6 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`conformance/fhir-golden.json` now publishes the payload that produced each bundle, not just the bundle.** The fixture was
+  output-only, which quietly limited it to holding a READER to account: given a published bundle an implementation could check what it
+  parsed out of it, because `roundtrip-golden.json` publishes the expected parse. A WRITER had nothing. The payload that produced each
+  published bundle lived in `src/__tests__/parity/matrix.ts`, a test file that is not part of the published contract and is not in the
+  release bundle, so there was no input a second implementation could feed its own builder and no output it could be measured against.
+  A suite that publishes only outputs cannot verify both halves of a round trip, and this one claimed to.
+
+  Each entry is now `{ name, payload, bundle }` and the fixture is bidirectional: `write(payload)` must equal `bundle`, and
+  `read(bundle)` must equal the round-trip golden. The published input is ASSERTED against the live case, not merely written, so it
+  cannot drift away from the input that produced the published output. The bundle README gained the matched-set table and an explicit
+  statement of why the reading expectation is not the writing input — parsing is lossy, and the fixtures publish exactly where.
+
+  Every previously published bundle is byte-for-value identical and `roundtrip-golden.json` is untouched; the whole diff is 622 added
+  lines and no deletions.
+
 - **Three conformance fixtures for the three largest unpublished parts of the contract: `perio`, `perio-staged`, `plan`.** The four fixtures
   the goldens shipped with exercised 13 of the 60 per-tooth fields. The entire periodontal record, every graded index, the case-level
   block and the plan chart appeared in no published fixture at all: `appendPerioObservations` emitted nothing, `appendPerioCondition`

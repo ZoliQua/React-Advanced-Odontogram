@@ -1,6 +1,10 @@
 [
   {
     "name": "empty",
+    "payload": {
+      "version": "1.4",
+      "teeth": {}
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",
@@ -1235,6 +1239,13 @@
   },
   {
     "name": "edentulous",
+    "payload": {
+      "version": "1.4",
+      "globals": {
+        "edentulous": true
+      },
+      "teeth": {}
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",
@@ -2502,6 +2513,164 @@
   },
   {
     "name": "mixed",
+    "payload": {
+      "version": "1.4",
+      "teeth": {
+        "11": {
+          "toothSelection": "tooth-base"
+        },
+        "12": {
+          "toothSelection": "none"
+        },
+        "13": {
+          "toothSelection": "tooth-base"
+        },
+        "14": {
+          "toothSelection": "milktooth"
+        },
+        "15": {
+          "toothSelection": "implant"
+        },
+        "16": {
+          "toothSelection": "tooth-under-gum"
+        },
+        "17": {
+          "toothSelection": "no-tooth-after-extraction"
+        },
+        "18": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "natural"
+        },
+        "19": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "broken"
+        },
+        "20": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "crownprep"
+        },
+        "21": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "radix"
+        },
+        "22": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "emax"
+        },
+        "23": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "zircon"
+        },
+        "24": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "metal"
+        },
+        "25": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "temporary"
+        },
+        "26": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "telescope"
+        },
+        "27": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "healing-abutment"
+        },
+        "28": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "locator"
+        },
+        "29": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "locator-prosthesis"
+        },
+        "30": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "bar"
+        },
+        "31": {
+          "toothSelection": "tooth-base",
+          "crownMaterial": "bar-prosthesis"
+        },
+        "32": {
+          "toothSelection": "tooth-base",
+          "endo": "none"
+        },
+        "33": {
+          "toothSelection": "tooth-base",
+          "endo": "endo-medical-filling"
+        },
+        "34": {
+          "toothSelection": "tooth-base",
+          "endo": "endo-filling"
+        },
+        "35": {
+          "toothSelection": "tooth-base",
+          "endo": "endo-filling-incomplete"
+        },
+        "36": {
+          "toothSelection": "tooth-base",
+          "endo": "endo-glass-pin"
+        },
+        "37": {
+          "toothSelection": "tooth-base",
+          "endo": "endo-metal-pin"
+        },
+        "38": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "none"
+        },
+        "39": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "removable"
+        },
+        "40": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "zircon"
+        },
+        "41": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "metal"
+        },
+        "42": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "temporary"
+        },
+        "43": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "bar"
+        },
+        "44": {
+          "toothSelection": "tooth-base",
+          "bridgeUnit": "bar-prosthesis"
+        },
+        "45": {
+          "toothSelection": "tooth-base",
+          "mobility": "none"
+        },
+        "46": {
+          "toothSelection": "tooth-base",
+          "mobility": "m1"
+        },
+        "47": {
+          "toothSelection": "tooth-base",
+          "mobility": "m2"
+        },
+        "48": {
+          "toothSelection": "tooth-base",
+          "mobility": "m3"
+        },
+        "49": {
+          "toothSelection": "tooth-base",
+          "periapicalType": "none"
+        },
+        "50": {
+          "toothSelection": "tooth-base",
+          "periapicalType": "granuloma"
+        }
+      }
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",
@@ -4480,6 +4649,48 @@
   },
   {
     "name": "branches",
+    "payload": {
+      "version": "1.4",
+      "teeth": {
+        "11": {
+          "toothSelection": "tooth-base",
+          "caries": [
+            "caries-occlusal"
+          ],
+          "cariesSeverity": {
+            "occlusal": 4
+          }
+        },
+        "12": {
+          "toothSelection": "tooth-base",
+          "fillingMaterial": "composite",
+          "fillingSurfaces": [
+            "mesial",
+            "occlusal"
+          ],
+          "fillingSurfaceMaterials": {
+            "mesial": "composite",
+            "occlusal": "amalgam"
+          }
+        },
+        "13": {
+          "toothSelection": "tooth-base",
+          "pulpInflam": true,
+          "calculus": true,
+          "extractionPlan": true
+        },
+        "14": {
+          "toothSelection": "none",
+          "missingClosed": true
+        },
+        "15": {
+          "toothSelection": "tooth-base",
+          "toothSubstrate": "crownprep",
+          "restorationType": "crown",
+          "restorationMaterial": "metal-ceramic"
+        }
+      }
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",
@@ -6252,6 +6463,200 @@
   },
   {
     "name": "perio",
+    "payload": {
+      "version": "2.22",
+      "globals": {},
+      "teeth": {
+        "11": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "B": 2
+            },
+            "gm": {},
+            "bop": [],
+            "sup": []
+          }
+        },
+        "16": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 3,
+              "DB": 6,
+              "ML": 4,
+              "L": 3,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 2,
+              "B": -1,
+              "DB": 3,
+              "ML": 0,
+              "L": 0,
+              "DL": 1
+            },
+            "bop": [
+              "MB",
+              "DB",
+              "DL"
+            ],
+            "sup": [
+              "DB"
+            ]
+          },
+          "furcation": {
+            "mesial": 2,
+            "distal": 1,
+            "buccal": 3
+          },
+          "plaque": [
+            "mesial",
+            "buccal"
+          ],
+          "pi": {
+            "mesial": 2,
+            "buccal": 1
+          },
+          "gi": {
+            "mesial": 2,
+            "buccal": 2
+          },
+          "kg": 3,
+          "mobility": "m1"
+        },
+        "24": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 4,
+              "B": 3,
+              "DB": 4,
+              "ML": 3,
+              "L": 2,
+              "DL": 3
+            },
+            "gm": {
+              "MB": 1,
+              "B": 0,
+              "DB": 1,
+              "ML": 0,
+              "L": 0,
+              "DL": 0
+            },
+            "bop": [
+              "MB"
+            ],
+            "sup": []
+          },
+          "furcation": {
+            "mesial": 1,
+            "distal": 2
+          },
+          "kg": 4
+        },
+        "36": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 7,
+              "B": 4,
+              "DB": 8,
+              "ML": 6,
+              "L": 4,
+              "DL": 7
+            },
+            "gm": {
+              "MB": 3,
+              "B": 1,
+              "DB": 4,
+              "ML": 2,
+              "L": 0,
+              "DL": 3
+            },
+            "bop": [
+              "MB",
+              "B",
+              "DB",
+              "ML",
+              "DL"
+            ],
+            "sup": []
+          },
+          "furcation": {
+            "buccal": 4,
+            "lingual": 2
+          },
+          "plaque": [
+            "mesial",
+            "distal",
+            "buccal",
+            "lingual"
+          ],
+          "pi": {
+            "mesial": 3,
+            "distal": 3,
+            "buccal": 2,
+            "lingual": 2
+          },
+          "gi": {
+            "mesial": 3,
+            "distal": 2,
+            "buccal": 3,
+            "lingual": 2
+          },
+          "kg": 1,
+          "cejVisibility": "detectable",
+          "rootConcavity": "mild",
+          "gingivalThickness": "thin",
+          "millerClass": "ii",
+          "mobility": "m2"
+        },
+        "46": {
+          "toothSelection": "implant",
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 4,
+              "DB": 5,
+              "ML": 4,
+              "L": 4,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 1,
+              "B": 1,
+              "DB": 2,
+              "ML": 0,
+              "L": 0,
+              "DL": 1
+            },
+            "bop": [
+              "MB",
+              "DB"
+            ],
+            "sup": [
+              "MB"
+            ]
+          },
+          "mpi": {
+            "mesial": 2,
+            "distal": 2,
+            "buccal": 1,
+            "lingual": 1
+          },
+          "mbi": {
+            "mesial": 1,
+            "distal": 2,
+            "buccal": 1,
+            "lingual": 0
+          },
+          "periImplant": "peri-implantitis-moderate",
+          "kg": 2
+        }
+      }
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",
@@ -12392,6 +12797,175 @@
   },
   {
     "name": "perio-staged",
+    "payload": {
+      "version": "2.22",
+      "globals": {},
+      "teeth": {
+        "11": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 3,
+              "B": 1,
+              "DB": 3,
+              "ML": 2,
+              "L": 1,
+              "DL": 2
+            },
+            "gm": {
+              "MB": 1,
+              "B": 0,
+              "DB": 1,
+              "ML": 1,
+              "L": 0,
+              "DL": 1
+            },
+            "bop": [
+              "MB"
+            ],
+            "sup": []
+          }
+        },
+        "16": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 6,
+              "B": 4,
+              "DB": 6,
+              "ML": 5,
+              "L": 4,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 3,
+              "B": 0,
+              "DB": 3,
+              "ML": 3,
+              "L": 0,
+              "DL": 3
+            },
+            "bop": [
+              "MB",
+              "DB",
+              "ML"
+            ],
+            "sup": []
+          }
+        },
+        "21": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 3,
+              "B": 1,
+              "DB": 3,
+              "ML": 2,
+              "L": 1,
+              "DL": 2
+            },
+            "gm": {
+              "MB": 1,
+              "B": 0,
+              "DB": 1,
+              "ML": 1,
+              "L": 0,
+              "DL": 1
+            },
+            "bop": [],
+            "sup": []
+          }
+        },
+        "26": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 6,
+              "B": 4,
+              "DB": 6,
+              "ML": 5,
+              "L": 4,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 3,
+              "B": 0,
+              "DB": 3,
+              "ML": 3,
+              "L": 0,
+              "DL": 3
+            },
+            "bop": [
+              "MB",
+              "DB"
+            ],
+            "sup": []
+          }
+        },
+        "36": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 3,
+              "DB": 5,
+              "ML": 4,
+              "L": 3,
+              "DL": 4
+            },
+            "gm": {
+              "MB": 2,
+              "B": 0,
+              "DB": 2,
+              "ML": 2,
+              "L": 0,
+              "DL": 2
+            },
+            "bop": [
+              "MB",
+              "DB",
+              "DL"
+            ],
+            "sup": []
+          }
+        },
+        "46": {
+          "toothSelection": "tooth-base",
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 3,
+              "DB": 5,
+              "ML": 4,
+              "L": 3,
+              "DL": 4
+            },
+            "gm": {
+              "MB": 2,
+              "B": 0,
+              "DB": 2,
+              "ML": 2,
+              "L": 0,
+              "DL": 2
+            },
+            "bop": [
+              "MB",
+              "DB"
+            ],
+            "sup": []
+          }
+        }
+      },
+      "case": {
+        "age": 52,
+        "smokingStatus": "current",
+        "cigarettesPerDay": 15,
+        "diabetesStatus": "present",
+        "hba1c": 7.8,
+        "toothLossPerio": 3,
+        "maxRblPercent": 55
+      }
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",
@@ -18641,6 +19215,54 @@
   },
   {
     "name": "plan",
+    "payload": {
+      "version": "2.22",
+      "globals": {},
+      "teeth": {
+        "16": {
+          "toothSelection": "tooth-base",
+          "toothSubstrate": "crownprep",
+          "crownNeeded": true
+        },
+        "26": {
+          "toothSelection": "tooth-base",
+          "caries": [
+            "caries-occlusal"
+          ],
+          "cariesSeverity": {
+            "occlusal": 6
+          }
+        },
+        "36": {
+          "toothSelection": "tooth-base",
+          "mobility": "m3",
+          "extractionPlan": true
+        }
+      },
+      "plan": {
+        "16": {
+          "toothSelection": "tooth-base",
+          "toothSubstrate": "crownprep",
+          "restorationType": "crown",
+          "restorationMaterial": "zircon"
+        },
+        "26": {
+          "toothSelection": "tooth-base",
+          "fillingMaterial": "composite",
+          "fillingSurfaces": [
+            "occlusal"
+          ],
+          "fillingSurfaceMaterials": {
+            "occlusal": "composite"
+          }
+        },
+        "36": {
+          "toothSelection": "implant",
+          "restorationType": "crown",
+          "restorationMaterial": "metal-ceramic"
+        }
+      }
+    },
     "bundle": {
       "resourceType": "Bundle",
       "type": "collection",

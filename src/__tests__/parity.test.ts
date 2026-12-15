@@ -64,12 +64,29 @@ describe("SP2 parity oracle (current engine must match frozen goldens)", () => {
   }, 120000);
   it("FHIR bundles match", () => {
     if (WRITE_CONFORMANCE) {
-      write("fhir-golden.json", payloadCases().map(p => ({ name: p.name, bundle: buildFhirBundle(p.payload) })));
+      write(
+        "fhir-golden.json",
+        payloadCases().map(p => ({ name: p.name, payload: p.payload, bundle: buildFhirBundle(p.payload) })),
+      );
     }
     const golden = read("fhir-golden.json");
     expect(payloadCases().length).toBe(golden.length);
     payloadCases().forEach((p, i) => {
       expect(golden[i].name, `fixture #${i}`).toBe(p.name);
+      // The INPUT is published beside the output. Without it the fixture can
+      // only hold a reader to account: given the bundle, a second
+      // implementation can check what it parses out (that is what
+      // `roundtrip-golden.json` is for), but it has nothing to feed its
+      // WRITER, because the payload that produced this bundle was private to
+      // this test file. Publishing the pair makes the fixture bidirectional —
+      // `write(payload)` must equal `bundle`, and `read(bundle)` must equal
+      // the round-trip golden — which is the whole claim a conformance suite
+      // is supposed to support.
+      //
+      // Asserted against the live case rather than merely written, so the
+      // published input cannot drift away from the input that produced the
+      // published output.
+      expect(golden[i].payload, `fixture #${i} input`).toEqual(p.payload);
       expect(buildFhirBundle(p.payload), p.name).toEqual(golden[i].bundle);
     });
   });

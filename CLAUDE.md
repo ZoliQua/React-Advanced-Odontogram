@@ -249,6 +249,15 @@ Each tooth has:
   those pin this implementation's TypeScript exports, React DOM and SVG
   attributes, and publishing them would invite a second implementation to
   conform to things that are not the contract.
+- The two goldens are a MATCHED SET, positionally aligned and keyed by `name`,
+  and `fhir-golden.json` carries `{ name, payload, bundle }` — the INPUT beside
+  the output. That is what makes the suite bidirectional: `write(payload)` must
+  equal `bundle`, `read(bundle)` must equal `roundtrip-golden[i].parsed`. The
+  reading expectation is deliberately NOT the writing input, because parsing is
+  lossy and the fixtures publish exactly where (suppuration, three of the seven
+  case fields, the whole plan chart, and the importer's stamped version).
+  `parity.test.ts` asserts the published input against the live case, so it
+  cannot drift from the input that produced the published output.
 
 ## Conventions
 - Tooth IDs use FDI notation (11-48) as internal keys

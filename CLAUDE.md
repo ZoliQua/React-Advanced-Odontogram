@@ -118,6 +118,9 @@ Each tooth has:
 - `npm run spec:axes` — regenerate the published clinical-axis spec (`spec/axes.json`). GENERATED from `src/registry/axes.ts`; never hand-edit it, and never restate the payload version there — `src/__tests__/spec-axes.test.ts` fails on drift the same way the FHIR artifacts' freshness test does
 - `npm run spec:payload` — regenerate the published payload JSON Schema (`spec/payload.schema.json`). GENERATED from `src/state/payload.ts` + `src/registry/axes.ts`; never hand-edit it. `src/__tests__/spec-payload-schema.test.ts` compiles it with `ajv` in strict mode, validates real `getStatusChart()`/`getPlanChart()` exports against it, and asserts its per-tooth property list equals `Object.keys(serializeState(...))` — so a new payload field fails the suite by name instead of quietly shipping an incomplete contract
 - `npm run spec:perio-vectors` — regenerate the published 2017-classification conformance vectors (`spec/perio-classification-vectors.json`). The expectations are produced by RUNNING `derivePerioClassification`, so `src/__tests__/spec-perio-vectors.test.ts` fails whenever the live derivation stops agreeing with the published file: a change in clinical behaviour cannot ship without regenerating these and reviewing the diff
+- `npm run spec:anatomy` — regenerate the published anatomy placement map (`spec/anatomy.json`). GENERATED from
+  `src/anatomy/measured.ts` via `src/spec/anatomySpec.ts`; never hand-edit it. `src/__tests__/spec-anatomy.test.ts`
+  fails on drift, and cross-checks it against `spec/geometry/index.json` in BOTH directions
 - `npm run spec:geometry` — regenerate the published tooth geometry (`spec/geometry/`, 41 files, 8.2 MiB). GENERATED from
   `src/assets/teeth-svgs/measured/` by `tools/toothgen/build_geometry.py`; never hand-edit it. `python3 tools/toothgen/build_geometry.py --check`
   fails without writing anything, which is what the release workflow runs
@@ -283,6 +286,29 @@ Each tooth has:
   switch, every element ships it as `"1"`, and 16 000 copies of a constant say
   nothing. The vitest suite asserts the constant holds, so the omission stays
   sound rather than assumed.
+- `spec/anatomy.json` — which template draws which tooth, and how it is turned.
+  `geometry/` publishes forty DRAWINGS; this publishes the LAYOUT, and they are
+  separate artifacts because they are regenerated on different occasions — the
+  geometry whenever the artwork changes, this whenever the quadrant mapping does.
+- It exists because the geometry alone cannot draw a chart. The engine draws one
+  side of the mouth and mirrors the other, so 32 permanent positions are served
+  by 16 templates, and nothing in a drawing, a file name or an axis says which
+  serves which. The map is a property of the ARTWORK and lives in
+  `src/anatomy/measured.ts`.
+- **The transform convention is stated in words beside the data**, because it is
+  the part that cannot be inferred and the easiest to get backwards: `rotate`
+  and `mirror` are BOTH taken about the template's viewBox centre, not its
+  bounding box; `rotate` comes first; and `mirror` is a left-right reflection.
+  A consumer guessing either way draws a plausible tooth in the wrong place.
+- Deciduous placements are keyed by the PERMANENT tooth the milk tooth occupies,
+  matching how the engine charts one; the template they name is still the
+  deciduous drawing. The CLASSIC profile is deliberately not published — its
+  four templates are fallback artwork, not the reference anatomy.
+- Its two cross-artifact tests run in BOTH directions: every template a
+  placement names exists in `geometry/index.json`, and every published template
+  is used by some placement. The pair is what makes it tight — dropping the
+  `_occl` suffix yields names that all exist, and only the second direction
+  catches it.
 - `odontogram-spec-<version>.tar.gz` — `spec/`, the `fhir/` terminology package
   and two conformance goldens as one versioned release asset, with a
   `MANIFEST.json` digesting every file. Built by `tools/spec-bundle.mjs`

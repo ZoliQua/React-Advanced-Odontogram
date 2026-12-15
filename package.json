@@ -59,6 +59,7 @@
     "docs": "typedoc",
     "prepublishOnly": "npm run build:lib",
     "spec:axes": "SPEC_AXES_WRITE=1 vitest run src/__tests__/spec-axes.test.ts",
+    "spec:anatomy": "SPEC_ANATOMY_WRITE=1 vitest run src/__tests__/spec-anatomy.test.ts",
     "spec:payload": "SPEC_PAYLOAD_WRITE=1 vitest run src/__tests__/spec-payload-schema.test.ts",
     "spec:perio-vectors": "SPEC_PERIO_VECTORS_WRITE=1 vitest run src/__tests__/spec-perio-vectors.test.ts",
     "spec:dx": "SPEC_DX_WRITE=1 vitest run src/__tests__/spec-dx.test.ts",

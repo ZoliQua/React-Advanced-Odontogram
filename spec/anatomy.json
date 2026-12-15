@@ -1,0 +1,504 @@
+{
+  "specVersion": "1.0.0",
+  "profile": "measured",
+  "notice": "GENERATED from src/anatomy/measured.ts. Do not hand-edit. Says which template in spec/geometry/ draws each FDI tooth, and how it is oriented. Deciduous views are keyed by the PERMANENT tooth the milk tooth sits on, which is how the engine charts one; the template they name is the deciduous drawing.",
+  "transform": {
+    "origin": "the template's own viewBox centre (minX + width/2, minY + height/2)",
+    "order": [
+      "rotate",
+      "mirror"
+    ],
+    "rotate": "degrees clockwise about the origin; only 0 and 180 occur",
+    "mirror": "reflection about the VERTICAL line through the origin (left-right)"
+  },
+  "views": {
+    "permanent": [
+      {
+        "tooth": 11,
+        "template": "11",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 12,
+        "template": "12",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 13,
+        "template": "13",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 14,
+        "template": "14",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 15,
+        "template": "15",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 16,
+        "template": "16",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 17,
+        "template": "17",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 18,
+        "template": "18",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 21,
+        "template": "11",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 22,
+        "template": "12",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 23,
+        "template": "13",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 24,
+        "template": "14",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 25,
+        "template": "15",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 26,
+        "template": "16",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 27,
+        "template": "17",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 28,
+        "template": "18",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 31,
+        "template": "31",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 32,
+        "template": "32",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 33,
+        "template": "33",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 34,
+        "template": "34",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 35,
+        "template": "35",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 36,
+        "template": "36",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 37,
+        "template": "37",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 38,
+        "template": "38",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 41,
+        "template": "31",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 42,
+        "template": "32",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 43,
+        "template": "33",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 44,
+        "template": "34",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 45,
+        "template": "35",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 46,
+        "template": "36",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 47,
+        "template": "37",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 48,
+        "template": "38",
+        "rotate": 180,
+        "mirror": true
+      }
+    ],
+    "permanentOcclusal": [
+      {
+        "tooth": 14,
+        "template": "14_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 15,
+        "template": "15_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 16,
+        "template": "16_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 17,
+        "template": "17_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 18,
+        "template": "18_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 24,
+        "template": "14_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 25,
+        "template": "15_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 26,
+        "template": "16_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 27,
+        "template": "17_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 28,
+        "template": "18_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 34,
+        "template": "34_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 35,
+        "template": "35_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 36,
+        "template": "36_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 37,
+        "template": "37_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 38,
+        "template": "38_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 44,
+        "template": "34_occl",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 45,
+        "template": "35_occl",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 46,
+        "template": "36_occl",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 47,
+        "template": "37_occl",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 48,
+        "template": "38_occl",
+        "rotate": 180,
+        "mirror": true
+      }
+    ],
+    "primary": [
+      {
+        "tooth": 11,
+        "template": "51",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 12,
+        "template": "52",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 13,
+        "template": "53",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 14,
+        "template": "54",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 15,
+        "template": "55",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 21,
+        "template": "51",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 22,
+        "template": "52",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 23,
+        "template": "53",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 24,
+        "template": "54",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 25,
+        "template": "55",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 31,
+        "template": "71",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 32,
+        "template": "72",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 33,
+        "template": "73",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 34,
+        "template": "74",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 35,
+        "template": "75",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 41,
+        "template": "71",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 42,
+        "template": "72",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 43,
+        "template": "73",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 44,
+        "template": "74",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 45,
+        "template": "75",
+        "rotate": 180,
+        "mirror": true
+      }
+    ],
+    "primaryOcclusal": [
+      {
+        "tooth": 14,
+        "template": "54_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 15,
+        "template": "55_occl",
+        "rotate": 0,
+        "mirror": false
+      },
+      {
+        "tooth": 24,
+        "template": "54_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 25,
+        "template": "55_occl",
+        "rotate": 0,
+        "mirror": true
+      },
+      {
+        "tooth": 34,
+        "template": "74_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 35,
+        "template": "75_occl",
+        "rotate": 180,
+        "mirror": false
+      },
+      {
+        "tooth": 44,
+        "template": "74_occl",
+        "rotate": 180,
+        "mirror": true
+      },
+      {
+        "tooth": 45,
+        "template": "75_occl",
+        "rotate": 180,
+        "mirror": true
+      }
+    ]
+  }
+}

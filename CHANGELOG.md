@@ -9,6 +9,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **New published artifact `spec/anatomy.json`** (document shape 1.0.0; additive — no existing `spec/` file changes a byte, and
+  the release bundle goes from 85 to 86 files). It says which `spec/geometry/` template draws each FDI tooth and how it is
+  oriented: 32 permanent placements, 20 permanent occlusal, 20 deciduous and 8 deciduous occlusal.
+
+  `spec/geometry/` publishes forty tooth drawings and deliberately says nothing about which tooth uses which — it cannot, because
+  the engine draws one side of the mouth and mirrors the other, so thirty-two positions are served by sixteen templates. Without
+  that map a consumer holding the geometry can draw a tooth but not a chart, which is exactly where the `odontogram` R package
+  reached in its graphics phase.
+
+  The map is not derivable from an axis, a value or a file name. It is a property of the ARTWORK — which quadrants were drawn, and
+  what has to be done to a drawing to place it elsewhere — and it lives in `src/anatomy/measured.ts`. An implementation retyping it
+  would be guessing at two things in particular: that `rotate` and `mirror` are both taken about the template's VIEWBOX CENTRE
+  rather than its bounding box, and that `mirror` is a left-right reflection and not a top-bottom one. Either guess draws a
+  plausible tooth in the wrong place, which is the kind of error a picture hides. `anatomy.json` therefore states the transform
+  convention in words beside the data, and `src/__tests__/spec-anatomy.test.ts` asserts it does.
+
+  Two of its tests are cross-artifact and run in both directions: every template a placement names must exist in
+  `spec/geometry/index.json`, and every template the geometry publishes must be used by some placement. The pair is what makes it
+  tight — dropping the `_occl` suffix produces template names that all exist, and is caught only by the second.
+
+  Deciduous placements are keyed by the PERMANENT tooth the milk tooth occupies, because that is how the engine charts one: a milk
+  tooth is a `toothSelection` on a permanent position, never a 5x or 7x number. The template they name is still the deciduous
+  drawing.
+
+  Regenerate with `npm run spec:anatomy`. Like every other `spec/` artifact its freshness is asserted by `npm test`, so the
+  quadrant mapping cannot move without the published copy moving with it.
+
 - **`spec/axes.json` now publishes `planService` per axis** (document shape 1.1.0 → 1.2.0, additive; all 44 axes otherwise
   byte-identical, every other published value unchanged). The flag says whether a PLANNED change on that axis becomes a
   `ServiceRequest` — i.e. whether the axis describes an INTERVENTION rather than a finding or an outcome.

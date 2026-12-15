@@ -195,6 +195,28 @@ Each tooth has:
   must differ in exactly one output axis. That is what pins a threshold to a
   value instead of merely visiting it — a coverage count alone would pass a
   derivation that had every threshold off by one.
+- `spec/dx-diagnoses.json` — the per-tooth DIAGNOSIS contract: the ICD-10 +
+  SNOMED catalog (read verbatim from `src/dx/codes.ts`), the one WHO caries
+  depth refinement (`src/dx/refine.ts`), the `Condition` resource shape, and 57
+  input/output vectors — one complete payload per branch of
+  `deriveDentalDiagnoses`. Built by `buildDxSpec()` (`src/spec/dxSpec.ts`),
+  published by `npm run spec:dx`.
+- Same argument as the perio vectors, one layer up: those publish the whole-mouth
+  2017 classification, this the per-tooth diagnoses. The derivation RULES are
+  deliberately NOT published as a table — they have an ordering, an override that
+  replaces a code rather than adding one, a three-way OR, and a presence gate
+  that applies to some findings and not others. Vectors describe that honestly;
+  a table would not.
+- The sharp case: `deriveCariesDetail` refuses to read `cariesSeverity` as a
+  depth on a FILLED surface (there it is a CARS activity score, and a legacy
+  hydrate INFERS the score 3). Missing that one `if` publishes a confident
+  "limited to enamel" from a number that never said so. One vector pins it.
+- Coverage is asserted against the live catalog: every key is covered by a vector
+  or listed in `notDerivedPerTooth` with a reason, and an excuse a vector
+  contradicts fails too. `periodontitis`/`gingivitis` are the only excused keys —
+  they are whole-mouth, derived by the 2017 classification instead.
+- The national coding packs (`src/dx/packs.ts`) and the ICD-10-CM refinement are
+  NOT published: an export option, off by default, absent from every fixture.
 - `spec/geometry/` — the 40 measured templates flattened to polygon rings, one
   JSON per template plus `index.json`. `axes.json` publishes the vocabulary and
   the schema the document; this publishes the ANATOMY, so a consumer draws the

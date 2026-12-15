@@ -1,0 +1,1309 @@
+{
+  "specVersion": "1.0.0",
+  "notice": "GENERATED from src/dx/ by `npm run spec:dx` — do not edit by hand; src/__tests__/spec-dx.test.ts fails if any published expectation stops matching the live derivation. Each `input` is a complete payload: feed it verbatim, compare against `expected`, and report failures by `id`. A derived diagnosis whose catalog entry has no `icd10` is dropped by the exporter — it is derived and then not coded.",
+  "systems": {
+    "icd10": "http://hl7.org/fhir/sid/icd-10",
+    "snomed": "http://snomed.info/sct",
+    "fdi": "urn:iso:std:iso:3950"
+  },
+  "codes": {
+    "caries": {
+      "icd10": "K02",
+      "icd10Display": "Dental caries",
+      "snomed": "80967001"
+    },
+    "gingivitis": {
+      "icd10": "K05.1",
+      "icd10Display": "Chronic gingivitis",
+      "snomed": "66383009"
+    },
+    "periodontitis": {
+      "icd10": "K05.3",
+      "icd10Display": "Chronic periodontitis",
+      "snomed": "5689008"
+    },
+    "cariesCementum": {
+      "icd10": "K02.2",
+      "icd10Display": "Caries of cementum",
+      "snomed": "30512007"
+    },
+    "cariesArrested": {
+      "icd10": "K02.3",
+      "icd10Display": "Arrested dental caries",
+      "snomed": "80753001"
+    },
+    "pulpitis": {
+      "icd10": "K04.0",
+      "icd10Display": "Pulpitis",
+      "snomed": "32620007"
+    },
+    "pulpNecrosis": {
+      "icd10": "K04.1",
+      "icd10Display": "Necrosis of pulp",
+      "snomed": "42711005"
+    },
+    "apicalPeriodontitisAcute": {
+      "icd10": "K04.4",
+      "icd10Display": "Acute apical periodontitis of pulpal origin",
+      "snomed": "718053009"
+    },
+    "apicalPeriodontitisChronic": {
+      "icd10": "K04.5",
+      "icd10Display": "Chronic apical periodontitis",
+      "snomed": "718052004"
+    },
+    "radicularCyst": {
+      "icd10": "K04.8",
+      "icd10Display": "Radicular cyst",
+      "snomed": "89988002"
+    },
+    "periapicalAbscess": {
+      "icd10": "K04.7",
+      "icd10Display": "Periapical abscess without sinus",
+      "snomed": "109602002"
+    },
+    "periapicalAbscessSinus": {
+      "icd10": "K04.6",
+      "icd10Display": "Periapical abscess with sinus",
+      "snomed": "74598008"
+    },
+    "condensingOsteitis": {
+      "icd10": "K04.9",
+      "icd10Display": "Other and unspecified diseases of pulp and periapical tissues",
+      "snomed": "55413008"
+    },
+    "resorption": {
+      "icd10": "K03.3",
+      "icd10Display": "Pathological resorption of teeth",
+      "snomed": "70931000"
+    },
+    "attrition": {
+      "icd10": "K03.0",
+      "icd10Display": "Excessive attrition of teeth",
+      "snomed": "53963006"
+    },
+    "abrasion": {
+      "icd10": "K03.1",
+      "icd10Display": "Abrasion of teeth",
+      "snomed": "47222000"
+    },
+    "erosion": {
+      "icd10": "K03.2",
+      "icd10Display": "Erosion of teeth",
+      "snomed": "82212003"
+    },
+    "abfraction": {
+      "icd10": "K03.8",
+      "icd10Display": "Other specified diseases of hard tissues of teeth",
+      "snomed": "109750005"
+    },
+    "calculus": {
+      "icd10": "K03.6",
+      "icd10Display": "Deposits [accretions] on teeth",
+      "snomed": "17552000"
+    },
+    "fluorosis": {
+      "icd10": "K00.3",
+      "icd10Display": "Mottled teeth",
+      "snomed": "30265004"
+    },
+    "tetracyclineStain": {
+      "icd10": "K00.8",
+      "icd10Display": "Other disorders of tooth development",
+      "snomed": "61704003"
+    },
+    "postEruptiveColour": {
+      "icd10": "K03.7",
+      "icd10Display": "Posteruptive colour changes of dental hard tissues",
+      "snomed": "4654002"
+    },
+    "toothLoss": {
+      "icd10": "K08.1",
+      "icd10Display": "Loss of teeth due to accident, extraction or local periodontal disease",
+      "snomed": "109674000"
+    },
+    "retainedRoot": {
+      "icd10": "K08.3",
+      "icd10Display": "Retained dental root",
+      "snomed": "66569006"
+    },
+    "toothFracture": {
+      "icd10": "S02.5",
+      "icd10Display": "Fracture of tooth",
+      "snomed": "36202009"
+    },
+    "periImplantMucositis": {
+      "icd10Display": "Peri-implant mucositis",
+      "snomed": "699684005"
+    },
+    "periImplantitis": {
+      "icd10Display": "Peri-implantitis",
+      "snomed": "699422003"
+    }
+  },
+  "whoRefinement": {
+    "caries": {
+      "depth": {
+        "enamel": {
+          "code": "K02.0",
+          "display": "Caries limited to enamel"
+        },
+        "dentine": {
+          "code": "K02.1",
+          "display": "Caries of dentine"
+        }
+      }
+    }
+  },
+  "notDerivedPerTooth": [
+    {
+      "key": "periodontitis",
+      "reason": "Whole-mouth, not per-tooth: derived by the 2017 classification (spec/perio-classification-vectors.json) and emitted as the single periodontal Condition, never by the per-tooth derivation."
+    },
+    {
+      "key": "gingivitis",
+      "reason": "Whole-mouth, same path as periodontitis — the 2017 classification's `gingivitis` diagnosis emits K05.1."
+    }
+  ],
+  "conditionShape": {
+    "idTemplate": "odontogram-dx-{key}-{toothNo}",
+    "note": "One Condition per derived diagnosis. `code.coding[0]` is the WHO ICD-10 code refined per `whoRefinement`, with `code.text` its display; `bodySite[0].coding[0]` is the tooth, under the FDI system, using the ISO 3950 deciduous number when the tooth is charted as a milk tooth; `subject.reference` is the bundle's subject. A key with no `icd10` emits nothing."
+  },
+  "cases": [
+    {
+      "id": "presence-default-tooth-is-natural",
+      "why": "A record with no `toothSelection` is a present natural tooth: the finding derives. Absence of the field is the default, not a missing tooth.",
+      "input": {
+        "teeth": {
+          "16": {
+            "caries": [
+              "caries-occlusal"
+            ]
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "16",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "presence-implant-suppresses-hard-tissue-findings",
+      "why": "An implant carries no enamel, dentine or pulp. Every hard-tissue finding on it is ignored — including caries charted there by mistake — because `isNaturalPresent` gates the whole block.",
+      "input": {
+        "teeth": {
+          "16": {
+            "toothSelection": "implant",
+            "caries": [
+              "caries-occlusal"
+            ],
+            "calculus": true,
+            "pulpDx": "necrosis"
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "presence-missing-suppresses-hard-tissue-findings",
+      "why": "Same gate for a tooth that is simply not there (`none`).",
+      "input": {
+        "teeth": {
+          "16": {
+            "toothSelection": "none",
+            "caries": [
+              "caries-occlusal"
+            ]
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "presence-under-gum-suppresses-hard-tissue-findings",
+      "why": "An unerupted tooth under the gum is charted but not examinable: the same gate applies.",
+      "input": {
+        "teeth": {
+          "16": {
+            "toothSelection": "tooth-under-gum",
+            "caries": [
+              "caries-occlusal"
+            ]
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "status-tooth-loss",
+      "why": "An extraction socket IS the finding (K08.1). It is derived on a tooth the presence gate excludes, which is why the status findings sit outside that gate.",
+      "input": {
+        "teeth": {
+          "17": {
+            "toothSelection": "no-tooth-after-extraction"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "17",
+          "key": "toothLoss"
+        }
+      ]
+    },
+    {
+      "id": "status-retained-root",
+      "why": "A radix substrate is a retained root (K08.3).",
+      "input": {
+        "teeth": {
+          "17": {
+            "toothSubstrate": "radix"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "17",
+          "key": "retainedRoot"
+        }
+      ]
+    },
+    {
+      "id": "status-retained-root-not-on-extraction-socket",
+      "why": "A socket that still carries a stale `radix` substrate is a lost tooth, NOT a retained root: the tooth is gone, so there is no root to retain. Only `toothLoss` derives.",
+      "input": {
+        "teeth": {
+          "17": {
+            "toothSelection": "no-tooth-after-extraction",
+            "toothSubstrate": "radix"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "17",
+          "key": "toothLoss"
+        }
+      ]
+    },
+    {
+      "id": "periimplant-mucositis",
+      "why": "Peri-implant mucositis on an implant. The key has no WHO ICD-10 code at all, so the exporter emits NO Condition for it — the diagnosis is derived and then dropped when it cannot be coded. A consumer must reproduce the derivation and the drop.",
+      "input": {
+        "teeth": {
+          "46": {
+            "toothSelection": "implant",
+            "periImplant": "mucositis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "46",
+          "key": "periImplantMucositis"
+        }
+      ]
+    },
+    {
+      "id": "periimplant-peri-implantitis-mild",
+      "why": "All three peri-implantitis severities collapse to the one uncoded `periImplantitis` key; the severity lives on the axis Observation, not the diagnosis.",
+      "input": {
+        "teeth": {
+          "46": {
+            "toothSelection": "implant",
+            "periImplant": "peri-implantitis-mild"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "46",
+          "key": "periImplantitis"
+        }
+      ]
+    },
+    {
+      "id": "periimplant-peri-implantitis-severe",
+      "why": "The severe grade collapses to the same key as the mild one — the pair with the case above is what shows the collapse is deliberate.",
+      "input": {
+        "teeth": {
+          "46": {
+            "toothSelection": "implant",
+            "periImplant": "peri-implantitis-severe"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "46",
+          "key": "periImplantitis"
+        }
+      ]
+    },
+    {
+      "id": "periimplant-ignored-on-natural-tooth",
+      "why": "A `periImplant` value on a natural tooth is not a peri-implant disease. The table is consulted only inside the implant branch.",
+      "input": {
+        "teeth": {
+          "46": {
+            "periImplant": "peri-implantitis-severe"
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "root-caries-active",
+      "why": "Active root caries is caries of cementum (K02.2).",
+      "input": {
+        "teeth": {
+          "43": {
+            "rootCaries": "active"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "43",
+          "key": "cariesCementum"
+        }
+      ]
+    },
+    {
+      "id": "root-caries-active-cavitated",
+      "why": "A cavitated active lesion is the same diagnosis as a non-cavitated one — cavitation is severity, not a different disease.",
+      "input": {
+        "teeth": {
+          "43": {
+            "rootCaries": "active-cavitated"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "43",
+          "key": "cariesCementum"
+        }
+      ]
+    },
+    {
+      "id": "root-caries-arrested",
+      "why": "An arrested lesion gets its OWN code (K02.3), not the cementum one: it is the pair with the two cases above.",
+      "input": {
+        "teeth": {
+          "43": {
+            "rootCaries": "arrested"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "43",
+          "key": "cariesArrested"
+        }
+      ]
+    },
+    {
+      "id": "wear-edge-attrition",
+      "why": "Incisal/occlusal attrition (K03.0) — the wear axis's own code, distinct from the cervical axis's.",
+      "input": {
+        "teeth": {
+          "11": {
+            "wearEdge": "attrition"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "11",
+          "key": "attrition"
+        }
+      ]
+    },
+    {
+      "id": "wear-edge-erosion",
+      "why": "Erosion charted on the incisal axis maps to the same K03.2 as cervical erosion — erosion is a cause, and the chart records where it shows.",
+      "input": {
+        "teeth": {
+          "11": {
+            "wearEdge": "erosion"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "11",
+          "key": "erosion"
+        }
+      ]
+    },
+    {
+      "id": "wear-cervical-abrasion",
+      "why": "Cervical abrasion gets its own code (K03.1), distinct from both erosion and abfraction on the same axis.",
+      "input": {
+        "teeth": {
+          "13": {
+            "wearCervical": "abrasion"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "13",
+          "key": "abrasion"
+        }
+      ]
+    },
+    {
+      "id": "wear-cervical-abfraction",
+      "why": "Abfraction has no ICD-10 concept of its own and lands on K03.8, other specified diseases of hard tissues.",
+      "input": {
+        "teeth": {
+          "13": {
+            "wearCervical": "abfraction"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "13",
+          "key": "abfraction"
+        }
+      ]
+    },
+    {
+      "id": "wear-both-axes-one-erosion-diagnosis",
+      "why": "Erosion on BOTH wear axes derives one diagnosis, not two: the keys are deduplicated per tooth before any Condition is built.",
+      "input": {
+        "teeth": {
+          "13": {
+            "wearEdge": "erosion",
+            "wearCervical": "erosion"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "13",
+          "key": "erosion"
+        }
+      ]
+    },
+    {
+      "id": "resorption-internal",
+      "why": "Internal resorption is pathological resorption of teeth (K03.3), derived from the type axis alone.",
+      "input": {
+        "teeth": {
+          "21": {
+            "resorptionType": "internal"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "21",
+          "key": "resorption"
+        }
+      ]
+    },
+    {
+      "id": "resorption-external-cervical",
+      "why": "External cervical resorption shares the one ICD-10 resorption code with the internal kind; the type stays on the axis Observation.",
+      "input": {
+        "teeth": {
+          "21": {
+            "resorptionType": "external-cervical"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "21",
+          "key": "resorption"
+        }
+      ]
+    },
+    {
+      "id": "discoloration-fluorosis",
+      "why": "Fluorosis is a developmental defect (K00.3 mottled teeth), not a post-eruptive stain.",
+      "input": {
+        "teeth": {
+          "12": {
+            "discoloration": "fluorosis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "12",
+          "key": "fluorosis"
+        }
+      ]
+    },
+    {
+      "id": "discoloration-tetracycline",
+      "why": "Tetracycline staining is also developmental (K00.8), and distinct from fluorosis.",
+      "input": {
+        "teeth": {
+          "12": {
+            "discoloration": "tetracycline"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "12",
+          "key": "tetracyclineStain"
+        }
+      ]
+    },
+    {
+      "id": "discoloration-nonvital-is-post-eruptive",
+      "why": "A non-vital tooth's discoloration is post-eruptive (K03.7) — the pair with the two developmental cases above is the point.",
+      "input": {
+        "teeth": {
+          "12": {
+            "discoloration": "nonvital"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "12",
+          "key": "postEruptiveColour"
+        }
+      ]
+    },
+    {
+      "id": "discoloration-extrinsic-is-post-eruptive",
+      "why": "Extrinsic staining collapses to the same post-eruptive code as non-vital and `other`.",
+      "input": {
+        "teeth": {
+          "12": {
+            "discoloration": "extrinsic"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "12",
+          "key": "postEruptiveColour"
+        }
+      ]
+    },
+    {
+      "id": "calculus-boolean",
+      "why": "Calculus is a deposit (K03.6) and the only boolean axis with a diagnosis of its own.",
+      "input": {
+        "teeth": {
+          "31": {
+            "calculus": true
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "31",
+          "key": "calculus"
+        }
+      ]
+    },
+    {
+      "id": "pulp-reversible-pulpitis",
+      "why": "Reversible pulpitis is coded K04.0, the generic pulpitis concept — pair with the irreversible case below.",
+      "input": {
+        "teeth": {
+          "36": {
+            "pulpDx": "reversible-pulpitis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "36",
+          "key": "pulpitis"
+        }
+      ]
+    },
+    {
+      "id": "pulp-irreversible-pulpitis",
+      "why": "Irreversible pulpitis shares K04.0 with the reversible kind — WHO ICD-10 has no reversibility split, and the AAE distinction stays on the axis Observation.",
+      "input": {
+        "teeth": {
+          "36": {
+            "pulpDx": "irreversible-pulpitis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "36",
+          "key": "pulpitis"
+        }
+      ]
+    },
+    {
+      "id": "pulp-necrosis",
+      "why": "Necrosis gets its own code (K04.1).",
+      "input": {
+        "teeth": {
+          "36": {
+            "pulpDx": "necrosis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "36",
+          "key": "pulpNecrosis"
+        }
+      ]
+    },
+    {
+      "id": "apical-symptomatic",
+      "why": "Symptomatic apical periodontitis maps to the ACUTE code (K04.4); the AAE symptom axis is what decides acute vs chronic.",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "symptomatic-apical-periodontitis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "apicalPeriodontitisAcute"
+        }
+      ]
+    },
+    {
+      "id": "apical-asymptomatic",
+      "why": "Asymptomatic apical periodontitis maps to the CHRONIC code (K04.5) — the pair with the symptomatic case pins the direction.",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "asymptomatic-apical-periodontitis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "apicalPeriodontitisChronic"
+        }
+      ]
+    },
+    {
+      "id": "apical-acute-abscess",
+      "why": "Acute apical abscess is coded WITHOUT sinus (K04.7).",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "acute-apical-abscess"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "periapicalAbscess"
+        }
+      ]
+    },
+    {
+      "id": "apical-chronic-abscess",
+      "why": "Chronic apical abscess is coded WITH sinus (K04.6) — chronicity is what implies the drainage tract. The pair with the acute case pins the direction, which is the one an implementation is likely to swap.",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "chronic-apical-abscess"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "periapicalAbscessSinus"
+        }
+      ]
+    },
+    {
+      "id": "apical-condensing-osteitis",
+      "why": "Condensing osteitis falls to K04.9, other and unspecified.",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "condensing-osteitis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "condensingOsteitis"
+        }
+      ]
+    },
+    {
+      "id": "apical-cyst-replaces-the-apical-code",
+      "why": "A cyst lesion subtype REPLACES the apical diagnosis rather than adding to it: the record carries chronic apical periodontitis AND `periapicalType: cyst`, and only the radicular cyst (K04.8) derives.",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "asymptomatic-apical-periodontitis",
+            "periapicalType": "cyst"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "radicularCyst"
+        }
+      ]
+    },
+    {
+      "id": "apical-granuloma-does-not-replace",
+      "why": "A granuloma subtype does NOT replace it — only `cyst` does. The pair with the case above is what pins the asymmetry.",
+      "input": {
+        "teeth": {
+          "37": {
+            "apicalDx": "asymptomatic-apical-periodontitis",
+            "periapicalType": "granuloma"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "37",
+          "key": "apicalPeriodontitisChronic"
+        }
+      ]
+    },
+    {
+      "id": "fracture-mesial",
+      "why": "Any ONE of the three broken-crown flags is enough to derive a tooth fracture (S02.5); the flags are a predicate, not a severity.",
+      "input": {
+        "teeth": {
+          "11": {
+            "brokenMesial": true
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "11",
+          "key": "toothFracture"
+        }
+      ]
+    },
+    {
+      "id": "fracture-all-three-is-one-diagnosis",
+      "why": "All three flags together still derive ONE fracture: the three-way OR is a predicate, not three findings.",
+      "input": {
+        "teeth": {
+          "11": {
+            "brokenMesial": true,
+            "brokenIncisal": true,
+            "brokenDistal": true
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "11",
+          "key": "toothFracture"
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-no-depth-evidence",
+      "why": "Caries with neither a radiographic depth nor a severity score has an unknown depth: the Condition stays at the unrefined K02. The surface type is still derived, from the charted surfaces.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal"
+            ]
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-radiographic-depth-wins",
+      "why": "Radiographic depth is read FIRST: D1 is dentine even though the ICDAS severity 2 would say enamel. Pair with the next case.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "radiographicDepth": {
+              "occlusal": "D1"
+            },
+            "cariesSeverity": {
+              "occlusal": 2
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "dentine",
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-severity-fallback-enamel",
+      "why": "With no radiographic depth, ICDAS 1-3 is enamel. Same severity as the case above, opposite outcome — which is what shows the radiograph is the one that wins.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "cariesSeverity": {
+              "occlusal": 2
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "enamel",
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-severity-fallback-dentine",
+      "why": "ICDAS 4-6 is dentine. The 3/4 boundary is the one a reimplementation gets off by one.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "cariesSeverity": {
+              "occlusal": 4
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "dentine",
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-filled-surface-severity-ignored",
+      "why": "THE one invisible predicate. On a surface carrying a direct restoration, `cariesSeverity` holds a CARS activity score, not an ICDAS depth — so it is NOT read as a depth, and the Condition stays at the unrefined K02. Reading it would publish a confident `K02.1 caries of dentine` from a number that never spoke about depth, and a legacy payload's hydrate infers the score 3 on exactly these surfaces. Pair with the enamel-fallback case: identical severity, opposite handling.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "cariesSeverity": {
+              "occlusal": 5
+            },
+            "fillingSurfaces": [
+              "occlusal"
+            ],
+            "fillingMaterial": "composite",
+            "fillingSurfaceMaterials": {
+              "occlusal": "composite"
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-radiographic-depth-still-read-on-a-filled-surface",
+      "why": "A radiograph measures depth whether or not the surface is filled, so it IS read there. Only the severity fallback is suppressed. Pair with the case above.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "cariesSeverity": {
+              "occlusal": 5
+            },
+            "radiographicDepth": {
+              "occlusal": "D2"
+            },
+            "fillingSurfaces": [
+              "occlusal"
+            ],
+            "fillingMaterial": "composite",
+            "fillingSurfaceMaterials": {
+              "occlusal": "composite"
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "dentine",
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-deepest-surface-wins",
+      "why": "One tooth, one Condition, so the tooth takes its DEEPEST involvement: dentine mesially outranks enamel occlusally.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal",
+              "caries-mesial"
+            ],
+            "cariesSeverity": {
+              "occlusal": 2,
+              "mesial": 5
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "dentine",
+            "surface": "smooth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-surface-type-pit-fissure",
+      "why": "The surface type is pit-and-fissure when an occlusal surface is among the DEEPEST ones — not when it is merely charted.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal",
+              "caries-mesial"
+            ],
+            "cariesSeverity": {
+              "occlusal": 5,
+              "mesial": 5
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "dentine",
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-surface-type-smooth-when-occlusal-is-shallower",
+      "why": "The same two surfaces with the occlusal one SHALLOWER: the deepest pool is mesial alone, so the type is smooth. Pair with the case above — it pins that the pool is the deepest surfaces, not every charted surface.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal",
+              "caries-mesial"
+            ],
+            "cariesSeverity": {
+              "occlusal": 2,
+              "mesial": 5
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": "dentine",
+            "surface": "smooth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-surface-type-from-all-surfaces-when-no-depth-known",
+      "why": "With no depth evidence anywhere, the pool falls back to EVERY charted surface — so a charted occlusal surface makes the type pit-and-fissure even though no depth is known.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-occlusal",
+              "caries-mesial"
+            ]
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "caries-detail-severity-zero-is-not-a-depth",
+      "why": "Severity 0 means unscored, not shallow: it yields no depth at all.",
+      "input": {
+        "teeth": {
+          "26": {
+            "caries": [
+              "caries-mesial"
+            ],
+            "cariesSeverity": {
+              "mesial": 0
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "26",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "smooth"
+          }
+        }
+      ]
+    },
+    {
+      "id": "override-suppress",
+      "why": "A clinician can un-code a derived finding. `suppress` removes the key before any Condition is built.",
+      "input": {
+        "teeth": {
+          "16": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "dxOverrides": {
+              "caries": "suppress"
+            }
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "override-add-on-a-present-tooth",
+      "why": "`add` injects a diagnosis the chart does not imply — here calculus without the boolean.",
+      "input": {
+        "teeth": {
+          "16": {
+            "dxOverrides": {
+              "calculus": "add"
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "16",
+          "key": "calculus"
+        }
+      ]
+    },
+    {
+      "id": "override-add-refused-on-an-absent-tooth",
+      "why": "`add` is refused where the presence gate already refused the finding: a missing tooth cannot acquire caries by override. `suppress` still applies there, which is the asymmetry the next case pins.",
+      "input": {
+        "teeth": {
+          "16": {
+            "toothSelection": "none",
+            "dxOverrides": {
+              "caries": "add"
+            }
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "override-suppress-applies-on-an-absent-tooth",
+      "why": "A socket's `toothLoss` CAN be suppressed even though `add` is refused on the same tooth — suppress is always allowed, because un-coding is never an invention.",
+      "input": {
+        "teeth": {
+          "17": {
+            "toothSelection": "no-tooth-after-extraction",
+            "dxOverrides": {
+              "toothLoss": "suppress"
+            }
+          }
+        }
+      },
+      "expected": []
+    },
+    {
+      "id": "override-unknown-key-ignored",
+      "why": "An override naming a key that is not in the catalog is ignored rather than rejected: a chart from a newer engine must stay readable.",
+      "input": {
+        "teeth": {
+          "16": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "dxOverrides": {
+              "notADiagnosis": "add"
+            }
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "16",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        }
+      ]
+    },
+    {
+      "id": "multiple-diagnoses-on-one-tooth",
+      "why": "One tooth can carry several diagnoses, each its own Condition. Their order follows the derivation, which a consumer must reproduce for the ids to match.",
+      "input": {
+        "teeth": {
+          "36": {
+            "caries": [
+              "caries-occlusal"
+            ],
+            "calculus": true,
+            "pulpDx": "necrosis",
+            "wearEdge": "attrition"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "36",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        },
+        {
+          "toothNo": "36",
+          "key": "attrition"
+        },
+        {
+          "toothNo": "36",
+          "key": "calculus"
+        },
+        {
+          "toothNo": "36",
+          "key": "pulpNecrosis"
+        }
+      ]
+    },
+    {
+      "id": "multiple-teeth",
+      "why": "Teeth are visited in the payload's own key order, and each contributes its own diagnoses.",
+      "input": {
+        "teeth": {
+          "16": {
+            "caries": [
+              "caries-occlusal"
+            ]
+          },
+          "17": {
+            "toothSelection": "no-tooth-after-extraction"
+          },
+          "46": {
+            "toothSelection": "implant",
+            "periImplant": "mucositis"
+          }
+        }
+      },
+      "expected": [
+        {
+          "toothNo": "16",
+          "key": "caries",
+          "detail": {
+            "depth": null,
+            "surface": "pit-fissure"
+          }
+        },
+        {
+          "toothNo": "17",
+          "key": "toothLoss"
+        },
+        {
+          "toothNo": "46",
+          "key": "periImplantMucositis"
+        }
+      ]
+    },
+    {
+      "id": "empty-mouth",
+      "why": "A chart with no teeth derives nothing. The degenerate case, stated so nobody has to guess whether it is an error.",
+      "input": {
+        "teeth": {}
+      },
+      "expected": []
+    }
+  ]
+}

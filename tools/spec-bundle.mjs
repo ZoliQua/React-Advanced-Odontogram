@@ -45,7 +45,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const CONFORMANCE = ["roundtrip-golden.json", "fhir-golden.json"];
 
 /** The `spec/` artifacts, in the order the bundle's README introduces them. */
-const SPEC_FILES = ["axes.json", "payload.schema.json", "perio-classification-vectors.json"];
+const SPEC_FILES = ["axes.json", "payload.schema.json", "perio-classification-vectors.json", "dx-diagnoses.json"];
 
 function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
@@ -155,6 +155,7 @@ Built from \`${engine.package}\` ${engine.version}${engine.commit ? ` (commit \`
 | \`axes.json\` | The clinical-axis vocabulary: ${counts.axes} axes, their value sets, labels and FHIR mappings. Document shape \`${contract.axisSpecVersion}\`. |
 | \`payload.schema.json\` | JSON Schema 2020-12 for the chart document the engine writes (payload \`${contract.payloadVersion}\`). |
 | \`perio-classification-vectors.json\` | Input/output vectors for the 2017 AAP/EFP staging, grading and extent derivation — one per branch. |
+| \`dx-diagnoses.json\` | The per-tooth diagnosis contract: the ICD-10/SNOMED catalog, the WHO caries refinement, and input/output vectors for the derivation — one per branch. |
 | \`geometry/\` | The ${counts.geometryTemplates} measured tooth templates flattened to polygon rings (${geometryFiles} files incl. \`index.json\`). Document shape \`${contract.geometryVersion}\`. |
 | \`terminology/\` | The engine's FHIR R4 CodeSystem and ValueSets (${counts.terminology} files), canonical base \`${contract.fhirCanonical}\`. |
 | \`conformance/\` | Golden fixtures a second implementation can be held to, in both directions. |

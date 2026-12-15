@@ -35,6 +35,7 @@ const ALLOWED_ROOTS = [
   "axes.json",
   "payload.schema.json",
   "perio-classification-vectors.json",
+  "dx-diagnoses.json",
   "conformance",
   "geometry",
   "terminology",

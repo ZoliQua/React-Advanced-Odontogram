@@ -35,7 +35,12 @@ const isCariesDetail = (d: DxDetail | undefined): d is CariesDetail => !!d && "d
 const isPerioDetail = (d: DxDetail | undefined): d is PerioDetail => !!d && "stage" in d;
 
 // WHO ICD-10 2019 (icd.who.int/browse10/2019)
-const WHO_CARIES: Record<CariesDepth, { code: string; display: string }> = {
+//
+// Exported because `spec/dx-diagnoses.json` publishes it: a second
+// implementation cannot reproduce the engine's caries Conditions without the
+// depth refinement, and the published table has to be READ from the one the
+// exporter uses rather than restated beside it.
+export const WHO_CARIES: Record<CariesDepth, { code: string; display: string }> = {
   enamel: { code: "K02.0", display: "Caries limited to enamel" },
   dentine: { code: "K02.1", display: "Caries of dentine" },
 };

@@ -170,12 +170,22 @@ Each tooth has:
   what catches an unknown keyword, an unresolvable `$ref` or an ignored
   constraint, i.e. a schema that silently validates nothing. It never reaches
   `dependencies`, so the published package is unaffected.
-- `spec/perio-classification-vectors.json` — 45 input/output pairs for
-  `derivePerioClassification`, one per branch, built by `buildPerioVectors()`
-  (`src/spec/perioVectors.ts`). `axes.json` and `payload.schema.json` publish
-  the DATA; this publishes the BEHAVIOUR, because the 2017 staging rules are not
-  a vocabulary a consumer can look up — they are twenty-odd thresholds whose
-  interactions decide a diagnosis.
+- `spec/perio-classification-vectors.json` — the 2017 classification in TWO
+  halves: `reduction.cases` (15 vectors) maps a whole chart payload to the
+  derivation input, `cases` (45 vectors) maps that input to diagnosis/stage/
+  grade/extent. Built by `buildPerioVectors()` (`src/spec/perioVectors.ts`).
+  `axes.json` and `payload.schema.json` publish the DATA; this publishes the
+  BEHAVIOUR, because the 2017 staging rules are not a vocabulary a consumer can
+  look up — they are twenty-odd thresholds whose interactions decide a diagnosis.
+- The reduction half exists because an implementation can be exactly right about
+  every threshold and still stage the WRONG MOUTH. Its four invisible decisions:
+  an extraction socket and an under-gum tooth count as PRESENT (only `none` and
+  `implant` are absent, and presence is the extent denominator); the 4 approximal
+  and 2 mid sites reduce to TWO INDEPENDENT maxima (one maximum over all six
+  reports a buccal pocket as interdental and overstages); %BOP is ONE whole-mouth
+  number rounded to one decimal; BOP on a site with no depth counts in neither
+  numerator nor denominator. `ALL_TEETH_FDI`, `INTERDENTAL_SITES` and
+  `BUCCAL_ORAL_SITES` are exported from `toFhirPerio.ts` so the spec READS them.
 - The concrete reason it exists is PR #41: periodontitis tooth loss of 1-4 teeth
   failed to raise the stage to III. An independent reimplementation would have
   carried that bug too, with nothing to signal it when the TypeScript side was

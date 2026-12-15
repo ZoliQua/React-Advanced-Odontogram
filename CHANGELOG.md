@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **`perio-classification-vectors.json` now publishes the payload REDUCTION as well as the derivation** (document shape 1.0.0 → 1.1.0,
+  additive). The file published the clinical rules — input struct in, staging out — and nothing at all about where that input comes
+  from. A second implementation could be exactly right about every one of the twenty-odd thresholds and still stage the wrong mouth,
+  because the reduction is what decides which numbers the rules run on.
+
+  Four of its decisions are invisible from the outside and each one moves a diagnosis. An **extraction socket and an unerupted tooth
+  under the gum count as PRESENT** — only `none` and `implant` are absent — and presence is the extent denominator, so getting it
+  wrong moves localized to generalized. The four approximal sites and the two mid sites reduce to **two independent maxima**, because
+  the 2017 primary case definition is about interdental attachment loss specifically; one maximum over all six sites reports a buccal
+  pocket as interdental and overstages. **%BOP is one whole-mouth number rounded to one decimal**, not a per-tooth average and not an
+  integer. And bleeding charted on a site with no depth **counts in neither the numerator nor the denominator**, which is what keeps
+  %BOP from exceeding 100.
+
+  15 reduction vectors, each a complete chart payload with the derivation input the engine reduces it to, produced by running
+  `buildDerivationInputFromPayload` at generation time. The site groups and the 32-position tooth order are published as data,
+  read from the reduction itself rather than restated, and a test asserts the two site groups partition the six sites. A mutation
+  probe confirms all four decisions above are load-bearing. Every one of the 45 existing derivation vectors is byte-identical.
+
 - **`spec/dx-diagnoses.json` — the per-tooth diagnosis contract.** `axes.json` publishes the clinical vocabulary and
   `payload.schema.json` the document that carries it, but neither said which `Condition` resources a chart produces. That is a
   derivation: 27 coded diagnoses, five enum→diagnosis tables, three presence rules, an override channel, and a caries-depth

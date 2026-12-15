@@ -154,7 +154,7 @@ Built from \`${engine.package}\` ${engine.version}${engine.commit ? ` (commit \`
 |---|---|
 | \`axes.json\` | The clinical-axis vocabulary: ${counts.axes} axes, their value sets, labels and FHIR mappings. Document shape \`${contract.axisSpecVersion}\`. |
 | \`payload.schema.json\` | JSON Schema 2020-12 for the chart document the engine writes (payload \`${contract.payloadVersion}\`). |
-| \`perio-classification-vectors.json\` | Input/output vectors for the 2017 AAP/EFP staging, grading and extent derivation — one per branch. |
+| \`perio-classification-vectors.json\` | The 2017 AAP/EFP classification in two halves: \`reduction.cases\` maps a whole chart payload to the derivation input, \`cases\` maps that input to staging, grading and extent — one vector per branch of each. |
 | \`dx-diagnoses.json\` | The per-tooth diagnosis contract: the ICD-10/SNOMED catalog, the WHO caries refinement, and input/output vectors for the derivation — one per branch. |
 | \`geometry/\` | The ${counts.geometryTemplates} measured tooth templates flattened to polygon rings (${geometryFiles} files incl. \`index.json\`). Document shape \`${contract.geometryVersion}\`. |
 | \`terminology/\` | The engine's FHIR R4 CodeSystem and ValueSets (${counts.terminology} files), canonical base \`${contract.fhirCanonical}\`. |

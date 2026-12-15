@@ -1,6 +1,6 @@
 {
-  "vectorsVersion": "1.0.0",
-  "notice": "GENERATED from src/perioClassification.ts by `npm run spec:perio-vectors` — do not edit by hand; src/__tests__/spec-perio-vectors.test.ts fails if any published expectation stops matching the live derivation. Each `input` is complete: feed it verbatim, compare against `expected`, and report failures by `id`.",
+  "vectorsVersion": "1.1.0",
+  "notice": "GENERATED from src/perioClassification.ts and src/fhir/toFhirPerio.ts by `npm run spec:perio-vectors` — do not edit by hand; src/__tests__/spec-perio-vectors.test.ts fails if any published expectation stops matching the live derivation. Each `input` is complete: feed it verbatim, compare against `expected`, and report failures by `id`. `reduction.cases` publishes the step BEFORE the derivation: a complete chart payload and the derivation input it reduces to. Hold your reduction to those, then feed its output to the rules `cases` publishes — getting every rule right on the wrong numbers stages the wrong mouth.",
   "axes": {
     "diagnosis": [
       "health",
@@ -26,6 +26,3999 @@
       "localized",
       "generalized",
       "molar-incisor"
+    ]
+  },
+  "reduction": {
+    "sites": [
+      "MB",
+      "B",
+      "DB",
+      "ML",
+      "L",
+      "DL"
+    ],
+    "interdentalSites": [
+      "MB",
+      "DB",
+      "ML",
+      "DL"
+    ],
+    "buccalOralSites": [
+      "B",
+      "L"
+    ],
+    "teethInOrder": [
+      18,
+      17,
+      16,
+      15,
+      14,
+      13,
+      12,
+      11,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      48,
+      47,
+      46,
+      45,
+      44,
+      43,
+      42,
+      41,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "presentSelections": {
+      "note": "A tooth counts as PRESENT for staging unless its toothSelection is one of `absent`. An extraction socket and an unerupted tooth under the gum therefore count as present, mirroring the on-screen classification. A missing or malformed toothSelection reads as present.",
+      "absent": [
+        "none",
+        "implant"
+      ]
+    },
+    "cases": [
+      {
+        "id": "reduction-empty-chart",
+        "why": "An empty chart still reduces to all 32 positions, each present with zero attachment loss, and a %BOP of 0 rather than undefined. The denominator is zero charted sites, and the reduction states 0 rather than dividing — the degenerate case every implementation gets to decide for itself unless it is published.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {}
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-cal-is-pd-plus-gm",
+        "why": "CAL is derived, never stored: pd 5 with a gingival margin of +2 (recession) is 7 mm of attachment loss. The margin is signed, so a pseudopocket subtracts.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                },
+                "gm": {
+                  "MB": 2
+                },
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 7,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-pseudopocket-subtracts",
+        "why": "The same 5 mm pocket with a margin of -2 (gingiva coronal to the CEJ) is only 3 mm of attachment loss. Pair with the case above: the one input that moves is the sign, and reading it unsigned would overstate the stage.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                },
+                "gm": {
+                  "MB": -2
+                },
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 3,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-missing-margin-defaults-to-zero",
+        "why": "A site with a depth but no charted margin reduces as if the margin were 0 — absence of a margin is not absence of the site.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                }
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 5,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-interdental-and-buccal-oral-are-separate-maxima",
+        "why": "The four approximal sites (MB/DB/ML/DL) and the two mid sites (B/L) reduce to two INDEPENDENT worst values, because the 2017 primary case definition is about interdental attachment loss specifically. Here the worst interdental is 6 and the worst buccal/oral is 9: an implementation taking one maximum over all six sites would report 9 as interdental and stage the case too high.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 4,
+                  "DB": 6,
+                  "B": 9,
+                  "L": 3
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 6,
+              "buccalOralCal": 9,
+              "maxPd": 9,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-max-pd-spans-all-six-sites",
+        "why": "maxPd, unlike CAL, is the worst RAW depth over any of the six sites with no site grouping at all — the 9 above is the tooth's maxPd even though it is a buccal site.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 4,
+                  "DB": 6,
+                  "B": 9,
+                  "L": 3
+                },
+                "gm": {
+                  "MB": 3
+                },
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 7,
+              "buccalOralCal": 9,
+              "maxPd": 9,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-extraction-socket-counts-as-present",
+        "why": "THE presence rule that surprises. Only `none` (missing) and `implant` are absent; an extraction socket and an unerupted tooth under the gum count as PRESENT, because the reduction mirrors the on-screen classification and `isToothPresent` treats them that way. Presence is the extent denominator, so getting it wrong moves localized to generalized and back.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "toothSelection": "no-tooth-after-extraction"
+            },
+            "17": {
+              "toothSelection": "tooth-under-gum"
+            },
+            "26": {
+              "toothSelection": "none"
+            },
+            "27": {
+              "toothSelection": "implant"
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": false
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": false
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-bop-percent-is-whole-mouth-and-rounded",
+        "why": "%BOP is one number for the whole mouth — bleeding charted sites over charted sites, across every tooth, not a per-tooth average — and it is rounded to ONE decimal. Here 1 of 3 charted sites bleeds: 33.3, not 33 and not 33.333.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 4,
+                  "DB": 4
+                },
+                "gm": {},
+                "bop": [
+                  "MB"
+                ],
+                "sup": []
+              }
+            },
+            "26": {
+              "perio": {
+                "pd": {
+                  "MB": 4
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 4,
+              "buccalOralCal": 0,
+              "maxPd": 4,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 4,
+              "buccalOralCal": 0,
+              "maxPd": 4,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 33.3,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-bop-on-an-uncharted-site-is-ignored",
+        "why": "Bleeding recorded on a site with no depth is not counted — neither in the numerator nor the denominator. Otherwise %BOP could exceed 100.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 4
+                },
+                "gm": {},
+                "bop": [
+                  "MB",
+                  "DB",
+                  "B",
+                  "L"
+                ],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 4,
+              "buccalOralCal": 0,
+              "maxPd": 4,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 100,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-max-furcation-is-whole-mouth",
+        "why": "maxFurcation is the highest grade anywhere in the mouth, over every entrance key, and stays null when nothing is graded. It is a stage escalator, so a null and a 0 are not the same thing.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "furcation": {
+                "mesial": 2
+              }
+            },
+            "36": {
+              "furcation": {
+                "buccal": 3,
+                "lingual": 1
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": 3,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-case-defaults-when-the-block-is-absent",
+        "why": "With no case block at all, every meta field defaults: the three numbers to null and the two enums to \"unknown\". A 0 would be a charted zero and change the grade.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 5,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-case-block-read-verbatim",
+        "why": "A charted case block is read field for field into the meta input — this is the same block `perio-staged` carries in the FHIR conformance fixture.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            }
+          },
+          "case": {
+            "age": 52,
+            "smokingStatus": "current",
+            "cigarettesPerDay": 15,
+            "diabetesStatus": "present",
+            "hba1c": 7.8,
+            "toothLossPerio": 3,
+            "maxRblPercent": 55
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 5,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": 52,
+            "maxRblPercent": 55,
+            "toothLossPerio": 3,
+            "smokingStatus": "current",
+            "cigarettesPerDay": 15,
+            "diabetesStatus": "present",
+            "hba1c": 7.8
+          }
+        }
+      },
+      {
+        "id": "reduction-foreign-enum-falls-back-to-unknown",
+        "why": "A smoking or diabetes status the engine does not recognise reduces to \"unknown\" rather than being passed through or rejected — a chart from a newer engine must still stage.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            }
+          },
+          "case": {
+            "smokingStatus": "vaping",
+            "diabetesStatus": "prediabetes"
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 5,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-unknown-site-keys-ignored",
+        "why": "A site key outside the six is not charted: it contributes to no maximum and to no %BOP denominator.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 4,
+                  "OB": 9
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 4,
+              "buccalOralCal": 0,
+              "maxPd": 4,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      },
+      {
+        "id": "reduction-non-fdi-tooth-key-ignored",
+        "why": "The reduction walks the 32 FDI positions, so a payload key outside them contributes nothing — the same rule the importer follows for the round-trip fixture's synthetic \"50\" key.",
+        "payload": {
+          "version": "2.22",
+          "globals": {},
+          "teeth": {
+            "16": {
+              "perio": {
+                "pd": {
+                  "MB": 5
+                },
+                "gm": {},
+                "bop": [],
+                "sup": []
+              }
+            },
+            "50": {
+              "perio": {
+                "pd": {
+                  "MB": 9
+                },
+                "gm": {},
+                "bop": [
+                  "MB"
+                ],
+                "sup": []
+              }
+            }
+          }
+        },
+        "expected": {
+          "teeth": [
+            {
+              "toothNo": 18,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 17,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 16,
+              "interdentalCal": 5,
+              "buccalOralCal": 0,
+              "maxPd": 5,
+              "present": true
+            },
+            {
+              "toothNo": 15,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 14,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 13,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 12,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 11,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 21,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 22,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 23,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 24,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 25,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 26,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 27,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 28,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 48,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 47,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 46,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 45,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 44,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 43,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 42,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 41,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 31,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 32,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 33,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 34,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 35,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 36,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 37,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            },
+            {
+              "toothNo": 38,
+              "interdentalCal": 0,
+              "buccalOralCal": 0,
+              "maxPd": 0,
+              "present": true
+            }
+          ],
+          "bopPercent": 0,
+          "maxFurcation": null,
+          "meta": {
+            "age": null,
+            "maxRblPercent": null,
+            "toothLossPerio": null,
+            "smokingStatus": "unknown",
+            "cigarettesPerDay": null,
+            "diabetesStatus": "unknown",
+            "hba1c": null
+          }
+        }
+      }
     ]
   },
   "cases": [

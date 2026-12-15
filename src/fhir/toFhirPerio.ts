@@ -439,7 +439,11 @@ export function appendPerioObservations(bundle: Bundle, payload: OdontogramExpor
 // ---------------------------------------------------------------------------
 
 // Mirrors ALL_TEETH in odontogram.ts (upper 18->28, then lower 48->38).
-const ALL_TEETH_FDI = [
+// Exported because `spec/perio-classification-vectors.json` publishes the
+// reduction's tooth order: a consumer reducing a payload has to visit the same
+// 32 positions in the same sequence, and the published list has to be READ from
+// the one the reduction walks rather than restated beside it.
+export const ALL_TEETH_FDI = [
   18, 17, 16, 15, 14, 13, 12, 11, 21, 22, 23, 24, 25, 26, 27, 28,
   48, 47, 46, 45, 44, 43, 42, 41, 31, 32, 33, 34, 35, 36, 37, 38,
 ] as const;
@@ -447,8 +451,9 @@ const ALL_TEETH_FDI = [
 // Mirrors the two site groupings `buildDerivationInputFromState` reduces
 // CAL over: the 4 approximal ("interdental") sites and the 2 mid
 // ("buccal/oral") sites.
-const INTERDENTAL_SITES: readonly PerioSite[] = ["MB", "DB", "ML", "DL"];
-const BUCCAL_ORAL_SITES: readonly PerioSite[] = ["B", "L"];
+// Exported for the published reduction spec, same reason as ALL_TEETH_FDI above.
+export const INTERDENTAL_SITES: readonly PerioSite[] = ["MB", "DB", "ML", "DL"];
+export const BUCCAL_ORAL_SITES: readonly PerioSite[] = ["B", "L"];
 
 // Mirrors the `VALID_SMOKING`/`VALID_DIABETES` sets in odontogram.ts —
 // duplicated (not imported) for the same dependency-independence reason.

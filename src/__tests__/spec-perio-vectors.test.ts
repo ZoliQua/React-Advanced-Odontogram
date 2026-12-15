@@ -29,10 +29,22 @@ import {
   derivePerioClassification,
   PERIO_DIAGNOSES, PERIO_STAGES, PERIO_GRADES, PERIO_EXTENTS,
 } from "../perioClassification";
+import { PAYLOAD_VERSION, PERIO_SITES } from "../state/payload";
+import {
+  buildDerivationInputFromPayload,
+  ALL_TEETH_FDI, INTERDENTAL_SITES, BUCCAL_ORAL_SITES,
+} from "../fhir/toFhirPerio";
+import type { PerioReductionCase } from "../spec/perioVectors";
 
 const FILE = path.resolve(__dirname, "../../spec/perio-classification-vectors.json");
 const vectors = buildPerioVectors();
 const byId = new Map(vectors.cases.map(c => [c.id, c]));
+
+const reductionById = (id: string): PerioReductionCase => {
+  const c = vectors.reduction.cases.find(x => x.id === id);
+  if (!c) throw new Error(`no published reduction case "${id}"`);
+  return c;
+};
 
 function caseById(id: string): PerioVectorCase {
   const c = byId.get(id);
@@ -222,5 +234,119 @@ describe("published perio vectors — the pairs pin the thresholds", () => {
     expect(health.stage).toBe("na");
     expect(health.extent).toBe("na");
     expect(health.grade).toBe("C");
+  });
+});
+
+// NOTE: this block runs LAST on purpose. The regeneration seam
+// (`SPEC_PERIO_VECTORS_WRITE`) writes the file in the first describe above,
+// and the per-case checks below read it back from disk — ordered the other way
+// round, `npm run spec:perio-vectors` would fail its own first run on a stale
+// file instead of refreshing it.
+describe("published perio vectors — the payload reduction", () => {
+  // `cases` publishes the clinical rules; `reduction.cases` publishes which
+  // numbers those rules run on. The second half had nothing published at all,
+  // and it is the half where an implementation can be exactly right about every
+  // threshold and still stage the wrong mouth.
+  it("publishes the site groups and tooth order the reduction actually walks", () => {
+    expect(vectors.reduction.sites).toEqual(PERIO_SITES);
+    expect(vectors.reduction.interdentalSites).toEqual(INTERDENTAL_SITES);
+    expect(vectors.reduction.buccalOralSites).toEqual(BUCCAL_ORAL_SITES);
+    expect(vectors.reduction.teethInOrder).toEqual(ALL_TEETH_FDI);
+    // The two groups partition the six sites — no site is in both, none is left
+    // out. Asserted rather than assumed, because a consumer joining the two
+    // maxima relies on it.
+    expect([...vectors.reduction.interdentalSites, ...vectors.reduction.buccalOralSites].sort())
+      .toEqual([...PERIO_SITES].sort());
+  });
+
+  it("publishes an expectation the live reduction still produces, case by case", () => {
+    const onDisk = JSON.parse(readFileSync(FILE, "utf8")) as typeof vectors;
+    expect(onDisk.reduction.cases.length).toBe(vectors.reduction.cases.length);
+    for (const c of onDisk.reduction.cases) {
+      expect(buildDerivationInputFromPayload(c.payload as never), c.id).toEqual(c.expected);
+    }
+  });
+
+  it("reduces every case to all 32 positions, so the extent denominator is never implicit", () => {
+    for (const c of vectors.reduction.cases) {
+      expect(c.expected.teeth.length, c.id).toBe(ALL_TEETH_FDI.length);
+      expect(c.expected.teeth.map(t => t.toothNo), c.id).toEqual([...ALL_TEETH_FDI]);
+    }
+  });
+
+  it("gives every reduction case a complete payload, a unique id and a reason", () => {
+    const ids = vectors.reduction.cases.map(c => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const c of vectors.reduction.cases) {
+      expect(c.why.length, c.id).toBeGreaterThan(30);
+      expect(c.payload.version, c.id).toBe(PAYLOAD_VERSION);
+      expect(typeof c.payload.teeth, c.id).toBe("object");
+    }
+  });
+
+  // ---- the pairs ---------------------------------------------------------
+
+  it("derives CAL as pd + a SIGNED margin", () => {
+    const tooth = (id: string) => reductionById(id).expected.teeth.find(t => t.toothNo === 16)!;
+    expect(tooth("reduction-cal-is-pd-plus-gm").interdentalCal).toBe(7);
+    expect(tooth("reduction-pseudopocket-subtracts").interdentalCal).toBe(3);
+    expect(tooth("reduction-missing-margin-defaults-to-zero").interdentalCal).toBe(5);
+  });
+
+  it("keeps the interdental and buccal/oral maxima independent", () => {
+    const t = reductionById("reduction-interdental-and-buccal-oral-are-separate-maxima")
+      .expected.teeth.find(x => x.toothNo === 16)!;
+    expect(t.interdentalCal).toBe(6);
+    expect(t.buccalOralCal).toBe(9);
+    // …and maxPd ignores the grouping entirely.
+    const p = reductionById("reduction-max-pd-spans-all-six-sites")
+      .expected.teeth.find(x => x.toothNo === 16)!;
+    expect(p.maxPd).toBe(9);
+  });
+
+  it("counts an extraction socket and an unerupted tooth as present, a gap and an implant as absent", () => {
+    const teeth = reductionById("reduction-extraction-socket-counts-as-present").expected.teeth;
+    const at = (n: number) => teeth.find(t => t.toothNo === n)!;
+    expect(at(16).present, "extraction socket").toBe(true);
+    expect(at(17).present, "under the gum").toBe(true);
+    expect(at(26).present, "missing").toBe(false);
+    expect(at(27).present, "implant").toBe(false);
+    expect(vectors.reduction.presentSelections.absent).toEqual(["none", "implant"]);
+  });
+
+  it("rounds %BOP to one decimal over the whole mouth, ignoring uncharted sites", () => {
+    expect(reductionById("reduction-bop-percent-is-whole-mouth-and-rounded").expected.bopPercent).toBe(33.3);
+    // Four sites flagged, one charted: 100%, not 400%.
+    expect(reductionById("reduction-bop-on-an-uncharted-site-is-ignored").expected.bopPercent).toBe(100);
+    expect(reductionById("reduction-empty-chart").expected.bopPercent).toBe(0);
+  });
+
+  it("takes max furcation across the whole mouth and leaves it null when ungraded", () => {
+    expect(reductionById("reduction-max-furcation-is-whole-mouth").expected.maxFurcation).toBe(3);
+    expect(reductionById("reduction-empty-chart").expected.maxFurcation).toBeNull();
+  });
+
+  it("defaults an absent case block to nulls and \"unknown\", and reads a charted one verbatim", () => {
+    expect(reductionById("reduction-case-defaults-when-the-block-is-absent").expected.meta).toEqual({
+      age: null, maxRblPercent: null, toothLossPerio: null,
+      smokingStatus: "unknown", cigarettesPerDay: null,
+      diabetesStatus: "unknown", hba1c: null,
+    });
+    expect(reductionById("reduction-case-block-read-verbatim").expected.meta).toEqual({
+      age: 52, maxRblPercent: 55, toothLossPerio: 3,
+      smokingStatus: "current", cigarettesPerDay: 15,
+      diabetesStatus: "present", hba1c: 7.8,
+    });
+    const foreign = reductionById("reduction-foreign-enum-falls-back-to-unknown").expected.meta;
+    expect(foreign.smokingStatus).toBe("unknown");
+    expect(foreign.diabetesStatus).toBe("unknown");
+  });
+
+  it("ignores a site key outside the six and a tooth key outside the FDI set", () => {
+    const site = reductionById("reduction-unknown-site-keys-ignored").expected;
+    expect(site.teeth.find(t => t.toothNo === 16)!.maxPd, "OB must not become the maximum").toBe(4);
+    const tooth = reductionById("reduction-non-fdi-tooth-key-ignored").expected;
+    expect(tooth.bopPercent, "the synthetic \"50\" key must not reach %BOP").toBe(0);
+    expect(Math.max(...tooth.teeth.map(t => t.maxPd))).toBe(5);
   });
 });

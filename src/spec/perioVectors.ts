@@ -41,6 +41,11 @@
  * PURE: no DOM, no `Date`, no randomness, no engine state.
  */
 
+import { PAYLOAD_VERSION, PERIO_SITES } from "../state/payload";
+import {
+  buildDerivationInputFromPayload,
+  ALL_TEETH_FDI, INTERDENTAL_SITES, BUCCAL_ORAL_SITES,
+} from "../fhir/toFhirPerio";
 import {
   derivePerioClassification,
   PERIO_DIAGNOSES, PERIO_STAGES, PERIO_GRADES, PERIO_EXTENTS,
@@ -56,7 +61,7 @@ import {
  * Deliberately not the package version, for the same reason `axes.json` carries
  * none: it would rewrite the artifact on every release.
  */
-export const PERIO_VECTORS_VERSION = "1.0.0";
+export const PERIO_VECTORS_VERSION = "1.1.0";
 
 /** One published case: a complete input, why it exists, and what the engine derives from it. */
 export interface PerioVectorCase {
@@ -68,6 +73,30 @@ export interface PerioVectorCase {
   expected: PerioClassification;
 }
 
+/**
+ * One published REDUCTION case: a complete chart payload and the
+ * `PerioDerivationInput` the engine reduces it to.
+ *
+ * `cases` below publishes the derivation; this publishes the step BEFORE it.
+ * The two are separate on purpose — the derivation is clinical rules over
+ * already-reduced numbers, the reduction is which numbers those are — and the
+ * reduction was the half with nothing published at all. A second implementation
+ * holding itself to `cases` alone can get every staging rule right and still
+ * stage the wrong mouth: the reduction decides whether an extraction socket
+ * counts as a present tooth (it does), which four of the six sites are
+ * "interdental" (MB/DB/ML/DL), whether %BOP is rounded (to one decimal), and
+ * what each unset case field defaults to.
+ */
+export interface PerioReductionCase {
+  /** Stable id. An implementation reports failures by it, so it never changes meaning. */
+  id: string;
+  /** The reduction decision this case pins, and the rule behind it. */
+  why: string;
+  /** A complete chart payload, exactly as the engine serializes one. */
+  payload: { version: string; globals: Record<string, boolean>; teeth: Record<string, unknown>; case?: Record<string, unknown> };
+  expected: PerioDerivationInput;
+}
+
 export interface PerioVectors {
   vectorsVersion: string;
   notice: string;
@@ -76,6 +105,19 @@ export interface PerioVectors {
     stage: readonly string[];
     grade: readonly string[];
     extent: readonly string[];
+  };
+  /**
+   * The site groupings and tooth order the reduction uses. Published as data
+   * because every reduction case depends on them and a consumer should not have
+   * to infer them from the expectations.
+   */
+  reduction: {
+    sites: readonly string[];
+    interdentalSites: readonly string[];
+    buccalOralSites: readonly string[];
+    teethInOrder: readonly number[];
+    presentSelections: { note: string; absent: readonly string[] };
+    cases: PerioReductionCase[];
   };
   cases: PerioVectorCase[];
 }
@@ -477,6 +519,134 @@ const AUTHORED: Authored[] = [
   },
 ];
 
+// ---- Reduction cases -------------------------------------------------------
+// Complete chart payloads, each pinning one decision the payload -> input
+// reduction makes. Small mouths, so the arithmetic is checkable by eye.
+
+type AuthoredReduction = {
+  id: string;
+  why: string;
+  payload: PerioReductionCase["payload"];
+};
+
+/** A chart payload carrying the given teeth, and optionally a case block. */
+const chart = (
+  teeth: Record<string, unknown>,
+  caseBlock?: Record<string, unknown>,
+): PerioReductionCase["payload"] =>
+  caseBlock
+    ? { version: PAYLOAD_VERSION, globals: {}, teeth, case: caseBlock }
+    : { version: PAYLOAD_VERSION, globals: {}, teeth };
+
+const AUTHORED_REDUCTIONS: AuthoredReduction[] = [
+  {
+    id: "reduction-empty-chart",
+    why: "An empty chart still reduces to all 32 positions, each present with zero attachment loss, and a %BOP of 0 rather than undefined. The denominator is zero charted sites, and the reduction states 0 rather than dividing — the degenerate case every implementation gets to decide for itself unless it is published.",
+    payload: chart({}),
+  },
+  {
+    id: "reduction-cal-is-pd-plus-gm",
+    why: "CAL is derived, never stored: pd 5 with a gingival margin of +2 (recession) is 7 mm of attachment loss. The margin is signed, so a pseudopocket subtracts.",
+    payload: chart({ "16": { perio: { pd: { MB: 5 }, gm: { MB: 2 }, bop: [], sup: [] } } }),
+  },
+  {
+    id: "reduction-pseudopocket-subtracts",
+    why: "The same 5 mm pocket with a margin of -2 (gingiva coronal to the CEJ) is only 3 mm of attachment loss. Pair with the case above: the one input that moves is the sign, and reading it unsigned would overstate the stage.",
+    payload: chart({ "16": { perio: { pd: { MB: 5 }, gm: { MB: -2 }, bop: [], sup: [] } } }),
+  },
+  {
+    id: "reduction-missing-margin-defaults-to-zero",
+    why: "A site with a depth but no charted margin reduces as if the margin were 0 — absence of a margin is not absence of the site.",
+    payload: chart({ "16": { perio: { pd: { MB: 5 } } } }),
+  },
+  {
+    id: "reduction-interdental-and-buccal-oral-are-separate-maxima",
+    why: "The four approximal sites (MB/DB/ML/DL) and the two mid sites (B/L) reduce to two INDEPENDENT worst values, because the 2017 primary case definition is about interdental attachment loss specifically. Here the worst interdental is 6 and the worst buccal/oral is 9: an implementation taking one maximum over all six sites would report 9 as interdental and stage the case too high.",
+    payload: chart({
+      "16": { perio: { pd: { MB: 4, DB: 6, B: 9, L: 3 }, gm: {}, bop: [], sup: [] } },
+    }),
+  },
+  {
+    id: "reduction-max-pd-spans-all-six-sites",
+    why: "maxPd, unlike CAL, is the worst RAW depth over any of the six sites with no site grouping at all — the 9 above is the tooth's maxPd even though it is a buccal site.",
+    payload: chart({
+      "16": { perio: { pd: { MB: 4, DB: 6, B: 9, L: 3 }, gm: { MB: 3 }, bop: [], sup: [] } },
+    }),
+  },
+  {
+    id: "reduction-extraction-socket-counts-as-present",
+    why: "THE presence rule that surprises. Only `none` (missing) and `implant` are absent; an extraction socket and an unerupted tooth under the gum count as PRESENT, because the reduction mirrors the on-screen classification and `isToothPresent` treats them that way. Presence is the extent denominator, so getting it wrong moves localized to generalized and back.",
+    payload: chart({
+      "16": { toothSelection: "no-tooth-after-extraction" },
+      "17": { toothSelection: "tooth-under-gum" },
+      "26": { toothSelection: "none" },
+      "27": { toothSelection: "implant" },
+    }),
+  },
+  {
+    id: "reduction-bop-percent-is-whole-mouth-and-rounded",
+    why: "%BOP is one number for the whole mouth — bleeding charted sites over charted sites, across every tooth, not a per-tooth average — and it is rounded to ONE decimal. Here 1 of 3 charted sites bleeds: 33.3, not 33 and not 33.333.",
+    payload: chart({
+      "16": { perio: { pd: { MB: 4, DB: 4 }, gm: {}, bop: ["MB"], sup: [] } },
+      "26": { perio: { pd: { MB: 4 }, gm: {}, bop: [], sup: [] } },
+    }),
+  },
+  {
+    id: "reduction-bop-on-an-uncharted-site-is-ignored",
+    why: "Bleeding recorded on a site with no depth is not counted — neither in the numerator nor the denominator. Otherwise %BOP could exceed 100.",
+    payload: chart({
+      "16": { perio: { pd: { MB: 4 }, gm: {}, bop: ["MB", "DB", "B", "L"], sup: [] } },
+    }),
+  },
+  {
+    id: "reduction-max-furcation-is-whole-mouth",
+    why: "maxFurcation is the highest grade anywhere in the mouth, over every entrance key, and stays null when nothing is graded. It is a stage escalator, so a null and a 0 are not the same thing.",
+    payload: chart({
+      "16": { furcation: { mesial: 2 } },
+      "36": { furcation: { buccal: 3, lingual: 1 } },
+    }),
+  },
+  {
+    id: "reduction-case-defaults-when-the-block-is-absent",
+    why: "With no case block at all, every meta field defaults: the three numbers to null and the two enums to \"unknown\". A 0 would be a charted zero and change the grade.",
+    payload: chart({ "16": { perio: { pd: { MB: 5 }, gm: {}, bop: [], sup: [] } } }),
+  },
+  {
+    id: "reduction-case-block-read-verbatim",
+    why: "A charted case block is read field for field into the meta input — this is the same block `perio-staged` carries in the FHIR conformance fixture.",
+    payload: chart(
+      { "16": { perio: { pd: { MB: 5 }, gm: {}, bop: [], sup: [] } } },
+      {
+        age: 52, smokingStatus: "current", cigarettesPerDay: 15,
+        diabetesStatus: "present", hba1c: 7.8, toothLossPerio: 3, maxRblPercent: 55,
+      },
+    ),
+  },
+  {
+    id: "reduction-foreign-enum-falls-back-to-unknown",
+    why: "A smoking or diabetes status the engine does not recognise reduces to \"unknown\" rather than being passed through or rejected — a chart from a newer engine must still stage.",
+    payload: chart(
+      { "16": { perio: { pd: { MB: 5 }, gm: {}, bop: [], sup: [] } } },
+      { smokingStatus: "vaping", diabetesStatus: "prediabetes" },
+    ),
+  },
+  {
+    id: "reduction-unknown-site-keys-ignored",
+    why: "A site key outside the six is not charted: it contributes to no maximum and to no %BOP denominator.",
+    payload: chart({
+      "16": { perio: { pd: { MB: 4, OB: 9 }, gm: {}, bop: [], sup: [] } },
+    }),
+  },
+  {
+    id: "reduction-non-fdi-tooth-key-ignored",
+    why: "The reduction walks the 32 FDI positions, so a payload key outside them contributes nothing — the same rule the importer follows for the round-trip fixture's synthetic \"50\" key.",
+    payload: chart({
+      "16": { perio: { pd: { MB: 5 }, gm: {}, bop: [], sup: [] } },
+      "50": { perio: { pd: { MB: 9 }, gm: {}, bop: ["MB"], sup: [] } },
+    }),
+  },
+];
+
 /**
  * Build the published conformance vectors.
  *
@@ -488,14 +658,33 @@ export function buildPerioVectors(): PerioVectors {
   return {
     vectorsVersion: PERIO_VECTORS_VERSION,
     notice:
-      "GENERATED from src/perioClassification.ts by `npm run spec:perio-vectors` — do not edit by hand; " +
+      "GENERATED from src/perioClassification.ts and src/fhir/toFhirPerio.ts by `npm run spec:perio-vectors` — do not edit by hand; " +
       "src/__tests__/spec-perio-vectors.test.ts fails if any published expectation stops matching the live derivation. " +
-      "Each `input` is complete: feed it verbatim, compare against `expected`, and report failures by `id`.",
+      "Each `input` is complete: feed it verbatim, compare against `expected`, and report failures by `id`. " +
+      "`reduction.cases` publishes the step BEFORE the derivation: a complete chart payload and the derivation input it reduces to. " +
+      "Hold your reduction to those, then feed its output to the rules `cases` publishes — getting every rule right on the wrong numbers stages the wrong mouth.",
     axes: {
       diagnosis: PERIO_DIAGNOSES,
       stage: PERIO_STAGES,
       grade: PERIO_GRADES,
       extent: PERIO_EXTENTS,
+    },
+    reduction: {
+      sites: PERIO_SITES,
+      interdentalSites: INTERDENTAL_SITES,
+      buccalOralSites: BUCCAL_ORAL_SITES,
+      teethInOrder: ALL_TEETH_FDI,
+      presentSelections: {
+        note:
+          "A tooth counts as PRESENT for staging unless its toothSelection is one of `absent`. An extraction socket and an unerupted tooth under the gum therefore count as present, mirroring the on-screen classification. A missing or malformed toothSelection reads as present.",
+        absent: ["none", "implant"],
+      },
+      cases: AUTHORED_REDUCTIONS.map(c => ({
+        id: c.id,
+        why: c.why,
+        payload: c.payload,
+        expected: buildDerivationInputFromPayload(c.payload as never),
+      })),
     },
     cases: AUTHORED.map(c => ({
       id: c.id,

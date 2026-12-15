@@ -103,5 +103,346 @@
         }
       }
     }
+  },
+  {
+    "name": "perio",
+    "parsed": {
+      "version": "2.20",
+      "globals": {},
+      "teeth": {
+        "11": {
+          "perio": {
+            "pd": {
+              "B": 2
+            }
+          }
+        },
+        "16": {
+          "mobility": "m1",
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 3,
+              "DB": 6,
+              "ML": 4,
+              "L": 3,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 2,
+              "B": -1,
+              "DB": 3,
+              "DL": 1
+            },
+            "bop": [
+              "MB",
+              "DB",
+              "DL"
+            ]
+          },
+          "furcation": {
+            "mesial": 2,
+            "distal": 1,
+            "buccal": 3
+          },
+          "plaque": [
+            "mesial",
+            "buccal"
+          ],
+          "pi": {
+            "mesial": 2,
+            "buccal": 1
+          },
+          "gi": {
+            "mesial": 2,
+            "buccal": 2
+          },
+          "kg": 3
+        },
+        "24": {
+          "perio": {
+            "pd": {
+              "MB": 4,
+              "B": 3,
+              "DB": 4,
+              "ML": 3,
+              "L": 2,
+              "DL": 3
+            },
+            "gm": {
+              "MB": 1,
+              "DB": 1
+            },
+            "bop": [
+              "MB"
+            ]
+          },
+          "furcation": {
+            "mesial": 1,
+            "distal": 2
+          },
+          "kg": 4
+        },
+        "36": {
+          "mobility": "m2",
+          "cejVisibility": "detectable",
+          "rootConcavity": "mild",
+          "gingivalThickness": "thin",
+          "millerClass": "ii",
+          "perio": {
+            "pd": {
+              "MB": 7,
+              "B": 4,
+              "DB": 8,
+              "ML": 6,
+              "L": 4,
+              "DL": 7
+            },
+            "gm": {
+              "MB": 3,
+              "B": 1,
+              "DB": 4,
+              "ML": 2,
+              "DL": 3
+            },
+            "bop": [
+              "MB",
+              "B",
+              "DB",
+              "ML",
+              "DL"
+            ]
+          },
+          "furcation": {
+            "buccal": 4,
+            "lingual": 2
+          },
+          "plaque": [
+            "mesial",
+            "distal",
+            "buccal",
+            "lingual"
+          ],
+          "pi": {
+            "mesial": 3,
+            "distal": 3,
+            "buccal": 2,
+            "lingual": 2
+          },
+          "gi": {
+            "mesial": 3,
+            "distal": 2,
+            "buccal": 3,
+            "lingual": 2
+          },
+          "kg": 1
+        },
+        "46": {
+          "toothSelection": "implant",
+          "periImplant": "peri-implantitis-moderate",
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 4,
+              "DB": 5,
+              "ML": 4,
+              "L": 4,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 1,
+              "B": 1,
+              "DB": 2,
+              "DL": 1
+            },
+            "bop": [
+              "MB",
+              "DB"
+            ]
+          },
+          "mpi": {
+            "mesial": 2,
+            "distal": 2,
+            "buccal": 1,
+            "lingual": 1
+          },
+          "mbi": {
+            "mesial": 1,
+            "distal": 2,
+            "buccal": 1
+          },
+          "kg": 2
+        }
+      }
+    }
+  },
+  {
+    "name": "perio-staged",
+    "parsed": {
+      "version": "2.20",
+      "globals": {},
+      "teeth": {
+        "11": {
+          "perio": {
+            "pd": {
+              "MB": 3,
+              "B": 1,
+              "DB": 3,
+              "ML": 2,
+              "L": 1,
+              "DL": 2
+            },
+            "gm": {
+              "MB": 1,
+              "DB": 1,
+              "ML": 1,
+              "DL": 1
+            },
+            "bop": [
+              "MB"
+            ]
+          }
+        },
+        "16": {
+          "perio": {
+            "pd": {
+              "MB": 6,
+              "B": 4,
+              "DB": 6,
+              "ML": 5,
+              "L": 4,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 3,
+              "DB": 3,
+              "ML": 3,
+              "DL": 3
+            },
+            "bop": [
+              "MB",
+              "DB",
+              "ML"
+            ]
+          }
+        },
+        "21": {
+          "perio": {
+            "pd": {
+              "MB": 3,
+              "B": 1,
+              "DB": 3,
+              "ML": 2,
+              "L": 1,
+              "DL": 2
+            },
+            "gm": {
+              "MB": 1,
+              "DB": 1,
+              "ML": 1,
+              "DL": 1
+            }
+          }
+        },
+        "26": {
+          "perio": {
+            "pd": {
+              "MB": 6,
+              "B": 4,
+              "DB": 6,
+              "ML": 5,
+              "L": 4,
+              "DL": 5
+            },
+            "gm": {
+              "MB": 3,
+              "DB": 3,
+              "ML": 3,
+              "DL": 3
+            },
+            "bop": [
+              "MB",
+              "DB"
+            ]
+          }
+        },
+        "36": {
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 3,
+              "DB": 5,
+              "ML": 4,
+              "L": 3,
+              "DL": 4
+            },
+            "gm": {
+              "MB": 2,
+              "DB": 2,
+              "ML": 2,
+              "DL": 2
+            },
+            "bop": [
+              "MB",
+              "DB",
+              "DL"
+            ]
+          }
+        },
+        "46": {
+          "perio": {
+            "pd": {
+              "MB": 5,
+              "B": 3,
+              "DB": 5,
+              "ML": 4,
+              "L": 3,
+              "DL": 4
+            },
+            "gm": {
+              "MB": 2,
+              "DB": 2,
+              "ML": 2,
+              "DL": 2
+            },
+            "bop": [
+              "MB",
+              "DB"
+            ]
+          }
+        }
+      },
+      "case": {
+        "smokingStatus": "current",
+        "cigarettesPerDay": 15,
+        "hba1c": 7.8,
+        "diabetesStatus": "present"
+      }
+    }
+  },
+  {
+    "name": "plan",
+    "parsed": {
+      "version": "2.20",
+      "globals": {},
+      "teeth": {
+        "16": {
+          "toothSubstrate": "crownprep",
+          "crownNeeded": true
+        },
+        "26": {
+          "caries": [
+            "caries-occlusal"
+          ],
+          "cariesSeverity": {
+            "occlusal": 6
+          }
+        },
+        "36": {
+          "mobility": "m3",
+          "extractionPlan": true
+        }
+      }
+    }
   }
 ]

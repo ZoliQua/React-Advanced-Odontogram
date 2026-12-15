@@ -6,6 +6,7 @@
 import { VALID_TOOTH_SELECTION, VALID_ENDO,
   VALID_MOBILITY, VALID_PERIAPICAL_TYPE, VALID_CARIES, VALID_FILLING_MATERIAL, VALID_FILLING_SURFACES,
   VALID_MODS } from "../../odontogram";
+import { PAYLOAD_VERSION } from "../../state/payload";
 
 // Frozen legacy vocabularies (Task 4 retired the live `crownMaterial`/`bridgeUnit`
 // axes + their VALID_* exports and LOCAL_VALUE_MAPS entries). hydrateState's
@@ -306,5 +307,170 @@ export function payloadCases() {
       // restorationMaterial each emit their own enum-valued Observation.
       "15": { toothSelection:"tooth-base", toothSubstrate:"crownprep", restorationType:"crown", restorationMaterial:"metal-ceramic" },
     } } },
+    // Appended AFTER the original four, so every existing fixture keeps its
+    // index and its golden entry byte-identical.
+    //
+    // The four cases above carry no periodontal record, no case-level block and
+    // no plan chart, which left the three largest parts of the contract with no
+    // published fixture at all: `appendPerioObservations` emitted nothing,
+    // `appendPerioCondition` derived "health" and emitted nothing (noted as a
+    // known gap in the P4b notes), and `appendPlanServiceRequests` had nothing
+    // to emit. A second implementation could therefore conform to the published
+    // goldens while getting all three completely wrong.
+    //
+    // These carry `PAYLOAD_VERSION` rather than the legacy "1.4" of the cases
+    // above: they are authored in the current model and exercise no migration
+    // branch, and the version is read from the one place that defines it.
+    { name: "perio", payload: { version: PAYLOAD_VERSION, globals: {}, teeth: perioTeeth() } },
+    { name: "perio-staged", payload: {
+      version: PAYLOAD_VERSION, globals: {}, teeth: stagedPerioTeeth(), case: stagedPerioCase(),
+    } },
+    { name: "plan", payload: {
+      version: PAYLOAD_VERSION, globals: {},
+      teeth: {
+        "16": { toothSelection: "tooth-base", toothSubstrate: "crownprep", crownNeeded: true },
+        "26": { toothSelection: "tooth-base", caries: ["caries-occlusal"], cariesSeverity: { occlusal: 6 } },
+        "36": { toothSelection: "tooth-base", mobility: "m3", extractionPlan: true },
+      },
+      plan: {
+        // A crown placed where one was needed, a filling where the caries was,
+        // and an implant where the hopeless tooth was extracted: three planned
+        // interventions, each a different PLAN_SERVICE_AXES axis.
+        "16": { toothSelection: "tooth-base", toothSubstrate: "crownprep", restorationType: "crown", restorationMaterial: "zircon" },
+        "26": { toothSelection: "tooth-base", fillingMaterial: "composite", fillingSurfaces: ["occlusal"],
+                fillingSurfaceMaterials: { occlusal: "composite" } },
+        "36": { toothSelection: "implant", restorationType: "crown", restorationMaterial: "metal-ceramic" },
+      },
+    } },
   ];
+}
+
+/**
+ * A mouth with every periodontal axis charted, for the `perio` fixture.
+ *
+ * Covers, deliberately: all six probing sites on one tooth; a signed gingival
+ * margin in all three states (recession > 0, flush 0, pseudopocket < 0, since
+ * only a positive margin emits a recession component); a site with a probing
+ * depth but no margin, which defaults to 0; bleeding and suppuration, of which
+ * only bleeding reaches FHIR; furcation on all three entrance kinds an upper
+ * molar, a lower molar and an upper first premolar can have; plaque, PI, GI and
+ * keratinized gingiva; the implant-only Mombelli indices on an implant tooth;
+ * and the four mucogingival enum axes that have no SVG layer.
+ */
+function perioTeeth(): Record<string, unknown> {
+  return {
+    // Upper right first molar: the full six-site record, every margin state.
+    "16": {
+      toothSelection: "tooth-base",
+      perio: {
+        pd: { MB: 5, B: 3, DB: 6, ML: 4, L: 3, DL: 5 },
+        gm: { MB: 2, B: -1, DB: 3, ML: 0, L: 0, DL: 1 },
+        bop: ["MB", "DB", "DL"],
+        sup: ["DB"],
+      },
+      furcation: { mesial: 2, distal: 1, buccal: 3 },
+      plaque: ["mesial", "buccal"],
+      pi: { mesial: 2, buccal: 1 },
+      gi: { mesial: 2, buccal: 2 },
+      kg: 3,
+      mobility: "m1",
+    },
+    // Lower left first molar: the other furcation entrance pair, plus the four
+    // mucogingival axes and a Glickman IV.
+    "36": {
+      toothSelection: "tooth-base",
+      perio: {
+        pd: { MB: 7, B: 4, DB: 8, ML: 6, L: 4, DL: 7 },
+        gm: { MB: 3, B: 1, DB: 4, ML: 2, L: 0, DL: 3 },
+        bop: ["MB", "B", "DB", "ML", "DL"],
+        sup: [],
+      },
+      furcation: { buccal: 4, lingual: 2 },
+      plaque: ["mesial", "distal", "buccal", "lingual"],
+      pi: { mesial: 3, distal: 3, buccal: 2, lingual: 2 },
+      gi: { mesial: 3, distal: 2, buccal: 3, lingual: 2 },
+      kg: 1,
+      cejVisibility: "detectable",
+      rootConcavity: "mild",
+      gingivalThickness: "thin",
+      millerClass: "ii",
+      mobility: "m2",
+    },
+    // Upper left first premolar: the only non-molar with furcation entrances.
+    "24": {
+      toothSelection: "tooth-base",
+      perio: {
+        pd: { MB: 4, B: 3, DB: 4, ML: 3, L: 2, DL: 3 },
+        gm: { MB: 1, B: 0, DB: 1, ML: 0, L: 0, DL: 0 },
+        bop: ["MB"],
+        sup: [],
+      },
+      furcation: { mesial: 1, distal: 2 },
+      kg: 4,
+    },
+    // An implant, for the Mombelli indices, which are charted nowhere else.
+    "46": {
+      toothSelection: "implant",
+      perio: {
+        pd: { MB: 5, B: 4, DB: 5, ML: 4, L: 4, DL: 5 },
+        gm: { MB: 1, B: 1, DB: 2, ML: 0, L: 0, DL: 1 },
+        bop: ["MB", "DB"],
+        sup: ["MB"],
+      },
+      mpi: { mesial: 2, distal: 2, buccal: 1, lingual: 1 },
+      mbi: { mesial: 1, distal: 2, buccal: 1, lingual: 0 },
+      periImplant: "peri-implantitis-moderate",
+      kg: 2,
+    },
+    // The minimal record: one site charted, no margin, so the margin defaults
+    // to 0 and no recession component is emitted.
+    "11": {
+      toothSelection: "tooth-base",
+      perio: { pd: { B: 2 }, gm: {}, bop: [], sup: [] },
+    },
+  };
+}
+
+/**
+ * A mouth whose periodontal findings and case context derive a real 2017
+ * classification, for the `perio-staged` fixture.
+ *
+ * The four original fixtures all derive `diagnosis: "health"`, so
+ * `appendPerioCondition` emitted nothing and the engine's only FHIR `Condition`
+ * for periodontitis — with its stage, grade and extent entries and its evidence
+ * references — was published nowhere. Interdental CAL of 5 mm or more is what
+ * reaches stage III; the case block is what makes the grade definite instead of
+ * indeterminate.
+ */
+function stagedPerioTeeth(): Record<string, unknown> {
+  const tooth = (pd: number, gm: number, bop: string[]) => ({
+    toothSelection: "tooth-base",
+    perio: {
+      pd: { MB: pd, B: Math.max(1, pd - 2), DB: pd, ML: pd - 1, L: Math.max(1, pd - 2), DL: pd - 1 },
+      gm: { MB: gm, B: 0, DB: gm, ML: gm, L: 0, DL: gm },
+      bop,
+      sup: [],
+    },
+  });
+  return {
+    "16": tooth(6, 3, ["MB", "DB", "ML"]),
+    "26": tooth(6, 3, ["MB", "DB"]),
+    "36": tooth(5, 2, ["MB", "DB", "DL"]),
+    "46": tooth(5, 2, ["MB", "DB"]),
+    "11": tooth(3, 1, ["MB"]),
+    "21": tooth(3, 1, []),
+  };
+}
+
+/** The case-level context the `perio-staged` fixture derives its grade from. */
+function stagedPerioCase(): Record<string, unknown> {
+  return {
+    age: 52,
+    smokingStatus: "current",
+    cigarettesPerDay: 15,
+    diabetesStatus: "present",
+    hba1c: 7.8,
+    toothLossPerio: 3,
+    maxRblPercent: 55,
+  };
 }

@@ -376,11 +376,21 @@ describe("published payload schema — it rejects what the engine never writes",
     expect(validate(withTooth({ dxOverrides: { caries: "maybe" } }))).toBe(false);
   });
 
-  it("rejects an incomplete perio sub-record", () => {
-    // All four members are written together or the key is absent entirely —
-    // a half-written record would make "not charted" ambiguous.
-    expect(validate(withTooth({ perio: { pd: { B: 4 } } }))).toBe(false);
-    expect(validate(withTooth({ perio: { pd: { B: 4 }, gm: {}, bop: [] } }))).toBe(false);
+  it("requires a perio sub-record to carry the depths, and nothing else", () => {
+    // `pd` is what makes a site charted, so a perio record without it says
+    // nothing and is refused. The other three are omit-when-empty, like every
+    // other graded axis: `serializeState` writes all four together, but
+    // `parseFhirBundle` emits only the parts the bundle expressed, and both are
+    // chart documents. This test asserted the opposite until a conformance
+    // fixture carried a periodontal record and showed that the engine's own
+    // published round-trip golden failed its own published schema.
+    expect(validate(withTooth({ perio: { pd: { B: 4 } } }))).toBe(true);
+    expect(validate(withTooth({ perio: { pd: { B: 4 }, gm: {}, bop: [] } }))).toBe(true);
+    expect(validate(withTooth({ perio: { pd: { B: 4 }, gm: { B: 1 }, bop: ["B"], sup: [] } }))).toBe(true);
+    // Still refused: no depths at all, and a member that is not a site map.
+    expect(validate(withTooth({ perio: { gm: { B: 1 }, bop: ["B"], sup: [] } }))).toBe(false);
+    expect(validate(withTooth({ perio: {} }))).toBe(false);
+    expect(validate(withTooth({ perio: { pd: { B: 4 }, bop: "B" } }))).toBe(false);
   });
 
   it("rejects a tooth key that is not an FDI number", () => {

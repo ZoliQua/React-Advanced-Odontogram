@@ -11,7 +11,12 @@ describe("parity matrix", () => {
     expect(a.length).toBeGreaterThan(200);
     expect(new Set(a.map(c => c.template)).size).toBe(6);
   });
-  it("payload cases include empty, edentulous, mixed, branches", () => {
-    expect(payloadCases().map(p => p.name)).toEqual(["empty", "edentulous", "mixed", "branches"]);
+  it("payload cases are the frozen roll call, in order", () => {
+    // Order is load-bearing: both conformance goldens are indexed positionally
+    // against this list, so a case inserted anywhere but the END would shift
+    // every later fixture's golden entry. New cases go last.
+    expect(payloadCases().map(p => p.name)).toEqual([
+      "empty", "edentulous", "mixed", "branches", "perio", "perio-staged", "plan",
+    ]);
   });
 });

@@ -203,7 +203,16 @@ const TOOTH_FIELDS: [string, JsonSchema][] = [
       sup: { type: "array", items: { type: "string", enum: list(PERIO_SITES) }, uniqueItems: true,
         description: "Sites with suppuration." },
     },
-    required: ["pd", "gm", "bop", "sup"],
+    // ONLY `pd`. `serializeState` writes all four together, but the FHIR
+    // importer emits just the parts it has, and both are chart documents —
+    // `parseFhirBundle(buildFhirBundle(...))` output is published as a
+    // conformance golden, so a schema requiring four would contradict the
+    // bundle's own fixtures. It would also contradict this record's own
+    // descriptions: `gm` says it "defaults to 0 for a site that has a `pd` but
+    // no `gm`", which can only happen if `gm` may be absent. A site is charted
+    // once it has a `pd`; everything else about it is omit-when-empty, the same
+    // convention as `furcation`, `plaque` and the graded indices.
+    required: ["pd"],
     additionalProperties: false,
   }],
   ["furcation", mapOf(VALID_FURCATION_ENTRANCE, intRange([Math.min(...VALID_FURCATION_GRADE), Math.max(...VALID_FURCATION_GRADE)], "Glickman grade I-IV."),

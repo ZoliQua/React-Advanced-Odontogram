@@ -786,10 +786,7 @@
             }
           },
           "required": [
-            "pd",
-            "gm",
-            "bop",
-            "sup"
+            "pd"
           ],
           "additionalProperties": false
         },

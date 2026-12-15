@@ -7,24 +7,64 @@ import { assignEntryIdentities } from "../../fhir/primitives";
 import { fileURLToPath } from "node:url";
 import { payloadCases } from "../../__tests__/parity/matrix";
 import { buildFhirBundleFromRegistry } from "../fhir";
+import { FIELD_MAPPINGS } from "../../fhir/fieldMappings";
 
 const here = import.meta.url;
 const golden = JSON.parse(readFileSync(fileURLToPath(new URL("../../__tests__/parity/fhir-golden.json", here)), "utf8"));
 
-// Strip what only the FULL builder adds on top of the registry path: the bespoke
-// Condition resources (perio K05 / dental K02 / case Conditions) and the
-// embedded engine CodeSystem (appendCodeSystem, issue #23 follow-up). The golden
-// is captured from the full builder, so compare the registry builder against
-// golden-minus-those.
-const withoutConditions = (bundle: { entry?: { resource?: { resourceType?: string } }[] }) => ({
+// Strip what only the FULL builder adds on top of the registry path. The golden
+// is captured from the full builder, so the registry builder is compared against
+// golden-minus-those:
+//
+//  - `Condition` — the bespoke perio K05 / dental K02 / case Conditions.
+//  - `CodeSystem` — `appendCodeSystem` (issue #23 follow-up).
+//  - `ServiceRequest` — the plan chart (`appendPlanServiceRequests`, DX-11).
+//  - The periodontal-panel Observations (id ending in the LOINC panel code) and
+//    the case-evidence Observations (id prefixed `odontogram-perio-`), both from
+//    the bespoke perio path.
+//
+// Identification is by resource id, because coding system does not separate the
+// two paths: the case-evidence Observations carry the engine's OWN local code
+// (`diabetes-status`), not a LOINC one. The registry path ids every finding
+// `odontogram-observation-<tooth>-<axis finding code>`, and the test below
+// asserts the filter never drops one of those — which is the hazard, since a
+// filter that quietly removed a per-axis finding would make this comparison
+// pass while the registry path had stopped emitting it.
+//
+// Until the `perio`/`perio-staged`/`plan` fixtures were added, no case
+// contained any of the above except a Condition and the CodeSystem, and the
+// filter did not need the rest.
+const PERIO_PANEL_ID_SUFFIX = "-74029-0";
+const PERIO_CASE_ID_PREFIX = "odontogram-perio-";
+type GoldenEntry = { resource?: { resourceType?: string; id?: string } };
+const isFullBuilderOnly = (entry: GoldenEntry) => {
+  const type = entry.resource?.resourceType;
+  if (type === "Condition" || type === "CodeSystem" || type === "ServiceRequest") return true;
+  const id = entry.resource?.id ?? "";
+  return type === "Observation" && (id.endsWith(PERIO_PANEL_ID_SUFFIX) || id.startsWith(PERIO_CASE_ID_PREFIX));
+};
+const registryEntriesOnly = (bundle: { entry?: GoldenEntry[] }) => ({
   ...bundle,
-  entry: (bundle.entry ?? []).filter((e) => e.resource?.resourceType !== "Condition" && e.resource?.resourceType !== "CodeSystem"),
+  entry: (bundle.entry ?? []).filter((e) => !isFullBuilderOnly(e)),
 });
 
 describe("registry-driven toFhir matches the pre-rewrite engine", () => {
   it("equals the frozen FHIR golden", () => {
     payloadCases().forEach((p, i) =>
-      expect((() => { const b = buildFhirBundleFromRegistry(p.payload); assignEntryIdentities(b); return b; })(), p.name).toEqual(withoutConditions(golden[i].bundle)));
+      expect((() => { const b = buildFhirBundleFromRegistry(p.payload); assignEntryIdentities(b); return b; })(), p.name).toEqual(registryEntriesOnly(golden[i].bundle)));
+  });
+  it("the filter never drops a per-axis finding", () => {
+    // A filter that quietly removed one would make the comparison above pass
+    // while the registry path had stopped emitting that axis entirely.
+    const findingCodes = new Set(FIELD_MAPPINGS.map((m) => m.findingCode));
+    for (const [i, p] of payloadCases().entries()) {
+      const dropped = ((golden[i].bundle.entry ?? []) as GoldenEntry[]).filter(isFullBuilderOnly);
+      for (const entry of dropped) {
+        const id = entry.resource?.id ?? "";
+        const tail = id.replace(/^odontogram-observation-\d+-/, "");
+        expect(findingCodes.has(tail), `${p.name}: ${id}`).toBe(false);
+      }
+    }
   });
   it("matches frozen snapshots for note / customStates / custom subject (branches outside the matrix)", () => {
     const noteP = { teeth: { "11": { note: "chipped mesial" } } };

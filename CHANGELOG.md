@@ -9,6 +9,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Three conformance fixtures for the three largest unpublished parts of the contract: `perio`, `perio-staged`, `plan`.** The four fixtures
+  the goldens shipped with exercised 13 of the 60 per-tooth fields. The entire periodontal record, every graded index, the case-level
+  block and the plan chart appeared in no published fixture at all: `appendPerioObservations` emitted nothing, `appendPerioCondition`
+  derived "health" and emitted nothing (noted as a known gap when it was written), and `appendPlanServiceRequests` had nothing to emit. A
+  second implementation could conform to the published goldens while getting all three completely wrong, which is the opposite of what a
+  conformance fixture is for.
+
+  `perio` charts every periodontal axis across five teeth: all six probing sites on one tooth, a signed gingival margin in all three
+  states (a positive margin emits a recession component, a flush or coronal one does not), a site with a depth but no margin, bleeding
+  and suppuration, furcation on all three entrance kinds an upper molar, a lower molar and an upper first premolar can have, plaque, PI,
+  GI, keratinized gingiva, the implant-only Mombelli indices on an implant, and the four mucogingival enum axes that draw nothing.
+  `perio-staged` adds the case block and findings severe enough to derive a real 2017 classification, so the engine's periodontitis
+  `Condition` — K05.3 with its stage, grade and extent entries and its evidence references — is published for the first time. `plan`
+  carries a plan chart that differs from status in three ways, so the `ServiceRequest` resources are published for the first time too.
+
+  Together they take the published goldens from 24 to 51 resources and add six LOINC codes, the ICD-10 periodontitis code and five
+  `ServiceRequest`s. The fixtures are appended at the END of `payloadCases()`, so every pre-existing golden entry is byte-identical — the
+  whole diff is additive, which is what makes it reviewable.
+
+  They also publish three asymmetries that were previously discoverable only by reading the source. Suppuration is exported nowhere and
+  so never survives a FHIR round trip. Of the case block, only the four fields with evidence Observations — smoking status,
+  cigarettes/day, diabetes status, HbA1c — come back; age, teeth lost to periodontitis and maximum bone loss do not. And the plan chart
+  does not come back at all: `ServiceRequest`s are written and never read.
+
+- **`npm run parity:conformance`** regenerates the two conformance goldens, the same seam the `spec/` artifacts use (`PARITY_WRITE=1`).
+  Deliberately limited to those two: the SVG fingerprints and the API-surface golden pin this implementation's rendering and exports,
+  where a diff is a regression rather than new coverage. The parity test now also asserts that the fixture count and every fixture NAME
+  match the golden positionally, so a case inserted anywhere but the end fails loudly instead of silently comparing one fixture against
+  another's frozen output.
+
 - **`spec/axes.json` — the clinical-axis vocabulary, published as language-neutral JSON.** The engine's clinical contract has so far been
   machine-readable only in parts: `fhir/` describes the CODES, but nothing described the AXES that carry them — which field a code lives
   on, what kind of value it takes, which value means "nothing charted", which SVG layer it draws. A consumer outside TypeScript had to
@@ -147,6 +177,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   guards the assembly itself, which has no other test: that it is short of nothing (every ValueSet including the dotfile `.index.json`,
   every geometry file), wide by nothing (an allow-list of top-level names, no source), and that the versions on the tin are the ones the
   engine ships. A missing artifact raises rather than being skipped.
+
+### Fixed
+
+- **`spec/payload.schema.json` required a periodontal record to carry all four site maps, which the engine's own round-trip output does
+  not.** Found by the new `perio` fixture, on its first run: `parseFhirBundle` emits only the parts the bundle expressed, so a tooth with
+  one probed site and no recession comes back as `{"perio":{"pd":{"B":2}}}` — and the engine's own published conformance golden therefore
+  failed the engine's own published schema. The requirement also contradicted the record's own descriptions, where `gm` says it "defaults
+  to 0 for a site that has a `pd` but no `gm`", which can only happen if `gm` may be absent.
+
+  `required` is now `["pd"]` alone. A site is charted once it has a probing depth; everything else about it is omit-when-empty, the same
+  convention as `furcation`, `plaque` and the graded indices. `serializeState` still writes all four together, and a complete record
+  still validates — what changes is that a minimal one does too. The schema test that asserted the opposite is replaced by one asserting
+  what is actually true, including that a record with no depths at all is still refused.
+
+  This is exactly the class of defect the published contract exists to catch, and it stayed invisible for as long as no fixture carried a
+  periodontal record.
 
 ### Changed
 

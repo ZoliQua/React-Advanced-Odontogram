@@ -2,7 +2,7 @@
 // Created by Zoltan Dul (https://github.com/ZoliQua) 2025-2026
 
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { svgCases, payloadCases } from "./parity/matrix";
 import { __renderActiveLayers } from "../odontogram";
@@ -20,6 +20,30 @@ import { LOCAL_VALUE_MAPS } from "../fhir/codesystems";
 // that static rewrite while still resolving to the real file: URL at runtime.
 const testFileUrl = import.meta.url;
 const read = (name: string) => JSON.parse(readFileSync(fileURLToPath(new URL(`./parity/${name}`, testFileUrl)), "utf8"));
+
+/**
+ * Regeneration of the two CONFORMANCE goldens, under `PARITY_WRITE=1`.
+ *
+ * Same seam as the `spec/` artifacts (`SPEC_AXES_WRITE` and friends): the test
+ * that guards the file is also the thing that writes it, so the written value
+ * is by construction what the guard will compare against. It is deliberately
+ * limited to `fhir-golden.json` and `roundtrip-golden.json`, the two files that
+ * legitimately change when a fixture is ADDED to the matrix. The SVG
+ * fingerprints and the API-surface golden pin this implementation's rendering
+ * and exports, where a diff is a regression rather than new coverage, and they
+ * stay write-only through their own dedicated capture harness.
+ *
+ * Regenerating is never routine: `npm run parity:conformance` rewrites both
+ * files and the diff must be read before it is committed. A fixture added at
+ * the END of `payloadCases()` leaves every existing entry byte-identical, which
+ * is what makes such a diff reviewable at all.
+ */
+const WRITE_CONFORMANCE = process.env.PARITY_WRITE === "1";
+const write = (name: string, value: unknown) =>
+  writeFileSync(
+    fileURLToPath(new URL(`./parity/${name}`, testFileUrl)),
+    `${JSON.stringify(value, null, 2)}\n`,
+  );
 const svgText = (name: string) => readFileSync(fileURLToPath(new URL(`../assets/teeth-svgs/${name}.svg`, testFileUrl)), "utf8");
 
 describe("SP2 parity oracle (current engine must match frozen goldens)", () => {
@@ -39,12 +63,26 @@ describe("SP2 parity oracle (current engine must match frozen goldens)", () => {
     });
   }, 120000);
   it("FHIR bundles match", () => {
+    if (WRITE_CONFORMANCE) {
+      write("fhir-golden.json", payloadCases().map(p => ({ name: p.name, bundle: buildFhirBundle(p.payload) })));
+    }
     const golden = read("fhir-golden.json");
-    payloadCases().forEach((p, i) => expect(buildFhirBundle(p.payload), p.name).toEqual(golden[i].bundle));
+    expect(payloadCases().length).toBe(golden.length);
+    payloadCases().forEach((p, i) => {
+      expect(golden[i].name, `fixture #${i}`).toBe(p.name);
+      expect(buildFhirBundle(p.payload), p.name).toEqual(golden[i].bundle);
+    });
   });
   it("round-trips match", () => {
+    if (WRITE_CONFORMANCE) {
+      write("roundtrip-golden.json", payloadCases().map(p => ({ name: p.name, parsed: parseFhirBundle(buildFhirBundle(p.payload)) })));
+    }
     const golden = read("roundtrip-golden.json");
-    payloadCases().forEach((p, i) => expect(parseFhirBundle(buildFhirBundle(p.payload)), p.name).toEqual(golden[i].parsed));
+    expect(payloadCases().length).toBe(golden.length);
+    payloadCases().forEach((p, i) => {
+      expect(golden[i].name, `fixture #${i}`).toBe(p.name);
+      expect(parseFhirBundle(buildFhirBundle(p.payload)), p.name).toEqual(golden[i].parsed);
+    });
   });
 });
 

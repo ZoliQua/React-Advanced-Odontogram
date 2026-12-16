@@ -37,6 +37,7 @@ const ALLOWED_ROOTS = [
   "perio-classification-vectors.json",
   "dx-diagnoses.json",
   "anatomy.json",
+  "render.json",
   "conformance",
   "geometry",
   "terminology",
@@ -143,6 +144,7 @@ describe("spec bundle — a missing artifact stops the build", () => {
     writeFileSync(path.join(root, "spec/axes.json"), JSON.stringify({ specVersion: "1", payloadVersion: "1", localSystem: "u", axes: [] }));
     writeFileSync(path.join(root, "spec/geometry/index.json"), JSON.stringify({ geometryVersion: "1", templateCount: 0 }));
     writeFileSync(path.join(root, "spec/anatomy.json"), JSON.stringify({ specVersion: "1" }));
+    writeFileSync(path.join(root, "spec/render.json"), JSON.stringify({ specVersion: "1" }));
     writeFileSync(path.join(root, "fhir/package.json"), JSON.stringify({ fhirVersions: ["4.0.1"], canonical: "c" }));
     expect(() => collectBundleFiles(root)).toThrow(/payload\.schema\.json is missing/);
   });

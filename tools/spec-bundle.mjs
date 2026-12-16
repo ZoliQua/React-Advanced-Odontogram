@@ -45,7 +45,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 const CONFORMANCE = ["roundtrip-golden.json", "fhir-golden.json"];
 
 /** The `spec/` artifacts, in the order the bundle's README introduces them. */
-const SPEC_FILES = ["axes.json", "payload.schema.json", "perio-classification-vectors.json", "dx-diagnoses.json", "anatomy.json"];
+const SPEC_FILES = ["axes.json", "payload.schema.json", "perio-classification-vectors.json", "dx-diagnoses.json", "anatomy.json", "render.json"];
 
 function sha256(buffer) {
   return createHash("sha256").update(buffer).digest("hex");
@@ -72,6 +72,7 @@ export function collectBundleFiles(root = ROOT) {
   const axes = JSON.parse(readFileSync(path.join(root, "spec/axes.json"), "utf8"));
   const geometryIndex = JSON.parse(readFileSync(path.join(root, "spec/geometry/index.json"), "utf8"));
   const anatomy = JSON.parse(readFileSync(path.join(root, "spec/anatomy.json"), "utf8"));
+  const render = JSON.parse(readFileSync(path.join(root, "spec/render.json"), "utf8"));
   const fhirPkg = JSON.parse(readFileSync(path.join(root, "fhir/package.json"), "utf8"));
 
   const files = [];
@@ -108,6 +109,7 @@ export function collectBundleFiles(root = ROOT) {
       payloadVersion: axes.payloadVersion,
       geometryVersion: geometryIndex.geometryVersion,
       anatomyVersion: anatomy.specVersion,
+      renderVersion: render.specVersion,
       fhirVersion: fhirPkg.fhirVersions[0],
       fhirCanonical: fhirPkg.canonical,
       localSystem: axes.localSystem,
@@ -160,6 +162,7 @@ Built from \`${engine.package}\` ${engine.version}${engine.commit ? ` (commit \`
 | \`dx-diagnoses.json\` | The per-tooth diagnosis contract: the ICD-10/SNOMED catalog, the WHO caries refinement, and input/output vectors for the derivation — one per branch. |
 | \`geometry/\` | The ${counts.geometryTemplates} measured tooth templates flattened to polygon rings (${geometryFiles} files incl. \`index.json\`). Document shape \`${contract.geometryVersion}\`. |
 | \`anatomy.json\` | Which template draws each FDI tooth, and how it is oriented — the map \`geometry/\` deliberately does not carry. Document shape \`${contract.anatomyVersion}\`. |
+| \`render.json\` | Which parts of a drawing each finding shows: per-finding rules to compose, and complete vectors to check the composition against. Derived by running the engine's own renderer. Document shape \`${contract.renderVersion}\`. |
 | \`terminology/\` | The engine's FHIR R4 CodeSystem and ValueSets (${counts.terminology} files), canonical base \`${contract.fhirCanonical}\`. |
 | \`conformance/\` | Golden fixtures a second implementation can be held to, in both directions. |
 | \`MANIFEST.json\` | Every file above with its size and sha256. |

@@ -9,6 +9,44 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **New published artifact `spec/render.json`** (document shape 1.0.0; additive — no existing `spec/` file changes a byte, and
+  the release bundle goes from 86 to 87 files). It says WHICH PARTS OF A DRAWING A FINDING SHOWS: 403 rules for the lateral view
+  and 261 for the occlusal one, four context baselines each, and 26 complete vectors per view.
+
+  `spec/geometry/` publishes the drawings and `spec/anatomy.json` says where each goes. Neither says what a finding does to one,
+  and `axes.json` only half does: it carries an `svgLayer` for 21 of the 39 activations, and only for the ones whose activation is
+  a clean id. Every restoration, every filling, the broken-crown variants, the radix and crown-prep substrates, the pulp glyphs and
+  the per-surface recurrent-caries and defect markers are decided in `applyStateToSvgSingle`, with gates, compositions and
+  severity-scaled opacity. A consumer reading only `axes.json` draws about half a chart and has no way to know it.
+
+  Retyping that function in another language was not an option: the layer names follow conventions
+  (`filling-{material}-{surface}`, `{material}-crown`, `subcaries-{surface}`) that look obvious enough to reproduce and are stated
+  nowhere a consumer can read, and a convention guessed wrong draws a plausible chart that is quietly wrong.
+
+  So the document is DERIVED BY RUNNING THE RENDERER, the same way `spec/perio-classification-vectors.json` is derived by running
+  the derivation: each probe state is rendered onto a real measured template and the difference against a baseline is the rule.
+  Nothing in it is transcribed, so nothing in it can disagree with the renderer it came from.
+
+  It has two halves for the same reason the perio vectors do. `rules` are single-axis differences a consumer composes; `vectors`
+  are complete states with their complete expected output, which is the only thing that can say the composition is right — a rule
+  says what one finding does alone, and a chart is findings together. `src/__tests__/spec-render.test.ts` carries the reference
+  composition (`resolveVisible`, exported from `src/spec/renderSpec.ts`) and holds it to all 26 vectors in both views.
+
+  Three things the single-axis probes could not see, and each is published because a vector caught it:
+  a finding the engine GATES on another field draws nothing when probed bare (a marginal-leakage marker needs a crown), so each
+  probe is retried on a short list of published companion `seeds`; a finding that REPLACES another needs to be probed on top of
+  what it replaces (a filling on a carious surface turns primary caries into recurrent caries); and a finding that SUPPRESSES
+  another (an endodontic filling hides the pulp glyph a diagnosis switched on, a fixed restoration hides the implant attachment a
+  prosthesis drew) is derived by rendering the pair and diffing it against what the already-published rules compose to.
+
+  What it deliberately does NOT publish is the per-tooth gates (`ClinicalAxis.appliesWhen`), which are functions; `axes.json`
+  already records that a gate exists. A consumer applying a rule to a finding the engine would have gated away draws it anyway, and
+  that is the intended failure — the finding is in the document, and dropping it silently would be a chart that disagrees with its
+  own data.
+
+  Regenerate with `npm run spec:render`. Its freshness is asserted by `npm test` like every other `spec/` artifact, so the renderer
+  cannot change without the published copy changing with it.
+
 - **New published artifact `spec/anatomy.json`** (document shape 1.0.0; additive — no existing `spec/` file changes a byte, and
   the release bundle goes from 85 to 86 files). It says which `spec/geometry/` template draws each FDI tooth and how it is
   oriented: 32 permanent placements, 20 permanent occlusal, 20 deciduous and 8 deciduous occlusal.

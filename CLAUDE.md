@@ -121,6 +121,10 @@ Each tooth has:
 - `npm run spec:anatomy` — regenerate the published anatomy placement map (`spec/anatomy.json`). GENERATED from
   `src/anatomy/measured.ts` via `src/spec/anatomySpec.ts`; never hand-edit it. `src/__tests__/spec-anatomy.test.ts`
   fails on drift, and cross-checks it against `spec/geometry/index.json` in BOTH directions
+- `npm run spec:render` — regenerate the published render contract (`spec/render.json`). DERIVED by rendering
+  `src/assets/teeth-svgs/measured/` with the engine's own renderer (`__renderActiveLayers`), not read from a registry;
+  never hand-edit it. `src/__tests__/spec-render.test.ts` fails on drift, and holds the published rules to the published
+  vectors through the reference resolver `resolveVisible()`
 - `npm run spec:geometry` — regenerate the published tooth geometry (`spec/geometry/`, 41 files, 8.2 MiB). GENERATED from
   `src/assets/teeth-svgs/measured/` by `tools/toothgen/build_geometry.py`; never hand-edit it. `python3 tools/toothgen/build_geometry.py --check`
   fails without writing anything, which is what the release workflow runs
@@ -309,6 +313,33 @@ Each tooth has:
   is used by some placement. The pair is what makes it tight — dropping the
   `_occl` suffix yields names that all exist, and only the second direction
   catches it.
+- `spec/render.json` — which parts of a drawing each finding shows. `geometry/`
+  publishes the drawings, `anatomy.json` says where each goes, and this says what
+  a finding does to one. Derived by RUNNING `applyStateToSvgSingle` over probe
+  states, published by `npm run spec:render`.
+- It exists because `axes.json` only half answers the question: it carries an
+  `svgLayer` for 21 of the 39 activations, and only where the activation is a
+  clean id. Restorations, fillings, broken/radix/crownprep substrates, the pulp
+  glyphs and the per-surface recurrent-caries and defect markers are decided in
+  code, by convention (`filling-{material}-{surface}`, `{material}-crown`,
+  `subcaries-{surface}`) — conventions that look reproducible and are written
+  down nowhere, so a consumer guessing one draws a plausible chart that is wrong.
+- Two halves, like the perio vectors: `rules` are single-axis differences against
+  a named context baseline, which a consumer composes; `vectors` are complete
+  states with their complete expected output, which is what says the composition
+  is right. `resolveVisible()` (`src/spec/renderSpec.ts`) is the reference
+  composition and is held to every vector.
+- **A single-axis probe cannot see three things**, and all three are in the
+  document because a vector caught them: a GATED finding draws nothing probed
+  bare (hence the published `seeds` a probe is retried on); a finding that
+  REPLACES another must be probed on top of it (a filling on a carious surface);
+  and a finding that SUPPRESSES another (endo over a pulp diagnosis, a
+  restoration over an implant attachment) is derived by diffing the pair's render
+  against what the published rules compose to.
+- The per-tooth gates (`ClinicalAxis.appliesWhen`) are NOT published — they are
+  functions, and `axes.json` already records that a gate exists. A consumer
+  therefore draws a finding the engine would have hidden, which is the intended
+  failure: the finding is in the document.
 - `odontogram-spec-<version>.tar.gz` — `spec/`, the `fhir/` terminology package
   and two conformance goldens as one versioned release asset, with a
   `MANIFEST.json` digesting every file. Built by `tools/spec-bundle.mjs`

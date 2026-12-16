@@ -240,8 +240,8 @@
   },
   "views": {
     "front": {
-      "probeTemplate": "16",
-      "probeTooth": 16,
+      "probeTemplate": "14",
+      "probeTooth": 14,
       "contexts": [
         {
           "id": "present",
@@ -453,6 +453,24 @@
             },
             {
               "id": "tooth"
+            },
+            {
+              "id": "milktooth"
+            },
+            {
+              "id": "milktooth-base"
+            },
+            {
+              "id": "milktooth-beauty"
+            },
+            {
+              "id": "milktooth-beauty-1"
+            },
+            {
+              "id": "milktooth-beauty-2"
+            },
+            {
+              "id": "milktooth-healthy-pulp"
             },
             {
               "id": "endos"
@@ -1890,6 +1908,28 @@
           ]
         },
         {
+          "id": "pulpDx=reversible-pulpitis",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "reversible-pulpitis"
+          },
+          "probed": {
+            "pulpDx": "reversible-pulpitis"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-inflam-pulp"
+            },
+            {
+              "id": "tooth-inflam-pulp-base"
+            }
+          ],
+          "off": [
+            "milktooth-healthy-pulp"
+          ]
+        },
+        {
           "id": "pulpDx=irreversible-pulpitis",
           "context": "present",
           "axes": {
@@ -1941,6 +1981,52 @@
           ]
         },
         {
+          "id": "pulpDx=irreversible-pulpitis",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-inflam-pulp"
+            },
+            {
+              "id": "tooth-inflam-pulp-base"
+            },
+            {
+              "id": "pulp-inflam-path-81"
+            },
+            {
+              "id": "pulp-inflam-path-71"
+            },
+            {
+              "id": "pulp-inflam-path-61"
+            },
+            {
+              "id": "pulp-inflam-path-51"
+            },
+            {
+              "id": "pulp-inflam-path-41"
+            },
+            {
+              "id": "pulp-inflam-path-31"
+            },
+            {
+              "id": "pulp-inflam-path-21"
+            },
+            {
+              "id": "pulp-inflam-path-11"
+            }
+          ],
+          "off": [
+            "milktooth-healthy-pulp"
+          ]
+        },
+        {
           "id": "pulpDx=necrosis",
           "context": "present",
           "axes": {
@@ -1989,6 +2075,52 @@
             "tooth-healthy-pulp",
             "tooth-healthy-pulp-2",
             "tooth-healthy-pulp-1"
+          ]
+        },
+        {
+          "id": "pulpDx=necrosis",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis"
+          },
+          "probed": {
+            "pulpDx": "necrosis"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-inflam-pulp"
+            },
+            {
+              "id": "tooth-inflam-pulp-base"
+            },
+            {
+              "id": "pulp-inflam-path-81"
+            },
+            {
+              "id": "pulp-inflam-path-71"
+            },
+            {
+              "id": "pulp-inflam-path-61"
+            },
+            {
+              "id": "pulp-inflam-path-51"
+            },
+            {
+              "id": "pulp-inflam-path-41"
+            },
+            {
+              "id": "pulp-inflam-path-31"
+            },
+            {
+              "id": "pulp-inflam-path-21"
+            },
+            {
+              "id": "pulp-inflam-path-11"
+            }
+          ],
+          "off": [
+            "milktooth-healthy-pulp"
           ]
         },
         {
@@ -3228,7 +3360,14 @@
               "id": "tooth-under-gum"
             }
           ],
-          "off": []
+          "off": [
+            "milktooth",
+            "milktooth-base",
+            "milktooth-beauty",
+            "milktooth-beauty-1",
+            "milktooth-beauty-2",
+            "milktooth-healthy-pulp"
+          ]
         },
         {
           "id": "toothSelection=tooth-under-gum",
@@ -3308,7 +3447,14 @@
               "id": "no-tooth-after-extraction"
             }
           ],
-          "off": []
+          "off": [
+            "milktooth",
+            "milktooth-base",
+            "milktooth-beauty",
+            "milktooth-beauty-1",
+            "milktooth-beauty-2",
+            "milktooth-healthy-pulp"
+          ]
         },
         {
           "id": "toothSelection=no-tooth-after-extraction",
@@ -9312,6 +9458,28 @@
           ]
         },
         {
+          "id": "pulpDx=reversible-pulpitis+endo=endo-medical-filling",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-medical-filling"
+          },
+          "probed": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-medical-filling"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base"
+          ]
+        },
+        {
           "id": "pulpDx=reversible-pulpitis+endo=endo-filling",
           "context": "present",
           "axes": {
@@ -9338,6 +9506,28 @@
             "tooth-inflam-pulp",
             "tooth-inflam-pulp-base-2",
             "tooth-inflam-pulp-base-1"
+          ]
+        },
+        {
+          "id": "pulpDx=reversible-pulpitis+endo=endo-filling",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-filling"
+          },
+          "probed": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-filling"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base"
           ]
         },
         {
@@ -9370,6 +9560,28 @@
           ]
         },
         {
+          "id": "pulpDx=reversible-pulpitis+endo=endo-filling-incomplete",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-filling-incomplete"
+          },
+          "probed": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-filling-incomplete"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base"
+          ]
+        },
+        {
           "id": "pulpDx=reversible-pulpitis+endo=endo-glass-pin",
           "context": "present",
           "axes": {
@@ -9399,6 +9611,28 @@
           ]
         },
         {
+          "id": "pulpDx=reversible-pulpitis+endo=endo-glass-pin",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-glass-pin"
+          },
+          "probed": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-glass-pin"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base"
+          ]
+        },
+        {
           "id": "pulpDx=reversible-pulpitis+endo=endo-metal-pin",
           "context": "present",
           "axes": {
@@ -9425,6 +9659,28 @@
             "tooth-inflam-pulp",
             "tooth-inflam-pulp-base-2",
             "tooth-inflam-pulp-base-1"
+          ]
+        },
+        {
+          "id": "pulpDx=reversible-pulpitis+endo=endo-metal-pin",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-metal-pin"
+          },
+          "probed": {
+            "pulpDx": "reversible-pulpitis",
+            "endo": "endo-metal-pin"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base"
           ]
         },
         {
@@ -9465,6 +9721,36 @@
           ]
         },
         {
+          "id": "pulpDx=irreversible-pulpitis+endo=endo-medical-filling",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-medical-filling"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-medical-filling"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=irreversible-pulpitis+endo=endo-filling",
           "context": "present",
           "axes": {
@@ -9499,6 +9785,36 @@
             "pulp-inflam-path-3",
             "pulp-inflam-path-2",
             "pulp-inflam-path-1"
+          ]
+        },
+        {
+          "id": "pulpDx=irreversible-pulpitis+endo=endo-filling",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-filling"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-filling"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
           ]
         },
         {
@@ -9539,6 +9855,36 @@
           ]
         },
         {
+          "id": "pulpDx=irreversible-pulpitis+endo=endo-filling-incomplete",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-filling-incomplete"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-filling-incomplete"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=irreversible-pulpitis+endo=endo-glass-pin",
           "context": "present",
           "axes": {
@@ -9573,6 +9919,36 @@
             "pulp-inflam-path-3",
             "pulp-inflam-path-2",
             "pulp-inflam-path-1"
+          ]
+        },
+        {
+          "id": "pulpDx=irreversible-pulpitis+endo=endo-glass-pin",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-glass-pin"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-glass-pin"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
           ]
         },
         {
@@ -9613,6 +9989,36 @@
           ]
         },
         {
+          "id": "pulpDx=irreversible-pulpitis+endo=endo-metal-pin",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-metal-pin"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis",
+            "endo": "endo-metal-pin"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=necrosis+endo=endo-medical-filling",
           "context": "present",
           "axes": {
@@ -9647,6 +10053,36 @@
             "pulp-inflam-path-3",
             "pulp-inflam-path-2",
             "pulp-inflam-path-1"
+          ]
+        },
+        {
+          "id": "pulpDx=necrosis+endo=endo-medical-filling",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis",
+            "endo": "endo-medical-filling"
+          },
+          "probed": {
+            "pulpDx": "necrosis",
+            "endo": "endo-medical-filling"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
           ]
         },
         {
@@ -9687,6 +10123,36 @@
           ]
         },
         {
+          "id": "pulpDx=necrosis+endo=endo-filling",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis",
+            "endo": "endo-filling"
+          },
+          "probed": {
+            "pulpDx": "necrosis",
+            "endo": "endo-filling"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=necrosis+endo=endo-filling-incomplete",
           "context": "present",
           "axes": {
@@ -9721,6 +10187,36 @@
             "pulp-inflam-path-3",
             "pulp-inflam-path-2",
             "pulp-inflam-path-1"
+          ]
+        },
+        {
+          "id": "pulpDx=necrosis+endo=endo-filling-incomplete",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis",
+            "endo": "endo-filling-incomplete"
+          },
+          "probed": {
+            "pulpDx": "necrosis",
+            "endo": "endo-filling-incomplete"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
           ]
         },
         {
@@ -9761,6 +10257,36 @@
           ]
         },
         {
+          "id": "pulpDx=necrosis+endo=endo-glass-pin",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis",
+            "endo": "endo-glass-pin"
+          },
+          "probed": {
+            "pulpDx": "necrosis",
+            "endo": "endo-glass-pin"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=necrosis+endo=endo-metal-pin",
           "context": "present",
           "axes": {
@@ -9798,6 +10324,36 @@
           ]
         },
         {
+          "id": "pulpDx=necrosis+endo=endo-metal-pin",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis",
+            "endo": "endo-metal-pin"
+          },
+          "probed": {
+            "pulpDx": "necrosis",
+            "endo": "endo-metal-pin"
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "milktooth-healthy-pulp"
+            }
+          ],
+          "off": [
+            "milktooth-inflam-pulp",
+            "tooth-inflam-pulp-base",
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=irreversible-pulpitis+pulpLatin=hyperaemia-pulpae",
           "context": "present",
           "axes": {
@@ -9822,6 +10378,30 @@
           ]
         },
         {
+          "id": "pulpDx=irreversible-pulpitis+pulpLatin=hyperaemia-pulpae",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "irreversible-pulpitis",
+            "pulpLatin": "hyperaemia-pulpae"
+          },
+          "probed": {
+            "pulpDx": "irreversible-pulpitis",
+            "pulpLatin": "hyperaemia-pulpae"
+          },
+          "seed": {},
+          "on": [],
+          "off": [
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
+          ]
+        },
+        {
           "id": "pulpDx=necrosis+pulpLatin=hyperaemia-pulpae",
           "context": "present",
           "axes": {
@@ -9843,6 +10423,30 @@
             "pulp-inflam-path-3",
             "pulp-inflam-path-2",
             "pulp-inflam-path-1"
+          ]
+        },
+        {
+          "id": "pulpDx=necrosis+pulpLatin=hyperaemia-pulpae",
+          "context": "milktooth",
+          "axes": {
+            "pulpDx": "necrosis",
+            "pulpLatin": "hyperaemia-pulpae"
+          },
+          "probed": {
+            "pulpDx": "necrosis",
+            "pulpLatin": "hyperaemia-pulpae"
+          },
+          "seed": {},
+          "on": [],
+          "off": [
+            "pulp-inflam-path-81",
+            "pulp-inflam-path-71",
+            "pulp-inflam-path-61",
+            "pulp-inflam-path-51",
+            "pulp-inflam-path-41",
+            "pulp-inflam-path-31",
+            "pulp-inflam-path-21",
+            "pulp-inflam-path-11"
           ]
         },
         {
@@ -11889,6 +12493,24 @@
               "id": "tooth"
             },
             {
+              "id": "milktooth"
+            },
+            {
+              "id": "milktooth-base"
+            },
+            {
+              "id": "milktooth-beauty"
+            },
+            {
+              "id": "milktooth-beauty-1"
+            },
+            {
+              "id": "milktooth-beauty-2"
+            },
+            {
+              "id": "milktooth-healthy-pulp"
+            },
+            {
               "id": "endos"
             },
             {
@@ -11975,6 +12597,51 @@
             },
             {
               "id": "tooth"
+            },
+            {
+              "id": "milktooth"
+            },
+            {
+              "id": "milktooth-base"
+            },
+            {
+              "id": "milktooth-beauty"
+            },
+            {
+              "id": "milktooth-beauty-1"
+            },
+            {
+              "id": "milktooth-beauty-2"
+            },
+            {
+              "id": "milktooth-inflam-pulp"
+            },
+            {
+              "id": "tooth-inflam-pulp-base"
+            },
+            {
+              "id": "pulp-inflam-path-81"
+            },
+            {
+              "id": "pulp-inflam-path-71"
+            },
+            {
+              "id": "pulp-inflam-path-61"
+            },
+            {
+              "id": "pulp-inflam-path-51"
+            },
+            {
+              "id": "pulp-inflam-path-41"
+            },
+            {
+              "id": "pulp-inflam-path-31"
+            },
+            {
+              "id": "pulp-inflam-path-21"
+            },
+            {
+              "id": "pulp-inflam-path-11"
             },
             {
               "id": "endos"
@@ -13075,8 +13742,8 @@
       ]
     },
     "occlusal": {
-      "probeTemplate": "16_occl",
-      "probeTooth": 16,
+      "probeTemplate": "14_occl",
+      "probeTooth": 14,
       "contexts": [
         {
           "id": "present",
@@ -13124,10 +13791,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -13146,6 +13813,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -13195,10 +13865,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -13217,6 +13887,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -13269,13 +13942,25 @@
               "id": "tooth"
             },
             {
+              "id": "milktooth"
+            },
+            {
+              "id": "milktooth-base"
+            },
+            {
+              "id": "background-cusp1"
+            },
+            {
+              "id": "fissure1"
+            },
+            {
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -13294,6 +13979,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -13343,10 +14031,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -13365,6 +14053,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -13832,7 +14523,7 @@
         },
         {
           "id": "contactMesial=true",
-          "context": "any",
+          "context": "present",
           "axes": {
             "contactMesial": true
           },
@@ -13840,12 +14531,33 @@
             "contactMesial": true
           },
           "seed": {},
-          "on": [],
+          "on": [
+            {
+              "id": "mesial-no-contact-point"
+            }
+          ],
+          "off": []
+        },
+        {
+          "id": "contactMesial=true",
+          "context": "milktooth",
+          "axes": {
+            "contactMesial": true
+          },
+          "probed": {
+            "contactMesial": true
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "mesial-no-contact-point"
+            }
+          ],
           "off": []
         },
         {
           "id": "contactDistal=true",
-          "context": "any",
+          "context": "present",
           "axes": {
             "contactDistal": true
           },
@@ -13853,7 +14565,28 @@
             "contactDistal": true
           },
           "seed": {},
-          "on": [],
+          "on": [
+            {
+              "id": "distal-no-contact-point"
+            }
+          ],
+          "off": []
+        },
+        {
+          "id": "contactDistal=true",
+          "context": "milktooth",
+          "axes": {
+            "contactDistal": true
+          },
+          "probed": {
+            "contactDistal": true
+          },
+          "seed": {},
+          "on": [
+            {
+              "id": "distal-no-contact-point"
+            }
+          ],
           "off": []
         },
         {
@@ -14905,6 +15638,24 @@
           ]
         },
         {
+          "id": "toothSelection=tooth-under-gum",
+          "context": "milktooth",
+          "axes": {
+            "toothSelection": "tooth-under-gum"
+          },
+          "probed": {
+            "toothSelection": "tooth-under-gum"
+          },
+          "seed": {},
+          "on": [],
+          "off": [
+            "milktooth",
+            "milktooth-base",
+            "background-cusp1",
+            "fissure1"
+          ]
+        },
+        {
           "id": "toothSelection=no-tooth-after-extraction",
           "context": "present",
           "axes": {
@@ -14936,6 +15687,24 @@
           "off": [
             "implant",
             "implant-base"
+          ]
+        },
+        {
+          "id": "toothSelection=no-tooth-after-extraction",
+          "context": "milktooth",
+          "axes": {
+            "toothSelection": "no-tooth-after-extraction"
+          },
+          "probed": {
+            "toothSelection": "no-tooth-after-extraction"
+          },
+          "seed": {},
+          "on": [],
+          "off": [
+            "milktooth",
+            "milktooth-base",
+            "background-cusp1",
+            "fissure1"
           ]
         },
         {
@@ -19328,10 +20097,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19350,6 +20119,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19409,10 +20181,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19431,6 +20203,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19498,10 +20273,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19520,6 +20295,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19580,10 +20358,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19602,6 +20380,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19667,6 +20448,9 @@
               "id": "surfaces"
             },
             {
+              "id": "subcaries"
+            },
+            {
               "id": "caries"
             },
             {
@@ -19681,9 +20465,6 @@
             },
             {
               "id": "mesial-patch1"
-            },
-            {
-              "id": "subcaries"
             },
             {
               "id": "fillings"
@@ -19702,6 +20483,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19759,10 +20543,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19781,6 +20565,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19835,10 +20622,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19857,6 +20644,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19916,10 +20706,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -19938,6 +20728,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -19996,10 +20789,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20018,6 +20811,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20076,10 +20872,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20098,6 +20894,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20169,14 +20968,14 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
-            },
-            {
               "id": "subcaries"
             },
             {
               "id": "subcaries-occlusal",
               "opacity": "0.86"
+            },
+            {
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20201,6 +21000,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20267,10 +21069,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20295,6 +21097,9 @@
             },
             {
               "id": "defect-distal"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20342,10 +21147,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20364,6 +21169,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20419,10 +21227,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20441,6 +21249,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20502,7 +21313,22 @@
               "id": "tooth"
             },
             {
+              "id": "milktooth"
+            },
+            {
+              "id": "milktooth-base"
+            },
+            {
+              "id": "background-cusp1"
+            },
+            {
+              "id": "fissure1"
+            },
+            {
               "id": "surfaces"
+            },
+            {
+              "id": "subcaries"
             },
             {
               "id": "caries"
@@ -20521,9 +21347,6 @@
               "id": "occlusal-patch1"
             },
             {
-              "id": "subcaries"
-            },
-            {
               "id": "fillings"
             },
             {
@@ -20540,6 +21363,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20584,13 +21410,25 @@
               "id": "tooth"
             },
             {
+              "id": "milktooth"
+            },
+            {
+              "id": "milktooth-base"
+            },
+            {
+              "id": "background-cusp1"
+            },
+            {
+              "id": "fissure1"
+            },
+            {
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20609,6 +21447,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20659,10 +21500,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20681,6 +21522,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20728,10 +21572,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20750,6 +21594,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20799,10 +21646,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20821,6 +21668,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20884,10 +21734,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20906,6 +21756,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -20966,10 +21819,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -20988,6 +21841,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -21049,10 +21905,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -21071,6 +21927,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -21142,10 +22001,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -21164,6 +22023,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -21227,10 +22089,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -21249,6 +22111,15 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
+            },
+            {
+              "id": "mesial-no-contact-point"
+            },
+            {
+              "id": "distal-no-contact-point"
             },
             {
               "id": "fissure-sealing"
@@ -21311,10 +22182,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -21333,6 +22204,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"
@@ -21392,10 +22266,10 @@
               "id": "surfaces"
             },
             {
-              "id": "caries"
+              "id": "subcaries"
             },
             {
-              "id": "subcaries"
+              "id": "caries"
             },
             {
               "id": "fillings"
@@ -21414,6 +22288,9 @@
             },
             {
               "id": "defect"
+            },
+            {
+              "id": "contact-point"
             },
             {
               "id": "restorations"

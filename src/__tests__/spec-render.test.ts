@@ -34,7 +34,7 @@ const testFileUrl = import.meta.url;
 const templateText = (name: string) =>
   readFileSync(fileURLToPath(new URL(`../assets/teeth-svgs/measured/${name}.svg`, testFileUrl)), "utf8");
 
-const TEMPLATES: Record<ToothViewId, string> = { front: "16", occlusal: "16_occl" };
+const TEMPLATES: Record<ToothViewId, string> = { front: "14", occlusal: "14_occl" };
 
 /** Drop the empty strings `collectActiveLayers` returns for an unstyled element. */
 const toLayer = (l: { id: string; opacity: string; cls: string }): RenderLayer => ({
@@ -57,7 +57,7 @@ const probe = (view: ToothViewId, state: ProbeState): RenderLayer[] => {
   const key = `${view}\u0000${JSON.stringify(state)}`;
   let hit = rendered.get(key);
   if (!hit) {
-    hit = __renderActiveLayersOnNode(nodes[view], 16, state as Record<string, unknown>).map(toLayer);
+    hit = __renderActiveLayersOnNode(nodes[view], 14, state as Record<string, unknown>).map(toLayer);
     rendered.set(key, hit);
   }
   return hit;
@@ -88,6 +88,33 @@ describe("published render spec — spec/render.json stays in step", () => {
     expect(drawn.has(spec.views.front.probeTemplate)).toBe(true);
     expect(drawn.has(spec.views.occlusal.probeTemplate)).toBe(true);
   });
+
+  it("probes a template that carries every switchable element of its view", () => {
+    // The rules are derived from ONE template per view. A switchable element
+    // some other template has and the probe template does not would have no
+    // rule at all — it would be clearable, never clearable back on, and a
+    // consumer would simply never draw it. Molar template 16 fails this: it
+    // carries no milk-tooth artwork, because a molar has no deciduous
+    // predecessor.
+    const switchable = new Set(spec.clearLayers);
+    const index = JSON.parse(readFileSync(GEOMETRY_INDEX, "utf8")) as { templates: { template: string }[] };
+    const idsOf = (template: string) => {
+      const doc = JSON.parse(
+        readFileSync(path.resolve(__dirname, `../../spec/geometry/${template}.json`), "utf8"),
+      ) as { layers: { id?: string }[]; shapes: { id?: string }[] };
+      return [...doc.layers, ...doc.shapes].map((e) => e.id).filter((id): id is string => !!id);
+    };
+    for (const viewId of ["front", "occlusal"] as ToothViewId[]) {
+      const probeIds = new Set(idsOf(spec.views[viewId].probeTemplate));
+      const siblings = index.templates
+        .map((t) => t.template)
+        .filter((t) => (viewId === "occlusal" ? t.endsWith("_occl") : !t.endsWith("_occl")));
+      for (const template of siblings) {
+        const missing = idsOf(template).filter((id) => switchable.has(id) && !probeIds.has(id));
+        expect(missing, `${viewId}: ${template} has switchable ids ${spec.views[viewId].probeTemplate} lacks`).toEqual([]);
+      }
+    }
+  });
 });
 
 describe("published render spec — the derivation itself", () => {
@@ -107,7 +134,7 @@ describe("published render spec — the derivation itself", () => {
       { toothSelection: "milktooth", pulpDx: "necrosis" },
     ];
     for (const state of sharp) {
-      const fresh = __renderActiveLayers(text, 16, state as Record<string, unknown>).map(toLayer);
+      const fresh = __renderActiveLayers(text, 14, state as Record<string, unknown>).map(toLayer);
       expect(probe("front", state), `reused node diverged on ${JSON.stringify(state)}`).toEqual(fresh);
     }
   });

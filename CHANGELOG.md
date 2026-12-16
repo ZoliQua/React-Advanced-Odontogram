@@ -44,6 +44,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   that is the intended failure — the finding is in the document, and dropping it silently would be a chart that disagrees with its
   own data.
 
+  The rules are derived from ONE template per view, and which one is load-bearing: a molar has no deciduous predecessor, so a molar
+  template carries no milk-tooth artwork at all and probing on one publishes, for every milk tooth in every chart, a baseline that
+  draws nothing. The upper first premolar (`14`/`14_occl`) carries the milk-tooth layers, the fissure sealant and the occlusal
+  aspect's onlay and lingual artwork, and its switchable ids are a superset of every other template's in its view — which the test
+  asserts per template and per id rather than trusting.
+
   Regenerate with `npm run spec:render`. Its freshness is asserted by `npm test` like every other `spec/` artifact, so the renderer
   cannot change without the published copy changing with it.
 

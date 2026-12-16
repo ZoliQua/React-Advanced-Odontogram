@@ -653,8 +653,16 @@ export function buildRenderSpec(probe: RenderProbe): RenderSpec {
       byValue: { ...DISCOLORATION_TINT },
     },
     views: {
-      front: buildView("front", "16", 16, probe),
-      occlusal: buildView("occlusal", "16_occl", 16, probe),
+      // Probed on the upper first PREMOLAR, not a molar. A molar has no
+      // deciduous predecessor, so its template carries no milk-tooth artwork at
+      // all and the milk-tooth context would come out empty -- publishing, for
+      // every milk tooth in every chart, a baseline that draws nothing.
+      // Template 14 carries the milk-tooth layers, the fissure sealant and the
+      // occlusal aspect's onlay and lingual artwork, and its switchable ids are
+      // a superset of every other template's in its view. The test asserts that
+      // superset rather than trusting it.
+      front: buildView("front", "14", 14, probe),
+      occlusal: buildView("occlusal", "14_occl", 14, probe),
     },
   };
 }

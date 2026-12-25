@@ -63,7 +63,7 @@ import {
 
 > **SSR:** the component is client-only (reads the DOM on mount). In Next.js render it in a Client Component (`"use client"`) or via a client-only dynamic import.
 > **Assets are self-contained** — tooth/icon SVGs are inlined into the bundle; there is no runtime asset fetch to configure.
-> **One instance per page** in this release (engine state is a module-level singleton).
+> **Multiple chart instances:** pass an optional `instanceId` to `OdontogramProvider` to keep separate clinical state. One full interactive control panel per page is still the intended layout, because the control ids remain document-global.
 
 ## 🦷 Periodontal charting
 
@@ -74,6 +74,8 @@ Per-site probing depth, gingival margin, bleeding on probing (+ suppuration) at 
 ## ✨ Highlights
 
 - 🦷 Permanent / primary / implant / missing teeth; substrate, restorations (crown/inlay/onlay/veneer/bridge × materials), removable & implant prosthetics
+- 🍼 **Primary dentition view.** `setDentitionView()` maps primary FDI 51–85 onto the engine's existing preset slots, seeds unhidden slots with the deciduous selection, and hides slots outside the selected dentition or visible subset without marking them missing.
+- 🔀 **Isolated chart instances.** `OdontogramProvider` and the imperative API accept an optional `instanceId`, so two mounted charts keep separate clinical state; omitted ids still target the default instance.
 - 📐 **Two anatomy profiles.** The schematic `classic` set, or `measured` — one literature-measured template per clinically distinct position, permanent and deciduous, generated from a millimetre specification. In `measured` the crown and root carry a **dentin core**, so enamel and dentin can be coloured apart.
 - 🎨 **Themable tooth artwork.** Every colour in the drawings is a CSS custom property with the shipped colour as its fallback, set through `themeConfig.tooth` / `themeConfig.tokens`; a dark palette ships with it, and an export resolves the tokens before the file leaves the page. The contour's **width** is settable too, across every state a tooth can be charted in and in the occlusal view as well, so it never snaps back on a root remnant, a fracture or the occlusal row (`themeConfig.tooth.outlineWidth`). The implant fixture is the deliberate exception: its ~58 shading greys are never themable one at a time, only together — shifted by one filter token (`--odon-implant-tint`) or replaced by one flat colour (`--odon-implant-fill`), each falling back to the grey it is drawn in.
 - 🖌️ **Host-supplied tooth drawings**. `setToothTemplateOverrides()` and the `toothTemplates` prop let a host replace the factory SVG per anatomy profile, without forking. A template is vetted before it can be drawn — rejected outright rather than quietly sanitized — and a refused one is reported while the factory drawing stays in place.

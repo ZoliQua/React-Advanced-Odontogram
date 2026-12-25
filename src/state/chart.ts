@@ -71,3 +71,37 @@ export function cloneChart(src: Map<Any, Any>, dst: Map<Any, Any>): void {
   dst.clear();
   for(const [n, s] of src) dst.set(n, hydrateState(serializeState(s), false));
 }
+
+/** Snapshot of the clinical chart state only; session settings stay shared. */
+export type ChartRuntimeState = {
+  status: Map<Any, Any>;
+  plan: Map<Any, Any>;
+  chartMode: ChartMode;
+  planInitialized: boolean;
+};
+
+export function createDefaultChartRuntime(): ChartRuntimeState {
+  return {
+    status: new Map(),
+    plan: new Map(),
+    chartMode: "status",
+    planInitialized: false,
+  };
+}
+
+export function captureChartRuntime(): ChartRuntimeState {
+  return {
+    status: charts.status,
+    plan: charts.plan,
+    chartMode,
+    planInitialized,
+  };
+}
+
+export function applyChartRuntime(state: ChartRuntimeState): void {
+  charts.status = state.status;
+  charts.plan = state.plan;
+  chartMode = state.chartMode;
+  planInitialized = state.planInitialized;
+  toothState = charts[chartMode];
+}

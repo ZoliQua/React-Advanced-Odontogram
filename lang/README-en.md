@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` takes the same props as `OdontogramShell`. A `useOdontogramUi()` hook (and the `OdontogramUiContextValue` type) is available for building your own surfaces. Current constraint: use one provider per page. Surfaces can be mounted and unmounted on demand — they rebind automatically on remount. `OdontogramShell` itself is unchanged — it is exactly this composition in the default arrangement.
+`OdontogramProvider` takes the same props as `OdontogramShell`. A `useOdontogramUi()` hook (and the `OdontogramUiContextValue` type) is available for building your own surfaces. `OdontogramProvider` accepts an optional `instanceId` (default `"default"`) so several mounted charts keep separate clinical state; the imperative `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView` and `applyDentitionVisibility` accept the matching id. One full interactive control panel per page is still the intended layout, because the control ids remain document-global. Surfaces can be mounted and unmounted on demand — they rebind automatically on remount. `OdontogramShell` itself is unchanged — it is exactly this composition in the default arrangement.
 
 For even finer composition, the individual control cards are exported as well — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard`, and `ToothDetailsCard` — each a self-contained declarative component that reads and writes the shared session through the engine API (a `useEngineState()` hook is exported for building your own). Mount only the cards a given layout needs, in any arrangement, under one `OdontogramProvider`. The perio-context sidebar and the case-diagnoses dialog are exported as well — `PerioSidebar` and `CaseDiagnosesModal` — so a layout that replaces the shell can still render both.
 
@@ -650,6 +650,8 @@ npm run docs           # Generate TypeDoc docs in docs/
 |---|---|
 | `initOdontogram()` | Initialize the engine and render all teeth |
 | `destroyOdontogram()` | Clean up the engine and remove event listeners |
+| `setDentitionView(view, instanceId?)` | Select the dentition view: `permanent`, or `primary` with an optional `visibleTeeth` subset. `primary` maps primary FDI 51–85 to the 11–45 preset slots, seeds unhidden slots with the deciduous selection, and hides non-visible slots without marking them missing; charted selections are never overwritten |
+| `applyDentitionVisibility(instanceId?)` | Re-apply the current dentition view's visibility to the rendered grid (hidden slots receive `data-odontogram-hidden`) |
 | `setNumberingSystem(system)` | Switch between FDI, Universal, Palmer |
 | `clearSelection()` | Deselect all teeth |
 | `getSelectedTeeth()` | Currently selected teeth (FDI numbers), in selection order |

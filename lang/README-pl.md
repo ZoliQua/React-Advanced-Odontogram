@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` przyjmuje te same propsy co `OdontogramShell`. Dostępny jest hook `useOdontogramUi()` (oraz typ `OdontogramUiContextValue`) do budowania własnych powierzchni. Aktualne ograniczenie: używaj jednego dostawcy na stronę. Powierzchnie można montować i odmontowywać na żądanie — po ponownym zamontowaniu automatycznie się ponownie wiążą. Sam `OdontogramShell` jest niezmieniony — to dokładnie ta kompozycja w domyślnym układzie.
+`OdontogramProvider` przyjmuje te same propsy co `OdontogramShell`. Dostępny jest hook `useOdontogramUi()` (oraz typ `OdontogramUiContextValue`) do budowania własnych powierzchni. `OdontogramProvider` przyjmuje opcjonalny `instanceId` (domyślnie `"default"`), dzięki czemu kilka zamontowanych wykresów zachowuje osobny stan kliniczny; imperatywne funkcje `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView` i `applyDentitionVisibility` przyjmują pasujący identyfikator. Pełny interaktywny panel sterowania na stronę pozostaje docelowym układem, ponieważ identyfikatory kontrolek pozostają globalne dla dokumentu. Powierzchnie można montować i odmontowywać na żądanie — po ponownym zamontowaniu automatycznie się ponownie wiążą. Sam `OdontogramShell` jest niezmieniony — to dokładnie ta kompozycja w domyślnym układzie.
 
 Aby uzyskać jeszcze bardziej precyzyjną kompozycję, eksportowane są również poszczególne karty sterujące — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard` i `ToothDetailsCard` — każda samodzielny, deklaratywny komponent, który odczytuje i zapisuje współdzieloną sesję za pośrednictwem API silnika (eksportowany jest hook `useEngineState()` do budowania własnych). Montuj tylko te karty, których potrzebuje dany układ, w dowolnej konfiguracji, pod jednym `OdontogramProvider`. Eksportowane są także boczny panel kontekstu periodontologicznego i okno dialogowe diagnoz przypadku — `PerioSidebar` i `CaseDiagnosesModal` — dzięki czemu układ zastępujący powłokę nadal może wyrenderować oba.
 
@@ -650,6 +650,8 @@ npm run docs           # Generuj dokumentację TypeDoc w docs/
 |---|---|
 | `initOdontogram()` | Zainicjuj silnik i wyrenderuj wszystkie zęby |
 | `destroyOdontogram()` | Wyczyść silnik i usuń nasłuchiwacze zdarzeń |
+| `setDentitionView(view, instanceId?)` | Wybiera widok uzębienia: `permanent` lub `primary` z opcjonalnym podzbiorem `visibleTeeth`. `primary` mapuje mleczne FDI 51–85 na istniejące sloty presetu 11–45, wypełnia widoczne sloty wyborem mlecznym i ukrywa niewidoczne sloty bez oznaczania ich jako brakujących; już ustawione wybory nigdy nie są nadpisywane |
+| `applyDentitionVisibility(instanceId?)` | Ponownie stosuje widoczność bieżącego widoku uzębienia do wyrenderowanej siatki (ukryte sloty otrzymują `data-odontogram-hidden`) |
 | `setNumberingSystem(system)` | Przełącz między FDI, Universal, Palmer |
 | `clearSelection()` | Odznacz wszystkie zęby |
 | `getSelectedTeeth()` | Aktualnie zaznaczone zęby (numery FDI), w kolejności zaznaczania |

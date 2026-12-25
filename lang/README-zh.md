@@ -178,7 +178,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` 接受与 `OdontogramShell` 相同的 props。还提供了 `useOdontogramUi()` hook（以及 `OdontogramUiContextValue` 类型），用于构建你自己的界面区域。当前限制：每个页面只使用一个 provider。界面区域可以按需挂载和卸载——重新挂载时会自动重新绑定。`OdontogramShell` 本身没有变化——它正是这种组合在默认排布下的形态。
+`OdontogramProvider` 接受与 `OdontogramShell` 相同的 props。还提供了 `useOdontogramUi()` hook（以及 `OdontogramUiContextValue` 类型），用于构建你自己的界面区域。`OdontogramProvider` 接受可选的 `instanceId`（默认为 `"default"`），让多个已挂载的图表各自保留独立的临床状态；命令式函数 `initOdontogram`、`destroyOdontogram`、`getStatusChart`、`importStatus`、`setDentitionView` 和 `applyDentitionVisibility` 接受对应的 id。每个页面仍建议只放一个完整的交互式控制面板，因为控件的 id 仍为文档全局。界面区域可以按需挂载和卸载——重新挂载时会自动重新绑定。`OdontogramShell` 本身没有变化——它正是这种组合在默认排布下的形态。
 
 为了实现更精细的组合，各个控制卡片也已导出——`OrthodonticsCard`、`StatusesCard`、`CariesCard`、`FillingsCard`、`RootPeriodontiumCard`、`DiagnosesCard` 和 `ToothDetailsCard`——每一个都是自包含的声明式组件，通过引擎 API 读取和写入共享会话（还导出了 `useEngineState()` hook 供你构建自己的卡片）。只需在单个 `OdontogramProvider` 下按任意排布挂载某个布局所需的卡片即可。 牙周上下文侧栏与病例诊断对话框同样已导出——`PerioSidebar` 和 `CaseDiagnosesModal`——因此替换外壳的布局仍可渲染这两者。
 
@@ -652,6 +652,8 @@ npm run docs           # 在 docs/ 目录生成 TypeDoc 文档
 |---|---|
 | `initOdontogram()` | 初始化引擎并渲染所有牙齿 |
 | `destroyOdontogram()` | 清理引擎并移除事件监听器 |
+| `setDentitionView(view, instanceId?)` | 选择牙列视图：`permanent`，或带可选 `visibleTeeth` 子集的 `primary`。`primary` 将乳牙 FDI 51–85 映射到现有预设槽位 11–45，为可见槽位填入乳牙选择，并隐藏不可见槽位而不将其标记为缺失；已记录的牙位选择不会被覆盖 |
+| `applyDentitionVisibility(instanceId?)` | 将当前牙列视图的可见性重新应用到已渲染的网格（隐藏槽位会带有 `data-odontogram-hidden`） |
 | `setNumberingSystem(system)` | 在 FDI、通用编号法、Palmer 之间切换 |
 | `clearSelection()` | 取消选择所有牙齿 |
 | `getSelectedTeeth()` | 当前选中的牙齿（FDI 编号），按选择顺序 |

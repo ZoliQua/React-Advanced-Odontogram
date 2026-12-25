@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` acepta las mismas props que `OdontogramShell`. Hay disponible un hook `useOdontogramUi()` (y el tipo `OdontogramUiContextValue`) para crear sus propias superficies. Restricción actual: use un proveedor por página. Las superficies se pueden montar y desmontar bajo demanda: se revinculan automáticamente al volver a montarse. `OdontogramShell` en sí no ha cambiado: es exactamente esta composición en la disposición predeterminada.
+`OdontogramProvider` acepta las mismas props que `OdontogramShell`. Hay disponible un hook `useOdontogramUi()` (y el tipo `OdontogramUiContextValue`) para crear sus propias superficies. `OdontogramProvider` acepta un `instanceId` opcional (por defecto `"default"`) para que varios gráficos montados mantengan un estado clínico separado; las funciones imperativas `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView` y `applyDentitionVisibility` aceptan el id correspondiente. Un panel de control interactivo completo por página sigue siendo el diseño previsto, porque los ids de los controles siguen siendo globales al documento. Las superficies se pueden montar y desmontar bajo demanda: se revinculan automáticamente al volver a montarse. `OdontogramShell` en sí no ha cambiado: es exactamente esta composición en la disposición predeterminada.
 
 Para una composición aún más fina, las tarjetas de control individuales también se exportan — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard` y `ToothDetailsCard` —, cada una un componente declarativo autónomo que lee y escribe la sesión compartida a través de la API del motor (se exporta un hook `useEngineState()` para construir las suyas propias). Monte solo las tarjetas que necesite un diseño dado, en cualquier disposición, bajo un único `OdontogramProvider`. La barra lateral de contexto periodontal y el diálogo de diagnósticos del caso también se exportan — `PerioSidebar` y `CaseDiagnosesModal` —, de modo que un diseño que sustituya al shell puede seguir renderizando ambos.
 
@@ -650,6 +650,8 @@ npm run docs           # Generar documentación TypeDoc en docs/
 |---|---|
 | `initOdontogram()` | Inicializar el motor y renderizar todos los dientes |
 | `destroyOdontogram()` | Limpiar el motor y eliminar los event listeners |
+| `setDentitionView(view, instanceId?)` | Selecciona la vista de dentición: `permanent`, o `primary` con un subconjunto opcional `visibleTeeth`. `primary` asigna la FDI decidua 51–85 a los huecos predefinidos 11–45, siembra los huecos visibles con la selección decidua y oculta los huecos no visibles sin marcarlos como ausentes; las selecciones ya registradas nunca se sobrescriben |
+| `applyDentitionVisibility(instanceId?)` | Vuelve a aplicar la visibilidad de la vista de dentición actual a la cuadrícula renderizada (los huecos ocultos reciben `data-odontogram-hidden`) |
 | `setNumberingSystem(system)` | Cambiar entre FDI, Universal, Palmer |
 | `clearSelection()` | Deseleccionar todos los dientes |
 | `getSelectedTeeth()` | Dientes seleccionados actualmente (números FDI), en orden de selección |

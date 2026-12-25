@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider`는 `OdontogramShell`과 같은 props를 받습니다. 직접 서피스를 만들기 위한 `useOdontogramUi()` 훅(과 `OdontogramUiContextValue` 타입)도 제공됩니다. 현재 제약: 한 페이지에 프로바이더는 하나만 사용하세요. 서피스는 필요에 따라 마운트/언마운트할 수 있습니다 — 다시 마운트될 때 자동으로 재바인딩됩니다. `OdontogramShell` 자체는 달라지지 않았습니다 — 바로 이 조합을 기본 배치로 구성한 것입니다.
+`OdontogramProvider`는 `OdontogramShell`과 같은 props를 받습니다. 직접 서피스를 만들기 위한 `useOdontogramUi()` 훅(과 `OdontogramUiContextValue` 타입)도 제공됩니다. `OdontogramProvider`는 선택적 `instanceId`(기본값 `"default"`)를 받아 여러 마운트된 차트가 별도의 임상 상태를 유지할 수 있게 합니다. `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView`, `applyDentitionVisibility`는 해당 id를 받습니다. 컨트롤 id는 여전히 문서 전역이므로 페이지당 완전한 대화형 제어 패널 하나가 권장 배치입니다. 서피스는 필요에 따라 마운트/언마운트할 수 있습니다 — 다시 마운트될 때 자동으로 재바인딩됩니다. `OdontogramShell` 자체는 달라지지 않았습니다 — 바로 이 조합을 기본 배치로 구성한 것입니다.
 
 더 세밀하게 조합하려면 개별 컨트롤 카드도 익스포트되어 있습니다 — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard`, `ToothDetailsCard` — 모두 자체 완결형 선언적 컴포넌트로, 엔진 API를 통해 공유 세션을 읽고 씁니다(직접 만들 때 쓸 `useEngineState()` 훅도 익스포트됩니다). 특정 레이아웃에 필요한 카드만, 원하는 배치로, 하나의 `OdontogramProvider` 아래에 마운트하세요. 치주 컨텍스트 사이드바와 증례 진단 대화상자도 익스포트됩니다 — `PerioSidebar`와 `CaseDiagnosesModal` — 따라서 셸을 대체하는 레이아웃에서도 둘 다 렌더링할 수 있습니다.
 
@@ -651,6 +651,8 @@ npm run docs           # TypeDoc 문서를 docs/에 생성
 |---|---|
 | `initOdontogram()` | 엔진을 초기화하고 모든 치아를 그립니다 |
 | `destroyOdontogram()` | 엔진을 정리하고 이벤트 리스너를 제거합니다 |
+| `setDentitionView(view, instanceId?)` | 치열 보기를 선택합니다: `permanent`, 또는 선택적 `visibleTeeth` 하위 집합이 있는 `primary`. `primary`는 유치 FDI 51–85를 기존 프리셋 슬롯 11–45에 매핑하고, 표시되는 슬롯을 유치 선택으로 채우며, 표시되지 않는 슬롯을 결손으로 표시하지 않고 숨깁니다. 이미 기록된 선택은 덮어쓰지 않습니다 |
+| `applyDentitionVisibility(instanceId?)` | 현재 치열 보기의 표시 상태를 렌더링된 그리드에 다시 적용합니다(숨겨진 슬롯에는 `data-odontogram-hidden`이 붙습니다) |
 | `setNumberingSystem(system)` | FDI, 유니버설, 팔머를 전환합니다 |
 | `clearSelection()` | 모든 치아의 선택을 해제합니다 |
 | `getSelectedTeeth()` | 현재 선택된 치아(FDI 번호)를 선택 순서대로 반환합니다 |

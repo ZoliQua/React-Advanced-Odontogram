@@ -25,6 +25,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -108,6 +109,7 @@ import type { SettingsState, ScreenToothSpacing, ScreenToothNumberSize, Selectio
 import type { Language } from "./i18n/languages";
 import type { NumberingSystem } from "./utils/numbering";
 import { applyThemeConfig, type OdontogramThemeConfig } from "./theme";
+import { registerInstanceRoot } from "./state/instances";
 import type { OdontogramPlugin } from "./plugin";
 import type { ToothTemplateOverrides } from "./odontogram";
 
@@ -130,6 +132,8 @@ function isRtl(lang: Language): boolean {
  * state to the parent.
  */
 export type OdontogramProviderProps = {
+  /** Isolate this chart's tooth/version state from other mounted providers. */
+  instanceId?: string;
   /** Override the UI language (controlled mode). */
   language?: Language;
   /** Callback when the user changes the language. */
@@ -310,6 +314,8 @@ export type TranslateFn = ReturnType<typeof useI18n>["t"];
  * (the header dropdown open flags + outside-click effect) stays inside its surface.
  */
 export type OdontogramUiContextValue = {
+  /** Runtime id for per-instance chart state and DOM scoping. */
+  instanceId: string;
   t: TranslateFn;
   lang: Language;
   setLang: (lang: Language) => void;
@@ -448,6 +454,7 @@ function OdontogramProviderInner({
   selectionColor: selectionColorProp,
   selectionBorderStyle: selectionBorderStyleProp,
   toothInfo: toothInfoProp,
+  instanceId = "default",
 }: OdontogramProviderProps) {
   const { lang, setLang, t } = useI18n({ language, onLanguageChange });
   const [internalNumbering, setInternalNumbering] = useState<NumberingSystem>(numberingSystem ?? "FDI");
@@ -588,12 +595,16 @@ function OdontogramProviderInner({
     if(!first) void rebuildGrid();
   }, [toothTemplates]);
 
+  useLayoutEffect(() => {
+    registerInstanceRoot(instanceId, themeRootRef.current);
+  }, [instanceId]);
+
   useEffect(() => {
-    initOdontogram();
+    void initOdontogram(instanceId, themeRootRef.current);
     return () => {
-      destroyOdontogram();
+      destroyOdontogram(instanceId);
     };
-  }, []);
+  }, [instanceId]);
 
   useEffect(() => {
     setNumberingSystem(currentNumbering);
@@ -920,6 +931,7 @@ function OdontogramProviderInner({
   };
 
   const value: OdontogramUiContextValue = {
+    instanceId,
     t,
     lang,
     setLang,

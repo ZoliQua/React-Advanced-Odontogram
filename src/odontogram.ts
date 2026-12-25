@@ -52,6 +52,8 @@ import { caseMeta, getCaseMeta, resetCaseMeta, caseMetaIsEmpty, serializeCaseMet
 // ---- Dual-chart core (extracted to ./state/chart) ----
 // `toothState` is a LIVE BINDING for the active chart; only setActiveChartMode rebinds it.
 import { charts, toothState, chartMode, planInitialized, getChartMode, setActiveChartMode, setPlanInitialized, cloneChart, type ChartMode } from "./state/chart";
+import { PRIMARY_SLOTS, getDentitionView, isToothVisible, resetDentitionView, setDentitionViewState, visibleSlots, type DentitionView } from "./state/dentition";
+import { activateInstance, getActiveInstanceId, getActiveInstanceRoot, registerInstanceRoot, removeInstance, resetInstancesForTest, withInstance } from "./state/instances";
 // ---- Tooth numbering (extracted to ./state/numbering) ----
 export { formatToothLabel } from "./state/numbering";
 import { numberingSystem, applyNumberingSystem, getDisplayedToothNumber, formatToothLabel } from "./state/numbering";
@@ -244,10 +246,17 @@ const PROSTHESIS_SUMMARY_KEY: Record<string, string> = {
 // Deliberately untyped (see the `Any` alias above): call sites reach straight
 // for `.value`, `.checked`, `.dataset` and friends on the result, so a generic
 // `Element` would need a cast at every one of them. A caller that cares casts.
+// Two chart instances render the same control ids. Browsers resolve a duplicate
+// `#id` to the first document match; the grid alone is translated to its data
+// attribute so the second instance builds its own grid. A full id namespace is
+// unnecessary because every other lookup runs against the instance root.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const $ = (sel: string, el: ParentNode = document) => el.querySelector(sel) as any;
+const $ = (sel: string, el: ParentNode = getActiveInstanceRoot()) =>
+  (sel === "#toothGrid"
+    ? el.querySelector("[data-odontogram-grid]") ?? el.querySelector(sel)
+    : el.querySelector(sel)) as any;
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const $$ = (sel: string, el: ParentNode = document) => Array.from(el.querySelectorAll(sel)) as any[];
+const $$ = (sel: string, el: ParentNode = getActiveInstanceRoot()) => Array.from(el.querySelectorAll(sel)) as any[];
 
 function el(tag: Any, attrs: Any = {}, children: Any[] = []){
   const n=document.createElement(tag);
@@ -3695,6 +3704,9 @@ export function __getPlanStateForTest(toothNo: number): Record<string, unknown> 
  *  leaking `planInitialized`/chart contents across tests in the same module
  *  instance. Not part of the public API. */
 export function __resetChartStateForTest(): void {
+  initializedInstances.clear();
+  initTokens.clear();
+  resetInstancesForTest();
   charts.status.clear();
   charts.plan.clear();
   setPlanInitialized(false);
@@ -4647,6 +4659,72 @@ export function resetMouth(): void {
   // stale patient data until the next unrelated change — notify once more now
   // that all blank-slate resets are done, so subscribers re-read cleared state.
   notifyStateChange();
+}
+
+/**
+ * Select a dentition view without rewriting the whole mouth.
+ *
+ * `primary` seeds the engine's existing 11–15/21–25/31–35/41–45 slots with the
+ * deciduous preset and limits the rendered grid to `visibleTeeth` (primary FDI).
+ * Non-visible slots are hidden, not marked missing, so an unerupted tooth never
+ * becomes a clinical finding. `permanent` restores all 32 slots.
+ *
+ * This is a VIEW operation: it never clears a charted condition. Apply it after
+ * `initOdontogram()` and before or after `importStatus()`; hidden attributes
+ * survive hydration because `importStatus` repaints teeth without rebuilding
+ * the grid.
+ */
+export function setDentitionView(view: DentitionView, instanceId?: string): void {
+  withInstance(instanceId, () => setDentitionViewForInstance(view));
+}
+
+function setDentitionViewForInstance(view: DentitionView): void {
+  setDentitionViewState(view);
+  if (view.dentition === "primary") {
+    const visible = visibleSlots();
+    for (const toothNo of PRIMARY_SLOTS) {
+      const current = toothState.get(toothNo);
+      if (!current) {
+        if (!visible.has(toothNo)) continue;
+        const next = defaultState();
+        next.toothSelection = "milktooth";
+        toothState.set(toothNo, next);
+        applyStateToSvg(toothNo);
+        updateToothTileNumber(toothNo);
+        continue;
+      }
+      // A newly erupted position still at the engine default gets the
+      // deciduous drawing. A charted selection (missing, caries, implant…) is
+      // never overwritten.
+      if (
+        visible.has(toothNo) &&
+        (current.toothSelection === "tooth-base" || current.toothSelection == null)
+      ) {
+        current.toothSelection = "milktooth";
+        applyStateToSvg(toothNo);
+        updateToothTileNumber(toothNo);
+      }
+    }
+  }
+  applyDentitionVisibility();
+  notifyStateChange();
+}
+
+/** Apply the current dentition view's visible subset to the built grid. */
+export function applyDentitionVisibility(instanceId?: string): void {
+  withInstance(instanceId, applyDentitionVisibilityForInstance);
+}
+
+function applyDentitionVisibilityForInstance(): void {
+  const grid = $("#toothGrid") as HTMLElement | null;
+  if (!grid) return;
+  grid.querySelectorAll<HTMLElement>("[data-tooth]").forEach((cell) => {
+    const toothNo = Number(cell.getAttribute("data-tooth"));
+    if (!Number.isFinite(toothNo)) return;
+    const hidden = !isToothVisible(toothNo, getDentitionView());
+    if (hidden) cell.setAttribute("data-odontogram-hidden", "true");
+    else cell.removeAttribute("data-odontogram-hidden");
+  });
 }
 
 /** Apply the PRIMARY (deciduous) dentition preset — a STRUCTURAL
@@ -5755,8 +5833,8 @@ export function __collectExportPayloadForTest(): Any {
  * Export the STATUS chart's payload — identical to exportStatus()'s JSON
  * (status-primary; unaffected by the current chart mode).
  */
-export function getStatusChart(): Any {
-  return collectExportPayload();
+export function getStatusChart(instanceId?: string): Any {
+  return withInstance(instanceId, () => collectExportPayload());
 }
 
 /**
@@ -7250,30 +7328,32 @@ function resetActiveChartToStatusAfterImport(): void {
   setActiveChartMode("status");
 }
 
-export function importStatus(data: Any){
+export function importStatus(data: Any, instanceId?: string){
   if(!data || typeof data !== "object") return;
-  hydrateImportedCharts(data);
-  resetActiveChartToStatusAfterImport();
-  // Full repaint-all — now guaranteed to draw the just-imported STATUS chart
-  // regardless of which chart was active before the import.
-  for(const toothNo of ALL_TEETH){
-    applyStateToSvg(toothNo);
-    updateToothTileNumber(toothNo);
-    updateToothLabelNoteIcon(toothNo);
-  }
-  if(data.globals){
-    if(typeof data.globals.wisdomVisible === "boolean") setWisdomVisible(data.globals.wisdomVisible);
-    if(typeof data.globals.showBase === "boolean") setShowBase(data.globals.showBase);
-    if(typeof data.globals.occlusalVisible === "boolean") setOcclusalVisible(data.globals.occlusalVisible);
-    if(typeof data.globals.showHealthyPulp === "boolean") setHealthyPulpVisible(data.globals.showHealthyPulp);
-    if(typeof data.globals.edentulous === "boolean"){
-      edentulous = data.globals.edentulous;
+  withInstance(instanceId, () => {
+    hydrateImportedCharts(data);
+    resetActiveChartToStatusAfterImport();
+    // Full repaint-all — now guaranteed to draw the just-imported STATUS chart
+    // regardless of which chart was active before the import.
+    for(const toothNo of ALL_TEETH){
+      applyStateToSvg(toothNo);
+      updateToothTileNumber(toothNo);
+      updateToothLabelNoteIcon(toothNo);
     }
-  }
-  updateSelectionFilterButtons();
-  updateSelectionUI();
-  notifyStateChange();
-  syncChartModeUi();
+    if(data.globals){
+      if(typeof data.globals.wisdomVisible === "boolean") setWisdomVisible(data.globals.wisdomVisible);
+      if(typeof data.globals.showBase === "boolean") setShowBase(data.globals.showBase);
+      if(typeof data.globals.occlusalVisible === "boolean") setOcclusalVisible(data.globals.occlusalVisible);
+      if(typeof data.globals.showHealthyPulp === "boolean") setHealthyPulpVisible(data.globals.showHealthyPulp);
+      if(typeof data.globals.edentulous === "boolean"){
+        edentulous = data.globals.edentulous;
+      }
+    }
+    updateSelectionFilterButtons();
+    updateSelectionUI();
+    notifyStateChange();
+    syncChartModeUi();
+  });
 }
 
 /** TEST-ONLY: exercise the DATA-ONLY import hydrate (status-primary teeth +
@@ -7489,8 +7569,33 @@ export function __applyStatusExtraForTest(option: Any): void {
 }
 
 // ---- Load and build grid ----
-let initialized = false;
-let initToken = 0;
+// Initialisation is tracked per instance. `getActiveInstanceId()` is set by
+// the public entry points, so the existing `initialized`/`initToken` checks
+// apply to the chart currently being built.
+const initializedInstances = new Set<string>();
+const initTokens = new Map<string, number>();
+let engineQueue: Promise<unknown> = Promise.resolve();
+
+function isInitialized(): boolean {
+  return initializedInstances.has(getActiveInstanceId());
+}
+
+function activeInitToken(): number {
+  return initTokens.get(getActiveInstanceId()) ?? 0;
+}
+
+function nextInitToken(): number {
+  const id = getActiveInstanceId();
+  const token = (initTokens.get(id) ?? 0) + 1;
+  initTokens.set(id, token);
+  return token;
+}
+
+function enqueueEngine<T>(fn: () => Promise<T>): Promise<T> {
+  const next = engineQueue.then(fn, fn);
+  engineQueue = next.catch(() => undefined);
+  return next;
+}
 
 // `svgText` is the inlined SVG markup from a `?raw` import (see TEMPLATES) —
 // parsed directly, never fetched. Kept `async` so existing `await loadSvg(...)`
@@ -7506,7 +7611,7 @@ async function loadSvg(svgText: Any){
 }
 
 async function buildGrid(token: number){
-  if(!initialized || token !== initToken) return;
+  if(!isInitialized() || token !== activeInitToken()) return;
   const grid = $("#toothGrid");
   if(!grid) return;
   grid.innerHTML = "";
@@ -7550,7 +7655,7 @@ async function buildGrid(token: number){
       primaryOcclCache.set(tplNo, await loadSvg(primaryTemplatesOccl[tplNo]));
     }) : []),
   ]);
-  if(!initialized || token !== initToken) return;
+  if(!isInitialized() || token !== activeInitToken()) return;
 
   /** Clone one cached template into an oriented, tile-ready svg node. */
   function instantiate(cache: Any, tplNo: Any, rot: Any, mirror: Any){
@@ -7563,7 +7668,7 @@ async function buildGrid(token: number){
   }
 
   function addTile({toothNo, tplNo, rot, mirror, view, clickable}: Any){
-    if(!initialized || token !== initToken) return;
+    if(!isInitialized() || token !== activeInitToken()) return;
     const svg = instantiate(view === "occl" ? occlCache : tplCache, tplNo, rot, mirror);
     if(!svg) return;
 
@@ -7651,8 +7756,10 @@ async function buildGrid(token: number){
     return null;
   }
 
-  function addPlaceholderTile(){
-    const tile = el("div", { class:"tooth-tile occl-view placeholder" }, [
+  function addPlaceholderTile(toothNo?: Any){
+    const attrs: Any = { class:"tooth-tile occl-view placeholder" };
+    if(toothNo != null) attrs["data-tooth"] = String(toothNo);
+    const tile = el("div", attrs, [
       el("div", { class:"tooth-svg" })
     ]);
     appendTarget.appendChild(tile);
@@ -7668,7 +7775,7 @@ async function buildGrid(token: number){
       if(profile.occlusalTemplate){
         const map = profile.occlusalTemplate.get(toothNo);
         if(placeholders.has(toothNo) || !map){
-          addPlaceholderTile();
+          addPlaceholderTile(toothNo);
           continue;
         }
         addTile({ toothNo, tplNo: map.tpl, rot: map.rot, mirror: map.mirror, view: "occl", clickable: true });
@@ -7677,7 +7784,7 @@ async function buildGrid(token: number){
       const map = profile.toothTemplate.get(toothNo);
       const tplNo = occlTemplateForTooth(toothNo);
       if(placeholders.has(toothNo) || !tplNo || !map){
-        addPlaceholderTile();
+        addPlaceholderTile(toothNo);
         continue;
       }
       addTile({ toothNo, tplNo, rot: map.rot, mirror: map.mirror, view: "occl", clickable: true });
@@ -7687,7 +7794,7 @@ async function buildGrid(token: number){
   function addLabelRow(rowTeeth: Any, targetMap: Any){
     const row = el("div", { class:"tooth-label-row", "aria-hidden":"true" });
     for(const toothNo of rowTeeth){
-      const cell = el("div", { class:"tooth-label-cell", text: toLabel(toothNo, numberingSystem), tabindex:"-1" });
+      const cell = el("div", { class:"tooth-label-cell", "data-tooth": String(toothNo), text: toLabel(toothNo, numberingSystem), tabindex:"-1" });
       cell.addEventListener("click", (e)=>onToothClick(toothNo, e));
       row.appendChild(cell);
       targetMap.set(toothNo, cell);
@@ -7700,7 +7807,7 @@ async function buildGrid(token: number){
   const upperOcclPlaceholders = new Set([13,12,11,21,22,23]);
   const lowerOcclPlaceholders = new Set([43,42,41,31,32,33]);
 
-  if(!initialized || token !== initToken) return;
+  if(!isInitialized() || token !== activeInitToken()) return;
   // Layout assembly branches on the profile. Classic = the flat, single
   // `#toothGrid` uniform-16 grid (identical DOM). Measured = two per-arch grids
   // (`.upper-arch`/`.lower-arch`) so each tooth gets its own anatomical width.
@@ -7741,6 +7848,8 @@ async function buildGrid(token: number){
   for(const toothNo of ALL_TEETH){
     updateToothLabelNoteIcon(toothNo);
   }
+
+  applyDentitionVisibility();
 
   // ARIA on grid container
   grid.setAttribute("role", "listbox");
@@ -8039,29 +8148,47 @@ export function setNumberingSystem(system: NumberingSystem){
  * grid, and start listening for i18n changes. Safe to call multiple times
  * (subsequent calls are no-ops).
  */
-export async function initOdontogram(){
-  if(initialized) return;
-  initialized = true;
-  const token = ++initToken;
-  wireControls();
-  await buildGrid(token);
-  if(!initialized || token !== initToken) return;
-  if(!i18nUnsubscribe){
-    i18nUnsubscribe = onI18nChange(()=>refreshLocalizedContent());
-  }
-  refreshLocalizedContent();
-  // ensure controls match initial active tooth (if any)
-  if(activeTooth != null){
-    const state = toothState.get(activeTooth);
-    if(state){
-      syncControlsFromState(state);
+export function initOdontogram(instanceId = "default", root?: ParentNode){
+  return enqueueEngine(async () => {
+    registerInstanceRoot(instanceId, root ?? null);
+    activateInstance(instanceId);
+    if(isInitialized()) return;
+    // An event inside one chart must load that chart's runtime before the
+    // engine's handlers run. Capture phase fires before every target listener.
+    const eventRoot = root ?? getActiveInstanceRoot();
+    for (const type of [
+      "pointerdown",
+      "mousedown",
+      "touchstart",
+      "keydown",
+      "input",
+      "change",
+      "click",
+    ]) {
+      eventRoot.addEventListener(type, () => activateInstance(instanceId), true);
     }
-  }
-  setupBridgeOverlayResize();
-  notifyStateChange();
-  // Reflect the initial chart mode ("status") in the toggle UI on first mount,
-  // same as any other setChartMode()-driven sync.
-  syncChartModeUi();
+    initializedInstances.add(instanceId);
+    const token = nextInitToken();
+    wireControls();
+    await buildGrid(token);
+    if(!isInitialized() || token !== activeInitToken()) return;
+    if(!i18nUnsubscribe){
+      i18nUnsubscribe = onI18nChange(()=>refreshLocalizedContent());
+    }
+    refreshLocalizedContent();
+    // ensure controls match initial active tooth (if any)
+    if(activeTooth != null){
+      const state = toothState.get(activeTooth);
+      if(state){
+        syncControlsFromState(state);
+      }
+    }
+    setupBridgeOverlayResize();
+    notifyStateChange();
+    // Reflect the initial chart mode ("status") in the toggle UI on first mount,
+    // same as any other setChartMode()-driven sync.
+    syncChartModeUi();
+  });
 }
 
 /**
@@ -8069,14 +8196,15 @@ export async function initOdontogram(){
  * unsubscribe from i18n changes, and reset internal state. After this call,
  * {@link initOdontogram} may be called again to re-initialise.
  */
-export function destroyOdontogram(){
-  if(!initialized) return;
-  initialized = false;
-  initToken++;
+export function destroyOdontogram(instanceId = "default"){
+  activateInstance(instanceId);
+  if(!isInitialized()) return;
+  initializedInstances.delete(instanceId);
+  nextInitToken();
   teardownBridgeOverlayResize();
   document.removeEventListener("click", onCardToggleClick);
   document.removeEventListener("click", onGlobalToggleClick);
-  if(i18nUnsubscribe){
+  if(initializedInstances.size === 0 && i18nUnsubscribe){
     i18nUnsubscribe();
     i18nUnsubscribe = null;
   }
@@ -8099,6 +8227,7 @@ export function destroyOdontogram(){
   isPinching = false;
   archMode = "both";
   readOnly = false;
+  resetDentitionView();
   notesEnabled = false;
   pluginOverlays.clear();
   // The imperatively-built control containers (#modsChecks / #cariesChecks /
@@ -8123,6 +8252,7 @@ export function destroyOdontogram(){
   toothLabelLower.clear();
   selectedTeeth = new Set();
   activeTooth = null;
+  removeInstance(instanceId);
 }
 
 /**
@@ -8133,8 +8263,9 @@ export function destroyOdontogram(){
  * tooth's per-tooth option lists/values on the (possibly new) select nodes.
  * No-op before init (the provider's own init effect does the first wiring).
  */
-export function rewireControls(){
-  if(!initialized) return;
+export function rewireControls(instanceId = getActiveInstanceId()){
+  activateInstance(instanceId);
+  if(!isInitialized()) return;
   wireControls();
   if(activeTooth != null){
     const s = toothState.get(activeTooth);
@@ -8149,29 +8280,32 @@ export function rewireControls(){
  * `initToken` so any in-flight/toggle-spam build supersedes cleanly. No-op
  * before init or if a newer build/teardown supersedes this one mid-await.
  */
-export async function rebuildGrid(){
-  if(!initialized) return;
-  const savedSelected = new Set(selectedTeeth);
-  const savedActive = activeTooth;
-  // A remounted #toothGrid has fresh DOM; drop the stale element references so
-  // buildGrid() repopulates them (the clear precedes the await, so a superseded
-  // build never restores stale maps).
-  toothSvgRoot.clear();
-  toothTile.clear();
-  toothLabelUpper.clear();
-  toothLabelLower.clear();
-  const token = ++initToken;
-  await buildGrid(token);
-  if(!initialized || token !== initToken) return;
-  // buildGrid()'s tail resets selection/active to empty — restore what the user had.
-  selectedTeeth = savedSelected;
-  activeTooth = savedActive;
-  updateSelectionUI();
-  setupBridgeOverlayResize(); // re-observe the new grid node
-  if(activeTooth != null){
-    const s = toothState.get(activeTooth);
-    if(s) syncControlsFromState(s);
-  }
+export function rebuildGrid(instanceId = getActiveInstanceId()){
+  return enqueueEngine(async () => {
+    activateInstance(instanceId);
+    if(!isInitialized()) return;
+    const savedSelected = new Set(selectedTeeth);
+    const savedActive = activeTooth;
+    // A remounted #toothGrid has fresh DOM; drop the stale element references so
+    // buildGrid() repopulates them (the clear precedes the await, so a superseded
+    // build never restores stale maps).
+    toothSvgRoot.clear();
+    toothTile.clear();
+    toothLabelUpper.clear();
+    toothLabelLower.clear();
+    const token = nextInitToken();
+    await buildGrid(token);
+    if(!isInitialized() || token !== activeInitToken()) return;
+    // buildGrid()'s tail resets selection/active to empty — restore what the user had.
+    selectedTeeth = savedSelected;
+    activeTooth = savedActive;
+    updateSelectionUI();
+    setupBridgeOverlayResize(); // re-observe the new grid node
+    if(activeTooth != null){
+      const s = toothState.get(activeTooth);
+      if(s) syncControlsFromState(s);
+    }
+  });
 }
 
 /**

@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` prijíma rovnaké props ako `OdontogramShell`. Na tvorbu vlastných povrchov je k dispozícii hook `useOdontogramUi()` (a typ `OdontogramUiContextValue`). Aktuálne obmedzenie: použite jeden provider na stránku. Povrchy možno pripájať a odpájať podľa potreby — pri opätovnom pripojení sa automaticky znova naviažu. Samotný `OdontogramShell` je nezmenený — je to presne táto kompozícia v predvolenom usporiadaní.
+`OdontogramProvider` prijíma rovnaké props ako `OdontogramShell`. Na tvorbu vlastných povrchov je k dispozícii hook `useOdontogramUi()` (a typ `OdontogramUiContextValue`). `OdontogramProvider` prijíma voliteľný `instanceId` (predvolené `"default"`), aby viac pripojených grafov uchovalo oddelený klinický stav; imperatívne funkcie `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView` a `applyDentitionVisibility` prijímajú zodpovedajúce id. Jedna plná interaktívna ovládacia lišta na stránku zostáva zamýšľaným usporiadaním, pretože id ovládacích prvkov zostávajú globálne pre dokument. Povrchy možno pripájať a odpájať podľa potreby — pri opätovnom pripojení sa automaticky znova naviažu. Samotný `OdontogramShell` je nezmenený — je to presne táto kompozícia v predvolenom usporiadaní.
 
 Pre ešte jemnejšie skladanie sú exportované aj jednotlivé ovládacie karty — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard` a `ToothDetailsCard` — každá je samostatný deklaratívny komponent, ktorý číta a zapisuje zdieľanú reláciu cez API motora (na tvorbu vlastných je exportovaný hook `useEngineState()`). Pripojte len tie karty, ktoré dané rozloženie potrebuje, v ľubovoľnom usporiadaní, pod jediným `OdontogramProvider`. Exportovaný je aj bočný panel parodontálneho kontextu a dialóg diagnóz prípadu — `PerioSidebar` a `CaseDiagnosesModal` —, takže rozloženie, ktoré nahrádza shell, ich dokáže vykresliť oba.
 
@@ -650,6 +650,8 @@ npm run docs           # Generovať dokumentáciu TypeDoc v docs/
 |---|---|
 | `initOdontogram()` | Inicializovať modul a vykresliť všetky zuby |
 | `destroyOdontogram()` | Vyčistiť modul a odstrániť poslucháčov udalostí |
+| `setDentitionView(view, instanceId?)` | Vyberie zobrazenie dentície: `permanent` alebo `primary` s voliteľnou podmnožinou `visibleTeeth`. `primary` mapuje mliečne FDI 51–85 na existujúce sloty predvoľby 11–45, vyplní viditeľné sloty mliečnym výberom a skryje neviditeľné sloty bez označenia ako chýbajúce; už zaznamenané výbery sa nikdy neprepíšu |
+| `applyDentitionVisibility(instanceId?)` | Znova aplikuje viditeľnosť aktuálneho zobrazenia dentície na vykreslenú mriežku (skryté sloty dostanú `data-odontogram-hidden`) |
 | `setNumberingSystem(system)` | Prepínanie medzi FDI, Universal, Palmer |
 | `clearSelection()` | Zrušiť výber všetkých zubov |
 | `getSelectedTeeth()` | Aktuálne vybrané zuby (čísla FDI) v poradí výberu |

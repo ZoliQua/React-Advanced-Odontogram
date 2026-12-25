@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` は `OdontogramShell` と同じ props を取ります。独自サーフェスを構築するための `useOdontogramUi()` フック（および `OdontogramUiContextValue` 型）も利用できます。現在の制約: 1 ページにプロバイダは 1 つだけ使用してください。サーフェスは必要に応じてマウント／アンマウントできます — 再マウント時に自動で再バインドされます。`OdontogramShell` 自体は変わっていません — まさにこの組み合わせを既定の配置で構成したものです。
+`OdontogramProvider` は `OdontogramShell` と同じ props を取ります。独自サーフェスを構築するための `useOdontogramUi()` フック（および `OdontogramUiContextValue` 型）も利用できます。`OdontogramProvider` は任意の `instanceId`（既定値 `"default"`）を受け付け、複数のマウント済みチャートが別々の臨床状態を保てます。`initOdontogram`、`destroyOdontogram`、`getStatusChart`、`importStatus`、`setDentitionView`、`applyDentitionVisibility` は対応する id を受け付けます。コントロールの id は引き続きドキュメント全体で共有されるため、1 ページに 1 つの完全な操作パネルという配置が推奨です。サーフェスは必要に応じてマウント／アンマウントできます — 再マウント時に自動で再バインドされます。`OdontogramShell` 自体は変わっていません — まさにこの組み合わせを既定の配置で構成したものです。
 
 さらに細かく組み合わせたい場合、個々のコントロールカードもエクスポートされています — `OrthodonticsCard`、`StatusesCard`、`CariesCard`、`FillingsCard`、`RootPeriodontiumCard`、`DiagnosesCard`、`ToothDetailsCard` — いずれも自己完結した宣言的コンポーネントで、エンジン API を通じて共有セッションを読み書きします（独自構築用に `useEngineState()` フックもエクスポートされています）。あるレイアウトで必要なカードだけを、任意の配置で、1 つの `OdontogramProvider` の下にマウントしてください。歯周コンテキストのサイドバーと症例診断ダイアログもエクスポートされています — `PerioSidebar` と `CaseDiagnosesModal` — ので、シェルを置き換えるレイアウトでも両方を描画できます。
 
@@ -650,6 +650,8 @@ npm run docs           # TypeDoc のドキュメントを docs/ に生成
 |---|---|
 | `initOdontogram()` | エンジンを初期化し、すべての歯を描画します |
 | `destroyOdontogram()` | エンジンを片付け、イベントリスナを取り除きます |
+| `setDentitionView(view, instanceId?)` | 歯列ビューを選択します：`permanent`、または任意の `visibleTeeth` サブセット付きの `primary`。`primary` は乳歯 FDI 51–85 を既存のプリセット枠 11–45 に対応付け、表示される枠を乳歯の選択で満たし、表示されない枠を欠損扱いにせず隠します。記録済みの選択は上書きされません |
+| `applyDentitionVisibility(instanceId?)` | 現在の歯列ビューの表示状態を描画済みグリッドに再適用します（非表示の枠には `data-odontogram-hidden` が付きます） |
 | `setNumberingSystem(system)` | FDI、ユニバーサル、パルマーを切り替えます |
 | `clearSelection()` | すべての歯の選択を解除します |
 | `getSelectedTeeth()` | 現在選択されている歯（FDI 番号）を選択順で返します |

@@ -2436,3 +2436,13 @@ select:focus{
   .perio-fullgrid-miller{ width: 17px; height: 15px; }
   .perio-fullgrid-kg{ width: 16px; }
 }
+
+/* A dentition view hides slots outside its preset/visible subset
+   instead of turning them into missing-tooth findings. Keep the grid cell so
+   label, side and occlusal rows still start on their original row; `display:
+   none` lets a short primary row pull the next row into its leftover columns. */
+.tooth-tile[data-odontogram-hidden="true"],
+.tooth-label-cell[data-odontogram-hidden="true"]{
+  visibility: hidden !important;
+  pointer-events: none !important;
+}

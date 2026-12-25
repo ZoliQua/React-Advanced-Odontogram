@@ -178,7 +178,7 @@ function Workspace() {
 }
 ```
 
-`OdontogramProvider` nimmt dieselben Props wie `OdontogramShell` entgegen. Ein `useOdontogramUi()`-Hook (und der Typ `OdontogramUiContextValue`) steht zum Erstellen eigener Oberflächen zur Verfügung. Aktuelle Einschränkung: Verwenden Sie einen Provider pro Seite. Oberflächen können bei Bedarf ein- und ausgehängt werden — sie binden sich beim erneuten Einhängen automatisch wieder an. `OdontogramShell` selbst ist unverändert — es ist genau diese Zusammensetzung in der Standardanordnung.
+`OdontogramProvider` nimmt dieselben Props wie `OdontogramShell` entgegen. Ein `useOdontogramUi()`-Hook (und der Typ `OdontogramUiContextValue`) steht zum Erstellen eigener Oberflächen zur Verfügung. `OdontogramProvider` akzeptiert eine optionale `instanceId` (Standard `"default"`), damit mehrere montierte Charts getrennten klinischen Zustand behalten; die imperativen Funktionen `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView` und `applyDentitionVisibility` akzeptieren die passende Kennung. Eine vollständige interaktive Steuerleiste pro Seite bleibt das vorgesehene Layout, da die Steuerelement-IDs dokumentweit bleiben. Oberflächen können bei Bedarf ein- und ausgehängt werden — sie binden sich beim erneuten Einhängen automatisch wieder an. `OdontogramShell` selbst ist unverändert — es ist genau diese Zusammensetzung in der Standardanordnung.
 
 Für eine noch feinere Zusammensetzung werden auch die einzelnen Steuerungskarten exportiert — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard` und `ToothDetailsCard` — jede eine eigenständige deklarative Komponente, die die gemeinsame Sitzung über die Engine-API liest und schreibt (ein `useEngineState()`-Hook wird zum Erstellen eigener bereitgestellt). Binden Sie nur die Karten ein, die ein bestimmtes Layout benötigt, in beliebiger Anordnung, unter einem einzigen `OdontogramProvider`. Auch die Perio-Kontext-Seitenleiste und der Fall-Diagnosen-Dialog werden exportiert — `PerioSidebar` und `CaseDiagnosesModal` —, sodass ein Layout, das die Shell ersetzt, beide weiterhin rendern kann.
 
@@ -652,6 +652,8 @@ npm run docs           # TypeDoc-Dokumentation in docs/ generieren
 |---|---|
 | `initOdontogram()` | Motor initialisieren und alle Zähne rendern |
 | `destroyOdontogram()` | Motor aufräumen und Ereignisbehandler entfernen |
+| `setDentitionView(view, instanceId?)` | Wählt die Dentition-Ansicht: `permanent` oder `primary` mit optionaler `visibleTeeth`-Teilmenge. `primary` ordnet die Milchgebiss-FDI 51–85 den 11–45-Preset-Slots zu, setzt sichtbare Slots auf die Milchzahn-Auswahl und blendet nicht sichtbare Slots aus, ohne sie als fehlend zu markieren; befundete Auswahlen werden nie überschrieben |
+| `applyDentitionVisibility(instanceId?)` | Wendet die Sichtbarkeit der aktuellen Dentition-Ansicht erneut auf das gerenderte Raster an (ausgeblendete Slots erhalten `data-odontogram-hidden`) |
 | `setNumberingSystem(system)` | Zwischen FDI, Universal, Palmer wechseln |
 | `clearSelection()` | Alle Zähne abwählen |
 | `getSelectedTeeth()` | Aktuell ausgewählte Zähne (FDI-Nummern), in Auswahlreihenfolge |

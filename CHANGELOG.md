@@ -352,6 +352,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   every geometry file), wide by nothing (an allow-list of top-level names, no source), and that the versions on the tin are the ones the
   engine ships. A missing artifact raises rather than being skipped.
 
+### Security
+
+- **`fhir/.npmrc` points the FHIR directory at the FHIR registry**, so an `npm install` run inside it cannot fetch a malicious
+  namesake from npmjs.org. `fhir/` is a FHIR conformance package: it reuses the npm file format because the FHIR package
+  specification prescribes it, and its `package.json` carries `"type": "Conformance"`, a value npm does not accept. Its one
+  dependency, `hl7.fhir.r4.core`, is the official R4 core definitions package on the FHIR registry — but that name has been
+  squatted on npmjs.org with malicious code (GHSA-qg8x-2hq5-hwf3, OpenSSF MAL-2025-22474), and the advisory's vulnerable range is
+  `> 0`, so no version of the squatter is safe.
+
+  Nothing here installs it, and that was verified rather than assumed: the root `package.json` declares no workspaces,
+  `hl7.fhir.r4.core` appears nowhere in `package-lock.json`, there is no `fhir/node_modules`, and the published tarball ships only
+  `dist` and `THIRD-PARTY-NOTICES.md`. What remained was the loaded gun: a contributor running `npm install` in that one directory
+  would have resolved the name against npmjs.org. The registry line removes that path.
+
+  The registry value was verified against the endpoint, not against documentation — `GET https://packages.fhir.org/hl7.fhir.r4.core`
+  returns an npm packument whose `versions["4.0.1"].dist.tarball` is the Simplifier tarball for the exact version declared here.
+  `packages2.fhir.org` 404s on that path and is not a substitute.
+
 ### Fixed
 
 - **`spec/payload.schema.json` required a periodontal record to carry all four site maps, which the engine's own round-trip output does

@@ -352,6 +352,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   every geometry file), wide by nothing (an allow-list of top-level names, no source), and that the versions on the tin are the ones the
   engine ships. A missing artifact raises rather than being skipped.
 
+- **Primary dentition view.** `setDentitionView()` and `applyDentitionVisibility()` select the engine's
+  existing 11–15/21–25/31–35/41–45 preset slots as a primary (deciduous) view. Primary FDI 51–85 maps
+  onto those slots; unhidden slots are seeded with the `milktooth` selection and slots outside the
+  selected dentition or visible subset are hidden, not marked missing. Existing charted selections are
+  never overwritten, and a hidden tooth keeps its findings in the exports. The `milktooth` writes go
+  through the dual-chart edit gate, so they follow the same status/plan rules as `applyPrimaryDentition()`.
+  It differs from the presets: `applyPrimaryDentition()` / `applyMixedDentition()` replace the whole
+  mouth and leave the view at `permanent`; this function only switches the view on an existing chart,
+  and the two do not track each other. The `Dentition` and `DentitionView` types are exported.
+- **Isolated chart instances.** `OdontogramProvider` accepts an optional `instanceId` (default
+  `"default"`), and `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`,
+  `setDentitionView` and `applyDentitionVisibility` accept the matching optional id. Two mounted charts
+  keep separate clinical state; omitted ids still target the default instance, so the single-chart API
+  is unchanged. Session and presentation settings remain shared. Control ids are not namespaced yet: the
+  guided tour and the perio-sidebar / export-modal label associations still resolve to the first chart,
+  so they are not supported with more than one instance.
+
+
 ### Security
 
 - **`fhir/.npmrc` points the FHIR directory at the FHIR registry**, so an `npm install` run inside it cannot fetch a malicious

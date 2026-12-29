@@ -32,6 +32,7 @@ function hexToRgbCss(hex: string): string {
 
 export default function OdontogramChartSurface() {
   const {
+    instanceId,
     t,
     planModeAvailable,
     screenSpacing,
@@ -45,10 +46,10 @@ export default function OdontogramChartSurface() {
   // when `planModeAvailable` flips (the #chartModeToggle is conditionally mounted
   // on it, so its buttons are fresh nodes each time it reappears). No-op before
   // init; acts only on later remounts / toggles.
-  useEffect(() => { rewireControls(); }, [planModeAvailable]);
+  useEffect(() => { rewireControls(instanceId); }, [instanceId, planModeAvailable]);
   // Rebuild the SVG grid whenever the chart column (re)mounts — e.g. returning
   // from the perio view, where the column is unmounted. No-op before init.
-  useEffect(() => { void rebuildGrid(); }, []);
+  useEffect(() => { void rebuildGrid(instanceId); }, [instanceId]);
 
   return (
         <section className="chart">
@@ -93,6 +94,7 @@ export default function OdontogramChartSurface() {
               data-anatomy attribute at all). The measured CSS keys off it. */}
           <div
             id="toothGrid"
+            data-odontogram-grid="true"
             className="tooth-grid"
             dir="ltr"
             data-screen-spacing={screenSpacing}

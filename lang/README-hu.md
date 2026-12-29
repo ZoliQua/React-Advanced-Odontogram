@@ -176,7 +176,7 @@ function Workspace() {
 }
 ```
 
-Az `OdontogramProvider` ugyanazokat a propokat fogadja, mint az `OdontogramShell`. Egy `useOdontogramUi()` hook (és az `OdontogramUiContextValue` típus) is elérhető saját felületek építéséhez. Jelenlegi korlát: oldalanként egy providert használjon. A felületek igény szerint fel- és leválaszthatók — újracsatoláskor automatikusan visszakapcsolódnak. Maga az `OdontogramShell` változatlan — pontosan ez az összeállítás az alapértelmezett elrendezésben.
+Az `OdontogramProvider` ugyanazokat a propokat fogadja, mint az `OdontogramShell`. Egy `useOdontogramUi()` hook (és az `OdontogramUiContextValue` típus) is elérhető saját felületek építéséhez. Az `OdontogramProvider` opcionális `instanceId`-t (alapértelmezés `"default"`) fogad, így több csatolt diagram külön klinikai állapotot tart; az `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`, `setDentitionView` és `applyDentitionVisibility` imperatív függvények a megfelelő azonosítót fogadják. Oldalanként továbbra is egy teljes interaktív vezérlőpanel a javasolt elrendezés, mivel a vezérlők azonosítói dokumentumglobálisak maradnak. A felületek igény szerint fel- és leválaszthatók — újracsatoláskor automatikusan visszakapcsolódnak. Maga az `OdontogramShell` változatlan — pontosan ez az összeállítás az alapértelmezett elrendezésben.
 
 A még finomabb összeállításhoz az egyes vezérlőkártyák is exportálva vannak — `OrthodonticsCard`, `StatusesCard`, `CariesCard`, `FillingsCard`, `RootPeriodontiumCard`, `DiagnosesCard` és `ToothDetailsCard` —, mindegyik önálló, deklaratív komponens, amely a motor API-ján keresztül olvassa és írja a megosztott munkamenetet (a saját felületek építéséhez egy `useEngineState()` hook is exportálva van). Csak azokat a kártyákat csatolja, amelyekre az adott elrendezésnek szüksége van, tetszőleges elrendezésben, egyetlen `OdontogramProvider` alatt. A parodontális oldalsáv és az eset-diagnózis párbeszédablak is exportálva van — `PerioSidebar` és `CaseDiagnosesModal` —, így a héjat lecserélő elrendezés is meg tudja jeleníteni mindkettőt.
 
@@ -650,6 +650,8 @@ npm run docs           # TypeDoc dokumentáció generálása a docs/ mappába
 |---|---|
 | `initOdontogram()` | Motor inicializálása és összes fog renderelése |
 | `destroyOdontogram()` | Motor leállítása és eseménykezelők eltávolítása |
+| `setDentitionView(view, instanceId?)` | Kiválasztja a dentíció-nézetet: `permanent`, vagy `primary` opcionális `visibleTeeth` részhalmazzal. A `primary` a tejfog FDI 51–85 számokat a meglévő 11–45 preset-helyekre képezi le, a látható helyeket a tejfog-választással tölti fel, a nem látható helyeket pedig elrejti anélkül, hogy hiányzóként jelölné meg; a már rögzített választásokat soha nem írja felül |
+| `applyDentitionVisibility(instanceId?)` | Újra alkalmazza az aktuális dentíció-nézet láthatóságát a renderelt rácson (a rejtett helyek `data-odontogram-hidden` attribútumot kapnak) |
 | `setNumberingSystem(system)` | Váltás FDI, Universal, Palmer között |
 | `clearSelection()` | Összes fog kiválasztásának törlése |
 | `getSelectedTeeth()` | Az aktuálisan kijelölt fogak (FDI-számok), a kijelölés sorrendjében |

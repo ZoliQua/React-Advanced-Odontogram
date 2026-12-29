@@ -248,8 +248,12 @@ const PROSTHESIS_SUMMARY_KEY: Record<string, string> = {
 // `Element` would need a cast at every one of them. A caller that cares casts.
 // Two chart instances render the same control ids. Browsers resolve a duplicate
 // `#id` to the first document match; the grid alone is translated to its data
-// attribute so the second instance builds its own grid. A full id namespace is
-// unnecessary because every other lookup runs against the instance root.
+// attribute so the second instance builds its own grid. These helpers are
+// scoped to the instance root, but ids are NOT namespaced: code that bypasses
+// them (the guided tour's `#appViewToggle` lookups, the `htmlFor` label
+// associations in the perio sidebar and export modal) still resolves to the
+// first chart. Multiple instances therefore do not support the tour or those
+// sidebars yet.
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const $ = (sel: string, el: ParentNode = getActiveInstanceRoot()) =>
   (sel === "#toothGrid"
@@ -4669,45 +4673,61 @@ export function resetMouth(): void {
  * Non-visible slots are hidden, not marked missing, so an unerupted tooth never
  * becomes a clinical finding. `permanent` restores all 32 slots.
  *
- * This is a VIEW operation: it never clears a charted condition. Apply it after
+ * Seeding a slot with `milktooth` writes clinical state, so the writes pass
+ * through the same dual-chart edit gate as `applyPrimaryDentition()`: in plan
+ * mode the seeded teeth are marked plan-edited, and in status mode they mirror
+ * into the plan chart (or ask for confirmation if any is plan-edited).
+ *
+ * This is a VIEW operation: it never clears a charted condition. A hidden tooth
+ * keeps its findings and still appears in exports. Apply it after
  * `initOdontogram()` and before or after `importStatus()`; hidden attributes
  * survive hydration because `importStatus` repaints teeth without rebuilding
  * the grid.
+ *
+ * Different from the presets: `applyPrimaryDentition()` and
+ * `applyMixedDentition()` REPLACE every tooth in the mouth (missing slots
+ * become `none`) and leave the view at `permanent`. Use this function to switch
+ * the view on a chart that already has findings, and the presets to start a
+ * fresh primary or mixed case. The two do not track each other: the presets do
+ * not change the view, and switching the view does not undo a preset.
  */
 export function setDentitionView(view: DentitionView, instanceId?: string): void {
   withInstance(instanceId, () => setDentitionViewForInstance(view));
 }
 
 function setDentitionViewForInstance(view: DentitionView): void {
-  setDentitionViewState(view);
+  const seeds: number[] = [];
   if (view.dentition === "primary") {
-    const visible = visibleSlots();
+    const visible = visibleSlots(view);
     for (const toothNo of PRIMARY_SLOTS) {
+      if (!visible.has(toothNo)) continue;
       const current = toothState.get(toothNo);
-      if (!current) {
-        if (!visible.has(toothNo)) continue;
-        const next = defaultState();
-        next.toothSelection = "milktooth";
-        toothState.set(toothNo, next);
-        applyStateToSvg(toothNo);
-        updateToothTileNumber(toothNo);
-        continue;
-      }
-      // A newly erupted position still at the engine default gets the
-      // deciduous drawing. A charted selection (missing, caries, implant…) is
-      // never overwritten.
+      // A newly erupted position with no entry yet, or one still at the engine
+      // default, gets the deciduous drawing. A charted selection (missing,
+      // caries, implant…) is never overwritten.
       if (
-        visible.has(toothNo) &&
-        (current.toothSelection === "tooth-base" || current.toothSelection == null)
+        !current ||
+        current.toothSelection === "tooth-base" ||
+        current.toothSelection == null
       ) {
-        current.toothSelection = "milktooth";
-        applyStateToSvg(toothNo);
-        updateToothTileNumber(toothNo);
+        seeds.push(toothNo);
       }
     }
   }
-  applyDentitionVisibility();
-  notifyStateChange();
+  const apply = () => {
+    setDentitionViewState(view);
+    for (const toothNo of seeds) {
+      const next = toothState.get(toothNo) ?? defaultState();
+      next.toothSelection = "milktooth";
+      toothState.set(toothNo, next);
+      applyStateToSvg(toothNo);
+      updateToothTileNumber(toothNo);
+    }
+    applyDentitionVisibilityForInstance();
+    notifyStateChange();
+  };
+  if (seeds.length > 0) gateToothEditBatch(seeds, apply);
+  else apply();
 }
 
 /** Apply the current dentition view's visible subset to the built grid. */
@@ -8158,6 +8178,8 @@ export function initOdontogram(instanceId = "default", root?: ParentNode){
     const eventRoot = root ?? getActiveInstanceRoot();
     for (const type of [
       "pointerdown",
+      "pointermove",
+      "pointerup",
       "mousedown",
       "touchstart",
       "keydown",
@@ -8264,6 +8286,7 @@ export function destroyOdontogram(instanceId = "default"){
  * No-op before init (the provider's own init effect does the first wiring).
  */
 export function rewireControls(instanceId = getActiveInstanceId()){
+  if(!initializedInstances.has(instanceId)) return;
   activateInstance(instanceId);
   if(!isInitialized()) return;
   wireControls();
@@ -8282,6 +8305,7 @@ export function rewireControls(instanceId = getActiveInstanceId()){
  */
 export function rebuildGrid(instanceId = getActiveInstanceId()){
   return enqueueEngine(async () => {
+    if(!initializedInstances.has(instanceId)) return;
     activateInstance(instanceId);
     if(!isInitialized()) return;
     const savedSelected = new Set(selectedTeeth);

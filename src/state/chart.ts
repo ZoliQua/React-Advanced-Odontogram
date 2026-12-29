@@ -101,7 +101,7 @@ export function captureChartRuntime(): ChartRuntimeState {
 export function applyChartRuntime(state: ChartRuntimeState): void {
   charts.status = state.status;
   charts.plan = state.plan;
-  chartMode = state.chartMode;
   planInitialized = state.planInitialized;
-  toothState = charts[chartMode];
+  // Route the mode/alias swap through the single owner of that binding.
+  setActiveChartMode(state.chartMode);
 }

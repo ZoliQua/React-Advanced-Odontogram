@@ -4,10 +4,14 @@ import { createElement } from "react";
 import { render, cleanup, waitFor, act } from "@testing-library/react";
 import App from "../App";
 import {
+  __planEditedTeethForTest,
   __resetChartStateForTest,
   applyDentitionVisibility,
+  getPlanChart,
+  getPlanChanges,
   getStatusChart,
   importStatus,
+  setChartMode,
   setDentitionView,
   setToothAnatomy,
 } from "../odontogram";
@@ -120,5 +124,38 @@ describe("dentition view", () => {
     expect(
       slotCells.every((cell) => cell.getAttribute("data-odontogram-hidden") === null),
     ).toBe(true);
+  });
+
+  it("routes the milktooth seeding through the dual-chart edit gate", async () => {
+    render(createElement(App, { language: "en" }));
+    await waitForGrid();
+
+    await act(async () => {
+      importStatus({ version: "2.22", teeth: { 11: { toothSelection: "tooth-base" } } });
+    });
+    await act(async () => {
+      setChartMode("plan");
+    });
+    await act(async () => {
+      setChartMode("status");
+    });
+
+    await act(async () => {
+      setDentitionView({ dentition: "primary", visibleTeeth: [51] });
+    });
+
+    // Status seeding mirrors into the plan chart, so no phantom plan change.
+    expect(getStatusChart().teeth[11].toothSelection).toBe("milktooth");
+    expect(getPlanChart().teeth[11].toothSelection).toBe("milktooth");
+    expect(getPlanChanges()).toEqual([]);
+
+    // Plan mode: the seeded teeth are marked plan-edited.
+    await act(async () => {
+      setChartMode("plan");
+    });
+    await act(async () => {
+      setDentitionView({ dentition: "primary", visibleTeeth: [61] });
+    });
+    expect(__planEditedTeethForTest()).toContain(21);
   });
 });

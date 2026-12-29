@@ -53,6 +53,18 @@ body{
 .subtitle{font-size:12px; color:var(--muted); margin-top:2px}
 .topbar-actions{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
 .topbar-group{display:flex; align-items:center; gap:8px}
+.dentition-view-toggle{
+  display:flex; align-items:center; gap:4px; padding:4px;
+  background: var(--panel); border:1px solid var(--line); border-radius:14px;
+  box-shadow:0 6px 18px rgba(15,23,42,.10);
+}
+.dentition-view-btn{
+  border:0; background:transparent; color:var(--text);
+  padding:8px 14px; border-radius:10px; cursor:pointer; font-weight:700; font-size:13px;
+}
+.dentition-view-btn:hover{background:rgba(59,123,255,.10)}
+.dentition-view-btn.is-active{background:var(--accent); color:#fff}
+.dentition-view-btn.is-active:hover{background:var(--accent)}
 .segmented{display:flex; gap:6px}
 .btn{
   border:1px solid var(--line);
@@ -906,6 +918,11 @@ select:focus{
   background: rgba(15,23,42,.92);
   backdrop-filter: blur(10px);
 }
+.dark .dentition-view-toggle{
+  box-shadow:0 6px 18px rgba(0,0,0,.35);
+}
+.dark .dentition-view-btn:hover{background:rgba(96,165,250,.18)}
+.dark .dentition-view-btn.is-active{background:var(--accent); color:#fff}
 .dark .btn{
   background: rgba(96,165,250,.15);
 }

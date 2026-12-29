@@ -10,7 +10,7 @@ const rootEl = document.getElementById("root");
 if (rootEl) {
   createRoot(rootEl).render(
     <React.StrictMode>
-      <App enableNotes />
+      <App enableNotes showDentitionViewToggle />
     </React.StrictMode>
   );
 }

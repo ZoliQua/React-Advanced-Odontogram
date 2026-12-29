@@ -356,10 +356,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   existing 11–15/21–25/31–35/41–45 preset slots as a primary (deciduous) view. Primary FDI 51–85 maps
   onto those slots; unhidden slots are seeded with the `milktooth` selection and slots outside the
   selected dentition or visible subset are hidden, not marked missing. Existing charted selections are
-  never overwritten, and a hidden tooth keeps its findings in the exports. The `milktooth` writes go
-  through the dual-chart edit gate, so they follow the same status/plan rules as `applyPrimaryDentition()`.
+  never overwritten, and a hidden tooth keeps its findings in the exports. Switching back to `permanent`
+  restores only the selections the view seeded, and only while the tooth is still the seeded `milktooth`;
+  findings and later selection changes stay. The `milktooth` writes go through the dual-chart edit gate,
+  so they follow the same status/plan rules as `applyPrimaryDentition()`.
   On the one path where that gate asks for confirmation the write is deferred, so the call is not
-  synchronous there and the view changes only once the user accepts (#48).
+  synchronous there and the view changes only once the user accepts. The deferred write, including
+  the status-to-plan mirror, runs against the instance the call named, not whichever chart is active
+  when the user answers.
   It differs from the presets: `applyPrimaryDentition()` / `applyMixedDentition()` replace the whole
   mouth and leave the view at `permanent`; this function only switches the view on an existing chart,
   and the two do not track each other. The `Dentition` and `DentitionView` types are exported.
@@ -367,13 +371,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `"default"`), and `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`,
   `setDentitionView` and `applyDentitionVisibility` accept the matching optional id. Two mounted charts
   keep separate clinical state; omitted ids still target the default instance, so the single-chart API
-  is unchanged. Session and presentation settings remain shared. Control ids are not namespaced yet: the
-  guided tour and the perio-sidebar / export-modal label associations still resolve to the first chart,
-  so they are not supported with more than one instance. Two gaps in the isolation itself are tracked in
-  #48 and are not closed yet: a `setDentitionView()` seeding that the confirm modal defers applies to
-  whichever instance is active when the user answers, not to the id the call named; and the capture
-  listeners `initOdontogram()` registers are not removed on destroy, so a pointer event in a destroyed
-  chart's leftover DOM can make that instance active again.
+  is unchanged. Session and presentation settings remain shared. Plan-edit tracking is per instance,
+  so plan edits in one chart do not mark teeth in another. `destroyOdontogram()` removes the capture
+  listeners registered on the instance root, so a pointer event in a destroyed chart's leftover DOM
+  cannot make that instance active again. Control ids are not namespaced yet: the guided tour and the
+  perio-sidebar / export-modal label associations still resolve to the first chart, so they are not
+  supported with more than one instance. `OdontogramProvider` also accepts `showDentitionViewToggle`
+  (default `false`) to show the Permanent / Primary view switch in the topbar; the demo enables it.
 
 
 ### Security

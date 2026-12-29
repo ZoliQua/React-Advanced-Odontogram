@@ -172,6 +172,12 @@ export type OdontogramProviderProps = {
    */
   enableNotes?: boolean;
   /**
+   * Show the Permanent / Primary dentition view switch in the topbar. Default
+   * `false`. The switch calls `setDentitionView()` on the active chart; it
+   * changes the view without replacing charted teeth. The demo enables it.
+   */
+  showDentitionViewToggle?: boolean;
+  /**
    * Enable ICDAS II per-surface caries scoring (0–6). When enabled, the depth
    * selector/popup expose ICDAS codes 1–6 and the surface indicator shows a
    * numeric badge; otherwise the 3-level scale is used.
@@ -350,6 +356,7 @@ export type OdontogramUiContextValue = {
   // Active tooth-anatomy profile (drives the chart surface's `data-anatomy`).
   toothAnatomy: ToothAnatomy;
   planModeAvailable: boolean;
+  showDentitionViewToggle: boolean;
   // Right-panel card gates.
   showStatusCard: boolean;
   showOrthoCard: boolean;
@@ -430,6 +437,7 @@ function OdontogramProviderInner({
   toothTemplates,
   readOnly: readOnlyProp,
   enableNotes,
+  showDentitionViewToggle = false,
   enableIcdas,
   pulpDetailLevel,
   secondaryCariesMode,
@@ -961,6 +969,7 @@ function OdontogramProviderInner({
     selectionBorderStyle,
     toothAnatomy,
     planModeAvailable,
+    showDentitionViewToggle,
     showStatusCard,
     showOrthoCard,
     settingsState,

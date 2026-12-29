@@ -358,6 +358,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   selected dentition or visible subset are hidden, not marked missing. Existing charted selections are
   never overwritten, and a hidden tooth keeps its findings in the exports. The `milktooth` writes go
   through the dual-chart edit gate, so they follow the same status/plan rules as `applyPrimaryDentition()`.
+  On the one path where that gate asks for confirmation the write is deferred, so the call is not
+  synchronous there and the view changes only once the user accepts (#48).
   It differs from the presets: `applyPrimaryDentition()` / `applyMixedDentition()` replace the whole
   mouth and leave the view at `permanent`; this function only switches the view on an existing chart,
   and the two do not track each other. The `Dentition` and `DentitionView` types are exported.
@@ -367,7 +369,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   keep separate clinical state; omitted ids still target the default instance, so the single-chart API
   is unchanged. Session and presentation settings remain shared. Control ids are not namespaced yet: the
   guided tour and the perio-sidebar / export-modal label associations still resolve to the first chart,
-  so they are not supported with more than one instance.
+  so they are not supported with more than one instance. Two gaps in the isolation itself are tracked in
+  #48 and are not closed yet: a `setDentitionView()` seeding that the confirm modal defers applies to
+  whichever instance is active when the user answers, not to the id the call named; and the capture
+  listeners `initOdontogram()` registers are not removed on destroy, so a pointer event in a destroyed
+  chart's leftover DOM can make that instance active again.
 
 
 ### Security

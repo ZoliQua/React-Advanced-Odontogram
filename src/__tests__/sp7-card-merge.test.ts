@@ -183,6 +183,7 @@ vi.mock("../odontogram", async () => {
     exportImage: vi.fn(),
     exportSvg: vi.fn(),
     setImportFormat: vi.fn(),
+    getDentitionView: vi.fn(() => ({ dentition: "permanent" })),
     // Real export under test — not part of the imperative DOM/SVG wiring.
     __syncInflammationModVisibilityForTest: actual.__syncInflammationModVisibilityForTest,
   };

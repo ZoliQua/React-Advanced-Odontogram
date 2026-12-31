@@ -366,7 +366,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   when the user answers.
   It differs from the presets: `applyPrimaryDentition()` / `applyMixedDentition()` replace the whole
   mouth and leave the view at `permanent`; this function only switches the view on an existing chart,
-  and the two do not track each other. The `Dentition` and `DentitionView` types are exported.
+  and the two do not track each other. `getDentitionView(instanceId?)` reads the view currently in
+  effect — the counterpart a host needs to render its own toggle, since the deferral above means the
+  call it made may not have taken effect yet. It returns a COPY, so mutating the result never reaches
+  the engine. The `Dentition` and `DentitionView` types are exported.
 - **Isolated chart instances.** `OdontogramProvider` accepts an optional `instanceId` (default
   `"default"`), and `initOdontogram`, `destroyOdontogram`, `getStatusChart`, `importStatus`,
   `setDentitionView` and `applyDentitionVisibility` accept the matching optional id. Two mounted charts

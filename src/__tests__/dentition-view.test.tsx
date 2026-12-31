@@ -10,6 +10,7 @@ import {
   __resetChartStateForTest,
   acceptDualStateConfirm,
   applyDentitionVisibility,
+  getDentitionView,
   getPlanChart,
   getPlanChanges,
   getStatusChart,
@@ -195,6 +196,26 @@ describe("dentition view", () => {
     expect(getStatusChart().teeth[21].toothSelection).toBe("tooth-base");
   });
 
+  it("reports the view through the public API and hands back a copy", async () => {
+    render(createElement(App, { language: "en" }));
+    await waitForGrid();
+
+    expect(getDentitionView()).toEqual({ dentition: "permanent", visibleTeeth: undefined });
+
+    await act(async () => {
+      setDentitionView({ dentition: "primary", visibleTeeth: [51, 61] });
+    });
+    const view = getDentitionView();
+    expect(view.dentition).toBe("primary");
+    expect(view.visibleTeeth).toEqual([51, 61]);
+
+    // Mutating the result must not reach the engine.
+    view.dentition = "permanent";
+    view.visibleTeeth!.push(71);
+    expect(getDentitionView().dentition).toBe("primary");
+    expect(getDentitionView().visibleTeeth).toEqual([51, 61]);
+  });
+
   it("applies a deferred confirm write to the named instance only", async () => {
     render(
       createElement(
@@ -246,6 +267,9 @@ describe("dentition view", () => {
       setDentitionView({ dentition: "primary", visibleTeeth: [51, 61] }, "chart-b");
     });
     expect(isDualStateConfirmPending()).toBe(true);
+    // The view is deferred with the write: until the user answers, the public
+    // getter still reports the previous view, on the named instance.
+    expect(getDentitionView("chart-b").dentition).toBe("permanent");
     expect(getStatusChart("chart-b").teeth[11].toothSelection).toBe("tooth-base");
     expect(getStatusChart("chart-a").teeth[11]?.toothSelection).not.toBe("milktooth");
 
@@ -254,6 +278,8 @@ describe("dentition view", () => {
       acceptDualStateConfirm();
     });
     expect(isDualStateConfirmPending()).toBe(false);
+    expect(getDentitionView("chart-b").dentition).toBe("primary");
+    expect(getDentitionView("chart-a").dentition).toBe("permanent");
     expect(getStatusChart("chart-b").teeth[11].toothSelection).toBe("milktooth");
     expect(getStatusChart("chart-b").teeth[21].toothSelection).toBe("milktooth");
     expect(getStatusChart("chart-a").teeth[11]?.toothSelection).not.toBe("milktooth");

@@ -178,7 +178,7 @@ function Workspace() {
 }
 ```
 
-يأخذ `OdontogramProvider` نفس خصائص `OdontogramShell`. ويتوفّر خطّاف `useOdontogramUi()` (والنوع `OdontogramUiContextValue`) لبناء أسطحك الخاصة. يقبل `OdontogramProvider` معرّف `instanceId` اختياريًا (الافتراضي `"default"`) لتحتفظ عدة مخططات مركّبة بحالة سريرية منفصلة؛ وتقبل الدوال الآمرة `initOdontogram` و`destroyOdontogram` و`getStatusChart` و`importStatus` و`setDentitionView` و`applyDentitionVisibility` المعرّف المطابق. يبقى لوح تحكّم تفاعلي كامل واحد لكل صفحة هو التخطيط المقصود، لأن معرّفات عناصر التحكّم تبقى عامة على المستند. يمكن تركيب الأسطح وإزالتها عند الحاجة — فهي تُعيد الارتباط تلقائيًا عند إعادة التركيب. أما `OdontogramShell` نفسه فلم يتغيّر — فهو بالضبط هذا التركيب في الترتيب الافتراضي.
+يأخذ `OdontogramProvider` نفس خصائص `OdontogramShell`. ويتوفّر خطّاف `useOdontogramUi()` (والنوع `OdontogramUiContextValue`) لبناء أسطحك الخاصة. يقبل `OdontogramProvider` معرّف `instanceId` اختياريًا (الافتراضي `"default"`) لتحتفظ عدة مخططات مركّبة بحالة سريرية منفصلة؛ وتقبل الدوال الآمرة `initOdontogram` و`destroyOdontogram` و`getStatusChart` و`importStatus` و`setDentitionView` و`getDentitionView` و`applyDentitionVisibility` المعرّف المطابق. يبقى لوح تحكّم تفاعلي كامل واحد لكل صفحة هو التخطيط المقصود، لأن معرّفات عناصر التحكّم تبقى عامة على المستند. يمكن تركيب الأسطح وإزالتها عند الحاجة — فهي تُعيد الارتباط تلقائيًا عند إعادة التركيب. أما `OdontogramShell` نفسه فلم يتغيّر — فهو بالضبط هذا التركيب في الترتيب الافتراضي.
 
 ولمزيد من دقّة التركيب، تُصدَّر أيضًا بطاقات التحكّم الفردية — `OrthodonticsCard` و`StatusesCard` و`CariesCard` و`FillingsCard` و`RootPeriodontiumCard` و`DiagnosesCard` و`ToothDetailsCard` — وكلٌّ منها مكوّن تصريحي مستقل يقرأ ويكتب الجلسة المشتركة عبر واجهة برمجة المحرّك (ويُصدَّر خطّاف `useEngineState()` لبناء بطاقاتك الخاصة). ركّب فقط البطاقات التي يحتاجها تخطيط معيّن، بأي ترتيب، ضمن `OdontogramProvider` واحد. كذلك يُصدَّر الشريط الجانبي لسياق دواعم السن وحوار تشخيصات الحالة — `PerioSidebar` و`CaseDiagnosesModal` — حتى يتمكّن أي تخطيط يستبدل الغلاف من عرضهما معًا.
 
@@ -655,6 +655,7 @@ npm run docs           # توليد توثيق TypeDoc داخل docs/
 | `initOdontogram()` | تهيئة المحرك ورسم كل الأسنان |
 | `destroyOdontogram()` | تنظيف المحرك وإزالة مستمعي الأحداث |
 | `setDentitionView(view, instanceId?)` | اختيار عرض الأسنان: `permanent`، أو `primary` مع مجموعة فرعية اختيارية `visibleTeeth`. يربط `primary` أرقام FDI اللبنية 51–85 بفتحات الإعداد المسبق 11–45، ويملأ الفتحات الظاهرة باختيار الأسنان اللبنية، ويخفي الفتحات غير الظاهرة دون وسمها بالمفقودة؛ ولا يُستبدل أي اختيار مسجّل سابقًا |
+| `getDentitionView(instanceId?)` | عرض الأسنان الساري حاليًا — نظير `setDentitionView()` لمضيف يعرض مبدّله الخاص. يُعيد نسخة؛ أعد قراءته عند تغيّر الحالة، لأن `setDentitionView()` يُؤجَّل خلف تأكيد المخططين في المسار الموثَّق الوحيد |
 | `applyDentitionVisibility(instanceId?)` | إعادة تطبيق ظهور عرض الأسنان الحالي على الشبكة المرسومة (تحصل الفتحات المخفية على `data-odontogram-hidden`) |
 | `setNumberingSystem(system)` | التبديل بين FDI والعالمي وبالمر |
 | `clearSelection()` | إلغاء تحديد كل الأسنان |

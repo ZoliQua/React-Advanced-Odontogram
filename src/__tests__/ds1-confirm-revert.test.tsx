@@ -184,6 +184,7 @@ vi.mock("../odontogram", async () => {
     exportImage: vi.fn(),
     exportSvg: vi.fn(),
     setImportFormat: vi.fn(),
+    getDentitionView: vi.fn(() => ({ dentition: "permanent" })),
     // REAL functions under test — the gate, confirm resolution, mode switch,
     // single-tooth mobility mutator, state-change bus, and the DS-1 seams.
     onStateChange: actual.onStateChange,

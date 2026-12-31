@@ -181,6 +181,7 @@ vi.mock('../odontogram', () => ({
   exportImage: vi.fn(),
   exportSvg: vi.fn(),
   setImportFormat: vi.fn(),
+  getDentitionView: vi.fn(() => ({ dentition: "permanent" })),
 }));
 
 describe('Arabic RTL layout', () => {

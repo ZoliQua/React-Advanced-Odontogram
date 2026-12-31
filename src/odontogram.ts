@@ -52,7 +52,7 @@ import { caseMeta, getCaseMeta, resetCaseMeta, caseMetaIsEmpty, serializeCaseMet
 // ---- Dual-chart core (extracted to ./state/chart) ----
 // `toothState` is a LIVE BINDING for the active chart; only setActiveChartMode rebinds it.
 import { charts, toothState, chartMode, planInitialized, planEditedTeeth, getChartMode, setActiveChartMode, setPlanInitialized, cloneChart, type ChartMode } from "./state/chart";
-import { PRIMARY_SLOTS, clearDentitionSeeds, getDentitionSeedsSnapshot, getDentitionView, isToothVisible, recordDentitionSeeds, resetDentitionView, setDentitionViewState, visibleSlots, type DentitionView } from "./state/dentition";
+import { PRIMARY_SLOTS, clearDentitionSeeds, getDentitionSeedsSnapshot, getDentitionView as getDentitionViewState, isToothVisible, recordDentitionSeeds, resetDentitionView, setDentitionViewState, visibleSlots, type DentitionView } from "./state/dentition";
 import { activateInstance, getActiveInstanceId, getActiveInstanceRoot, registerInstanceRoot, removeInstance, resetInstancesForTest, withInstance } from "./state/instances";
 // ---- Tooth numbering (extracted to ./state/numbering) ----
 export { formatToothLabel } from "./state/numbering";
@@ -4706,6 +4706,27 @@ export function resetMouth(): void {
  * its own dentition toggle should listen for state changes and check
  * `isDualStateConfirmPending()`, rather than assume the call took effect.
  */
+/**
+ * The dentition view currently in effect on an instance — the counterpart of
+ * {@link setDentitionView}, so a host that renders its own dentition toggle can
+ * read the engine's view instead of tracking a copy of it.
+ *
+ * Returns a COPY: `visibleTeeth` is a fresh array and mutating the result never
+ * reaches the engine. Re-read it on a state change (`onStateChange`), because
+ * `setDentitionView()` is deferred behind the dual-chart confirm modal on the
+ * one path that path documents — until the user answers, this still reports the
+ * previous view, and a cancel leaves it there for good.
+ */
+export function getDentitionView(instanceId?: string): DentitionView {
+  return withInstance(instanceId, () => {
+    const view = getDentitionViewState();
+    return {
+      dentition: view.dentition,
+      visibleTeeth: view.visibleTeeth ? [...view.visibleTeeth] : undefined,
+    };
+  });
+}
+
 export function setDentitionView(view: DentitionView, instanceId?: string): void {
   withInstance(instanceId, () => setDentitionViewForInstance(view, instanceId));
 }
@@ -4780,7 +4801,7 @@ function applyDentitionVisibilityForInstance(): void {
   grid.querySelectorAll<HTMLElement>("[data-tooth]").forEach((cell) => {
     const toothNo = Number(cell.getAttribute("data-tooth"));
     if (!Number.isFinite(toothNo)) return;
-    const hidden = !isToothVisible(toothNo, getDentitionView());
+    const hidden = !isToothVisible(toothNo, getDentitionViewState());
     if (hidden) cell.setAttribute("data-odontogram-hidden", "true");
     else cell.removeAttribute("data-odontogram-hidden");
   });

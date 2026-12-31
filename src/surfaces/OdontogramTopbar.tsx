@@ -11,8 +11,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useOdontogramUi } from "../OdontogramContext";
 import { startIntroTour } from "../tour";
-import { setImportFormat, setDentitionView } from "../odontogram";
-import { getDentitionView } from "../state/dentition";
+import { setImportFormat, setDentitionView, getDentitionView } from "../odontogram";
 import { useEngineState } from "./useEngineState";
 import type { Language } from "../i18n/languages";
 // Brand logo — `?inline` forces a base64 data URI so it is bundled into the

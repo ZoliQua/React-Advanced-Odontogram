@@ -245,6 +245,7 @@ vi.mock("../odontogram", async () => {
     exportImage: vi.fn(),
     exportSvg: vi.fn(),
     setImportFormat: vi.fn(),
+    getDentitionView: vi.fn(() => ({ dentition: "permanent" })),
     onStateChange: actual.onStateChange,
     openPerioOverlay: actual.openPerioOverlay,
     closePerioOverlay: actual.closePerioOverlay,

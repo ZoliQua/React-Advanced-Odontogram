@@ -94,6 +94,51 @@ describe("per-instance runtime", () => {
     expect(getStatusChart("chart-a").teeth[11].toothSelection).toBe("implant");
   });
 
+  it("stops listening to a destroyed chart", async () => {
+    const tree = (withB: boolean) =>
+      createElement(
+        "div",
+        null,
+        createElement(
+          OdontogramProvider,
+          { language: "en", instanceId: "chart-a" },
+          createElement(OdontogramChartSurface),
+        ),
+        withB
+          ? createElement(
+              OdontogramProvider,
+              { language: "en", instanceId: "chart-b" },
+              createElement(OdontogramChartSurface),
+            )
+          : null,
+      );
+
+    const { rerender } = render(tree(true));
+    await waitFor(() => {
+      expect(document.querySelectorAll(".odontogram-root")).toHaveLength(2);
+      expect(gridIn(0)?.childElementCount).toBeGreaterThan(0);
+      expect(gridIn(1)?.childElementCount).toBeGreaterThan(0);
+    });
+
+    const cellA = gridIn(0)!.querySelector<HTMLElement>('[data-tooth="16"]');
+    const cellB = gridIn(1)!.querySelector<HTMLElement>('[data-tooth="16"]');
+    expect(cellA).toBeTruthy();
+    expect(cellB).toBeTruthy();
+
+    rerender(tree(false));
+    await waitFor(() => {
+      expect(document.querySelectorAll(".odontogram-root")).toHaveLength(1);
+    });
+
+    // Make chart-a active, then fire an event in chart-b's leftover DOM.
+    fireEvent.pointerDown(cellA!);
+    fireEvent.pointerDown(cellB!);
+
+    // The stale listener must not revive chart-b and steal the id-less call.
+    importStatus({ version: "2.22", teeth: { 16: { toothSelection: "implant" } } });
+    expect(getStatusChart("chart-a").teeth[16].toothSelection).toBe("implant");
+  });
+
   it("activates the instance that receives a pointer event", async () => {
     render(
       createElement(

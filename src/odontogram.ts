@@ -51,8 +51,8 @@ import { notifyStateChange, setPostNotifyHook } from "./state/notify";
 import { caseMeta, getCaseMeta, resetCaseMeta, caseMetaIsEmpty, serializeCaseMeta, hydrateCaseMeta, caseContextSummaryFragment, caseDiagnosesSummaryFragment } from "./state/caseMeta";
 // ---- Dual-chart core (extracted to ./state/chart) ----
 // `toothState` is a LIVE BINDING for the active chart; only setActiveChartMode rebinds it.
-import { charts, toothState, chartMode, planInitialized, getChartMode, setActiveChartMode, setPlanInitialized, cloneChart, type ChartMode } from "./state/chart";
-import { PRIMARY_SLOTS, getDentitionView, isToothVisible, resetDentitionView, setDentitionViewState, visibleSlots, type DentitionView } from "./state/dentition";
+import { charts, toothState, chartMode, planInitialized, planEditedTeeth, getChartMode, setActiveChartMode, setPlanInitialized, cloneChart, type ChartMode } from "./state/chart";
+import { PRIMARY_SLOTS, clearDentitionSeeds, getDentitionSeedsSnapshot, getDentitionView, isToothVisible, recordDentitionSeeds, resetDentitionView, setDentitionViewState, visibleSlots, type DentitionView } from "./state/dentition";
 import { activateInstance, getActiveInstanceId, getActiveInstanceRoot, registerInstanceRoot, removeInstance, resetInstancesForTest, withInstance } from "./state/instances";
 // ---- Tooth numbering (extracted to ./state/numbering) ----
 export { formatToothLabel } from "./state/numbering";
@@ -390,9 +390,10 @@ export {
 // (rather than silently overwriting the plan by mirroring). A tooth NOT in this
 // set still has its plan tracking status, so a status edit safely mirrors into
 // plan (keeping the two charts in sync until the user deliberately plans that
-// tooth). Cleared whenever the plan is (re)initialized, reset, or replaced by
-// an import — a fresh plan carries no plan-edits.
-const planEditedTeeth = new Set<number>();
+// tooth). The set lives in the per-instance chart runtime (./state/chart), so
+// plan edits in one instance do not mark teeth in another. Cleared whenever the
+// plan is (re)initialized, reset, or replaced by an import — a fresh plan
+// carries no plan-edits.
 
 /** Deep-copy tooth `toothNo`'s STATUS state into the PLAN chart via the proven
  *  serializeState -> hydrateState round-trip (fresh Maps/Sets, no shared refs —
@@ -448,7 +449,7 @@ setToothEditGate(gateToothEdit);
  *  A batch touching >=1 plan-edited tooth is CONFIRMED ONCE before applying
  *  (accept applies all + mirrors the un-planned teeth; cancel applies none +
  *  re-syncs the active tooth's controls). */
-function gateToothEditBatch(toothNos: number[], applyFn: () => void): void {
+function gateToothEditBatch(toothNos: number[], applyFn: () => void, instanceId?: string): void {
   if(chartMode === "plan"){
     applyFn();
     for(const toothNo of toothNos) planEditedTeeth.add(toothNo);
@@ -468,9 +469,13 @@ function gateToothEditBatch(toothNos: number[], applyFn: () => void): void {
   // ONCE before applying. Otherwise apply immediately and mirror the un-planned
   // teeth (planned teeth diverge, un-planned mirror).
   if(toothNos.some(toothNo => planEditedTeeth.has(toothNo))){
+    // The confirm modal is asynchronous: `withInstance()` from the public entry
+    // point has already restored the previous instance by the time the user
+    // answers. Run the whole write, and the cancel revert, against the instance
+    // the call named.
     requestDualStateConfirm(
-      () => { applyFn(); mirrorUnplanned(); },
-      revertActiveControls,
+      () => { withInstance(instanceId, () => { applyFn(); mirrorUnplanned(); }); },
+      () => { withInstance(instanceId, revertActiveControls); },
     );
     return;
   }
@@ -3708,6 +3713,7 @@ export function __getPlanStateForTest(toothNo: number): Record<string, unknown> 
  *  leaking `planInitialized`/chart contents across tests in the same module
  *  instance. Not part of the public API. */
 export function __resetChartStateForTest(): void {
+  removeAllCaptureListeners();
   initializedInstances.clear();
   initTokens.clear();
   resetInstancesForTest();
@@ -4679,7 +4685,9 @@ export function resetMouth(): void {
  * into the plan chart (or ask for confirmation if any is plan-edited).
  *
  * This is a VIEW operation: it never clears a charted condition. A hidden tooth
- * keeps its findings and still appears in exports. Apply it after
+ * keeps its findings and still appears in exports. Switching back to `permanent`
+ * restores only the selections this function seeded (when the tooth is still the
+ * seeded `milktooth`); findings and later selection changes stay. Apply it after
  * `initOdontogram()` and before or after `importStatus()`; hidden attributes
  * survive hydration because `importStatus` repaints teeth without rebuilding
  * the grid.
@@ -4690,13 +4698,21 @@ export function resetMouth(): void {
  * the view on a chart that already has findings, and the presets to start a
  * fresh primary or mixed case. The two do not track each other: the presets do
  * not change the view, and switching the view does not undo a preset.
+ *
+ * In status mode, when the plan is initialized and any seed slot is already
+ * plan-edited, the edit gate asks for confirmation and defers the write. On
+ * that path this call returns before the view changes. The view changes only
+ * when the user accepts, and never when the user cancels. A host that shows
+ * its own dentition toggle should listen for state changes and check
+ * `isDualStateConfirmPending()`, rather than assume the call took effect.
  */
 export function setDentitionView(view: DentitionView, instanceId?: string): void {
-  withInstance(instanceId, () => setDentitionViewForInstance(view));
+  withInstance(instanceId, () => setDentitionViewForInstance(view, instanceId));
 }
 
-function setDentitionViewForInstance(view: DentitionView): void {
-  const seeds: number[] = [];
+function setDentitionViewForInstance(view: DentitionView, instanceId?: string): void {
+  const seeds: Array<{ toothNo: number; previousSelection: string | null }> = [];
+  const restores: Array<{ toothNo: number; previousSelection: string | null }> = [];
   if (view.dentition === "primary") {
     const visible = visibleSlots(view);
     for (const toothNo of PRIMARY_SLOTS) {
@@ -4710,23 +4726,46 @@ function setDentitionViewForInstance(view: DentitionView): void {
         current.toothSelection === "tooth-base" ||
         current.toothSelection == null
       ) {
-        seeds.push(toothNo);
+        seeds.push({ toothNo, previousSelection: current?.toothSelection ?? null });
+      }
+    }
+  } else {
+    for (const [toothNo, previousSelection] of getDentitionSeedsSnapshot()) {
+      const current = toothState.get(toothNo);
+      if (current && current.toothSelection === "milktooth") {
+        restores.push({ toothNo, previousSelection });
       }
     }
   }
   const apply = () => {
     setDentitionViewState(view);
-    for (const toothNo of seeds) {
-      const next = toothState.get(toothNo) ?? defaultState();
-      next.toothSelection = "milktooth";
-      toothState.set(toothNo, next);
-      applyStateToSvg(toothNo);
-      updateToothTileNumber(toothNo);
+    if (view.dentition === "primary") {
+      recordDentitionSeeds(seeds);
+      for (const { toothNo } of seeds) {
+        const next = toothState.get(toothNo) ?? defaultState();
+        next.toothSelection = "milktooth";
+        toothState.set(toothNo, next);
+        applyStateToSvg(toothNo);
+        updateToothTileNumber(toothNo);
+      }
+    } else {
+      for (const { toothNo, previousSelection } of restores) {
+        const current = toothState.get(toothNo);
+        if (!current || current.toothSelection !== "milktooth") continue;
+        current.toothSelection = previousSelection ?? "tooth-base";
+        toothState.set(toothNo, current);
+        applyStateToSvg(toothNo);
+        updateToothTileNumber(toothNo);
+      }
+      clearDentitionSeeds();
     }
     applyDentitionVisibilityForInstance();
     notifyStateChange();
   };
-  if (seeds.length > 0) gateToothEditBatch(seeds, apply);
+  const gatedTeeth = view.dentition === "primary"
+    ? seeds.map((seed) => seed.toothNo)
+    : restores.map((restore) => restore.toothNo);
+  if (gatedTeeth.length > 0) gateToothEditBatch(gatedTeeth, apply, instanceId);
   else apply();
 }
 
@@ -7596,6 +7635,37 @@ const initializedInstances = new Set<string>();
 const initTokens = new Map<string, number>();
 let engineQueue: Promise<unknown> = Promise.resolve();
 
+const CAPTURE_EVENT_TYPES = [
+  "pointerdown",
+  "pointermove",
+  "pointerup",
+  "mousedown",
+  "touchstart",
+  "keydown",
+  "input",
+  "change",
+  "click",
+] as const;
+
+// Capture listeners registered on each instance root. Kept so destroy can
+// remove them before the root leaves the instance registry.
+const captureListeners = new Map<string, { root: ParentNode; handler: () => void }>();
+
+function removeCaptureListeners(instanceId: string): void {
+  const registration = captureListeners.get(instanceId);
+  if (!registration) return;
+  for (const type of CAPTURE_EVENT_TYPES) {
+    registration.root.removeEventListener(type, registration.handler, true);
+  }
+  captureListeners.delete(instanceId);
+}
+
+function removeAllCaptureListeners(): void {
+  for (const instanceId of Array.from(captureListeners.keys())) {
+    removeCaptureListeners(instanceId);
+  }
+}
+
 function isInitialized(): boolean {
   return initializedInstances.has(getActiveInstanceId());
 }
@@ -8176,19 +8246,12 @@ export function initOdontogram(instanceId = "default", root?: ParentNode){
     // An event inside one chart must load that chart's runtime before the
     // engine's handlers run. Capture phase fires before every target listener.
     const eventRoot = root ?? getActiveInstanceRoot();
-    for (const type of [
-      "pointerdown",
-      "pointermove",
-      "pointerup",
-      "mousedown",
-      "touchstart",
-      "keydown",
-      "input",
-      "change",
-      "click",
-    ]) {
-      eventRoot.addEventListener(type, () => activateInstance(instanceId), true);
+    removeCaptureListeners(instanceId);
+    const handler = () => activateInstance(instanceId);
+    for (const type of CAPTURE_EVENT_TYPES) {
+      eventRoot.addEventListener(type, handler, true);
     }
+    captureListeners.set(instanceId, { root: eventRoot, handler });
     initializedInstances.add(instanceId);
     const token = nextInitToken();
     wireControls();
@@ -8220,6 +8283,7 @@ export function initOdontogram(instanceId = "default", root?: ParentNode){
  */
 export function destroyOdontogram(instanceId = "default"){
   activateInstance(instanceId);
+  removeCaptureListeners(instanceId);
   if(!isInitialized()) return;
   initializedInstances.delete(instanceId);
   nextInitToken();

@@ -11,7 +11,9 @@
 import { useEffect, useRef, useState } from "react";
 import { useOdontogramUi } from "../OdontogramContext";
 import { startIntroTour } from "../tour";
-import { setImportFormat } from "../odontogram";
+import { setImportFormat, setDentitionView } from "../odontogram";
+import { getDentitionView } from "../state/dentition";
+import { useEngineState } from "./useEngineState";
 import type { Language } from "../i18n/languages";
 // Brand logo — `?inline` forces a base64 data URI so it is bundled into the
 // library (self-contained, no runtime asset fetch).
@@ -42,6 +44,7 @@ export default function OdontogramTopbar() {
     isDark,
     toggleDark,
     currentNumbering,
+    showDentitionViewToggle,
     settingsOpen,
     setSettingsOpen,
     exportPngOn,
@@ -61,6 +64,7 @@ export default function OdontogramTopbar() {
   const exportRef = useRef<HTMLDivElement | null>(null);
   const [importOpen, setImportOpen] = useState(false);
   const importRef = useRef<HTMLDivElement | null>(null);
+  const dentitionView = useEngineState(() => getDentitionView().dentition);
 
   useEffect(() => {
     const handler = (event: MouseEvent) => {
@@ -88,6 +92,24 @@ export default function OdontogramTopbar() {
             <div className="subtitle">{`${t("app.subtitleLang")} ${t("app.subtitleNumbering." + currentNumbering)} ${t(isDark ? "app.subtitleMode.dark" : "app.subtitleMode.light")}`}</div>
           </div>
         </div>
+        {showDentitionViewToggle && (
+          <div id="dentitionViewToggle" className="dentition-view-toggle" role="group" aria-label={t("dentition.view")}>
+            <button
+              id="btnDentitionViewPermanent"
+              type="button"
+              className={"dentition-view-btn" + (dentitionView === "permanent" ? " is-active" : "")}
+              aria-pressed={dentitionView === "permanent"}
+              onClick={() => setDentitionView({ dentition: "permanent" })}
+            >{t("dentition.permanentView")}</button>
+            <button
+              id="btnDentitionViewPrimary"
+              type="button"
+              className={"dentition-view-btn" + (dentitionView === "primary" ? " is-active" : "")}
+              aria-pressed={dentitionView === "primary"}
+              onClick={() => setDentitionView({ dentition: "primary" })}
+            >{t("dentition.primaryView")}</button>
+          </div>
+        )}
         <div className="topbar-actions">
           <button className="btn-theme" onClick={() => startIntroTour()} title={t("intro.start")} aria-label={t("intro.start")}>
             {/* Play-in-circle: reads as "start the guided tour". */}

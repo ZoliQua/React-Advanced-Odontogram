@@ -47,6 +47,36 @@ function normalizeVisible(toothNo: number, dentition: Dentition): number {
 
 let currentView: DentitionView = { dentition: "permanent" };
 
+// Slots seeded by `setDentitionView("primary")`, with the toothSelection each
+// slot had before seeding. Switching back to permanent restores only these
+// slots (and only when the selection is still the seeded milktooth), so a
+// charted condition or a later selection change is never overwritten.
+export type SeededDentitionSelection = string | null;
+const seededSelections = new Map<number, SeededDentitionSelection>();
+
+export function recordDentitionSeeds(
+  seeds: Array<{ toothNo: number; previousSelection: SeededDentitionSelection }>,
+): void {
+  for (const seed of seeds) {
+    if (!seededSelections.has(seed.toothNo)) {
+      seededSelections.set(seed.toothNo, seed.previousSelection);
+    }
+  }
+}
+
+export function getDentitionSeedsSnapshot(): Map<number, SeededDentitionSelection> {
+  return new Map(seededSelections);
+}
+
+export function setDentitionSeeds(seeds: Map<number, SeededDentitionSelection>): void {
+  seededSelections.clear();
+  for (const [toothNo, selection] of seeds) seededSelections.set(toothNo, selection);
+}
+
+export function clearDentitionSeeds(): void {
+  seededSelections.clear();
+}
+
 export function getDentitionView(): DentitionView {
   return currentView;
 }
@@ -60,6 +90,7 @@ export function setDentitionViewState(view: DentitionView): void {
 
 export function resetDentitionView(): void {
   currentView = { dentition: "permanent" };
+  seededSelections.clear();
 }
 
 /** The engine slots that should render for the current view. */

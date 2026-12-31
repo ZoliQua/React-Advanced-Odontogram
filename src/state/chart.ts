@@ -40,6 +40,11 @@ export let chartMode: ChartMode = "status";
 // plan edits are never silently overwritten by re-cloning from status).
 export let planInitialized = false;
 
+// Teeth explicitly edited in plan mode. Runtime-only (never serialized) and
+// kept with the chart runtime so plan edits in one instance do not mark teeth
+// in another. Cleared whenever the plan is (re)initialized, reset, or replaced.
+export let planEditedTeeth = new Set<number>();
+
 /** Current active chart mode ("status" | "plan"). */
 export function getChartMode(): ChartMode { return chartMode; }
 
@@ -78,6 +83,7 @@ export type ChartRuntimeState = {
   plan: Map<Any, Any>;
   chartMode: ChartMode;
   planInitialized: boolean;
+  planEditedTeeth: Set<number>;
 };
 
 export function createDefaultChartRuntime(): ChartRuntimeState {
@@ -86,6 +92,7 @@ export function createDefaultChartRuntime(): ChartRuntimeState {
     plan: new Map(),
     chartMode: "status",
     planInitialized: false,
+    planEditedTeeth: new Set(),
   };
 }
 
@@ -95,6 +102,7 @@ export function captureChartRuntime(): ChartRuntimeState {
     plan: charts.plan,
     chartMode,
     planInitialized,
+    planEditedTeeth,
   };
 }
 
@@ -102,6 +110,7 @@ export function applyChartRuntime(state: ChartRuntimeState): void {
   charts.status = state.status;
   charts.plan = state.plan;
   planInitialized = state.planInitialized;
+  planEditedTeeth = state.planEditedTeeth;
   // Route the mode/alias swap through the single owner of that binding.
   setActiveChartMode(state.chartMode);
 }

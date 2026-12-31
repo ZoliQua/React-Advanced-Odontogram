@@ -1,18 +1,23 @@
 // Primary dentition view: public API behaviour on a real rendered chart.
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { createElement } from "react";
-import { render, cleanup, waitFor, act } from "@testing-library/react";
+import { render, cleanup, waitFor, act, fireEvent } from "@testing-library/react";
 import App from "../App";
+import { OdontogramProvider } from "../OdontogramContext";
+import OdontogramChartSurface from "../surfaces/OdontogramChartSurface";
 import {
   __planEditedTeethForTest,
   __resetChartStateForTest,
+  acceptDualStateConfirm,
   applyDentitionVisibility,
   getPlanChart,
   getPlanChanges,
   getStatusChart,
   importStatus,
+  isDualStateConfirmPending,
   setChartMode,
   setDentitionView,
+  setPerioSite,
   setToothAnatomy,
 } from "../odontogram";
 
@@ -64,6 +69,10 @@ function cellsFor(toothNo: number): HTMLElement[] {
   return Array.from(document.querySelectorAll<HTMLElement>(`[data-tooth="${toothNo}"]`));
 }
 
+function gridIn(index: number): HTMLElement | null {
+  return document.querySelectorAll<HTMLElement>("#toothGrid")[index] ?? null;
+}
+
 describe("dentition view", () => {
   it("seeds visible primary slots, hides the rest and never overwrites charted state", async () => {
     render(createElement(App, { language: "en" }));
@@ -105,6 +114,9 @@ describe("dentition view", () => {
     await act(async () => {
       setDentitionView({ dentition: "permanent" });
     });
+    // The seeded milk tooth is restored; the charted implant is kept.
+    expect(getStatusChart().teeth[21].toothSelection).toBe("tooth-base");
+    expect(getStatusChart().teeth[11].toothSelection).toBe("implant");
     for (const toothNo of [13, 16]) {
       expect(
         cellsFor(toothNo).every((cell) => cell.getAttribute("data-odontogram-hidden") === null),
@@ -157,5 +169,103 @@ describe("dentition view", () => {
       setDentitionView({ dentition: "primary", visibleTeeth: [61] });
     });
     expect(__planEditedTeethForTest()).toContain(21);
+  });
+
+  it("shows the demo dentition view switch and switches the view", async () => {
+    render(createElement(App, { language: "en", showDentitionViewToggle: true }));
+    await waitForGrid();
+
+    const permanent = document.getElementById("btnDentitionViewPermanent") as HTMLButtonElement;
+    const primary = document.getElementById("btnDentitionViewPrimary") as HTMLButtonElement;
+    expect(permanent).toBeTruthy();
+    expect(primary).toBeTruthy();
+    expect(permanent.getAttribute("aria-pressed")).toBe("true");
+    expect(primary.getAttribute("aria-pressed")).toBe("false");
+
+    fireEvent.click(primary);
+    expect(primary.getAttribute("aria-pressed")).toBe("true");
+    expect(permanent.getAttribute("aria-pressed")).toBe("false");
+    expect(getStatusChart().teeth[11].toothSelection).toBe("milktooth");
+    expect(cellsFor(16).every((cell) => cell.getAttribute("data-odontogram-hidden") === "true")).toBe(true);
+
+    fireEvent.click(permanent);
+    expect(permanent.getAttribute("aria-pressed")).toBe("true");
+    expect(cellsFor(16).every((cell) => cell.getAttribute("data-odontogram-hidden") === null)).toBe(true);
+    expect(getStatusChart().teeth[11].toothSelection).toBe("tooth-base");
+    expect(getStatusChart().teeth[21].toothSelection).toBe("tooth-base");
+  });
+
+  it("applies a deferred confirm write to the named instance only", async () => {
+    render(
+      createElement(
+        "div",
+        null,
+        createElement(
+          OdontogramProvider,
+          { language: "en", instanceId: "chart-a" },
+          createElement(OdontogramChartSurface),
+        ),
+        createElement(
+          OdontogramProvider,
+          { language: "en", instanceId: "chart-b" },
+          createElement(OdontogramChartSurface),
+        ),
+      ),
+    );
+
+    await waitFor(() => {
+      expect(document.querySelectorAll(".odontogram-root")).toHaveLength(2);
+      expect(gridIn(0)?.childElementCount).toBeGreaterThan(0);
+      expect(gridIn(1)?.childElementCount).toBeGreaterThan(0);
+    });
+
+    const cellA = gridIn(0)!.querySelector<HTMLElement>('[data-tooth="11"]');
+    const cellB = gridIn(1)!.querySelector<HTMLElement>('[data-tooth="11"]');
+    expect(cellA).toBeTruthy();
+    expect(cellB).toBeTruthy();
+
+    // Plan-edit slot 11 in chart-b, then return chart-b to status mode.
+    fireEvent.pointerDown(cellB!);
+    await act(async () => {
+      importStatus({ version: "2.22", teeth: { 11: { toothSelection: "tooth-base" } } }, "chart-b");
+    });
+    fireEvent.pointerDown(cellB!);
+    await act(async () => {
+      setChartMode("plan");
+      setPerioSite(11, "MB", { pd: 5 });
+      setChartMode("status");
+    });
+    expect(__planEditedTeethForTest()).toContain(11);
+
+    // Switch the active chart to chart-a. Its plan-edit set stays empty.
+    fireEvent.pointerDown(cellA!);
+    expect(__planEditedTeethForTest()).not.toContain(11);
+
+    // Chart-b seeding is deferred because slot 11 is plan-edited there.
+    await act(async () => {
+      setDentitionView({ dentition: "primary", visibleTeeth: [51, 61] }, "chart-b");
+    });
+    expect(isDualStateConfirmPending()).toBe(true);
+    expect(getStatusChart("chart-b").teeth[11].toothSelection).toBe("tooth-base");
+    expect(getStatusChart("chart-a").teeth[11]?.toothSelection).not.toBe("milktooth");
+
+    // Accept while chart-a is active: both seeds and the unplanned mirror belong to chart-b.
+    await act(async () => {
+      acceptDualStateConfirm();
+    });
+    expect(isDualStateConfirmPending()).toBe(false);
+    expect(getStatusChart("chart-b").teeth[11].toothSelection).toBe("milktooth");
+    expect(getStatusChart("chart-b").teeth[21].toothSelection).toBe("milktooth");
+    expect(getStatusChart("chart-a").teeth[11]?.toothSelection).not.toBe("milktooth");
+    expect(getStatusChart("chart-a").teeth[21]?.toothSelection).not.toBe("milktooth");
+
+    fireEvent.pointerDown(cellB!);
+    const planB = getPlanChart();
+    expect(planB.teeth[11].toothSelection).toBe("tooth-base");
+    expect(planB.teeth[21].toothSelection).toBe("milktooth");
+
+    fireEvent.pointerDown(cellA!);
+    const planA = getPlanChart();
+    expect(planA.teeth[21]?.toothSelection).not.toBe("milktooth");
   });
 });

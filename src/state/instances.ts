@@ -17,15 +17,19 @@ import {
   type ChartRuntimeState,
 } from "./chart";
 import {
+  getDentitionSeedsSnapshot,
   getDentitionView,
   resetDentitionView,
+  setDentitionSeeds,
   setDentitionViewState,
   type DentitionView,
+  type SeededDentitionSelection,
 } from "./dentition";
 
 type InstanceRuntime = {
   chart: ChartRuntimeState;
   dentition: DentitionView;
+  dentitionSeeds: Map<number, SeededDentitionSelection>;
 };
 
 const runtimes = new Map<string, InstanceRuntime>();
@@ -38,6 +42,7 @@ function runtimeFor(id: string): InstanceRuntime {
   const created: InstanceRuntime = {
     chart: createDefaultChartRuntime(),
     dentition: { dentition: "permanent" },
+    dentitionSeeds: new Map(),
   };
   runtimes.set(id, created);
   return created;
@@ -52,12 +57,14 @@ function saveActive(): void {
       ? [...getDentitionView().visibleTeeth!]
       : undefined,
   };
+  runtime.dentitionSeeds = getDentitionSeedsSnapshot();
 }
 
 function load(id: string): void {
   const runtime = runtimeFor(id);
   applyChartRuntime(runtime.chart);
   setDentitionViewState(runtime.dentition);
+  setDentitionSeeds(runtime.dentitionSeeds);
 }
 
 /** Register the DOM subtree that belongs to an instance. */

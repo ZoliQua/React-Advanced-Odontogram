@@ -192,7 +192,7 @@ const de: Record<string, string> = {
   "status.mixedDentition": "Wechselgebiss",
   "dentition.view": "Gebissansicht",
   "dentition.permanentView": "Bleibendes Gebiss",
-  "dentition.primaryView": "Milchgebiss",
+  "dentition.primaryView": "Milchgebiss-Ansicht",
   "status.edentulous": "Zahnlos",
   "status.extraLabel": "Hinzufügen:",
   "status.extraApply": "OK",

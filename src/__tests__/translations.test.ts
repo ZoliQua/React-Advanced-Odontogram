@@ -108,6 +108,30 @@ describe('translations.ts', () => {
     }
   });
 
+  /**
+   * The dentition VIEW toggle and the primary-dentition PRESET button are two
+   * different mechanisms: the preset rewrites the whole mouth (every
+   * non-primary slot becomes missing) and leaves the view at permanent, while
+   * the view only changes what is drawn and never marks anything missing. Six
+   * languages (de, ja, ko, ru, sk, zh) once gave them the same label, so the UI
+   * offered the same word for a destructive action and a harmless one, in two
+   * different panels.
+   */
+  describe('the dentition view toggle is not labelled like the preset button', () => {
+    for (const lang of ALL_LANGUAGES) {
+      it(`${lang} distinguishes dentition.primaryView from status.primaryDentition`, () => {
+        const view = translations[lang]['dentition.primaryView'];
+        const preset = translations[lang]['status.primaryDentition'];
+        expect(view, `${lang} is missing dentition.primaryView`).toBeTruthy();
+        expect(preset, `${lang} is missing status.primaryDentition`).toBeTruthy();
+        expect(
+          view,
+          `${lang}: the view toggle and the preset button both read "${view}"`
+        ).not.toBe(preset);
+      });
+    }
+  });
+
   describe('all values are strings', () => {
     for (const lang of ALL_LANGUAGES) {
       it(`${lang} values are all strings`, () => {

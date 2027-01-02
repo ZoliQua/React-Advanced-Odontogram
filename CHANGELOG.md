@@ -411,6 +411,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Six languages labelled the dentition-view toggle exactly like the primary-dentition preset button.** In `de`, `ja`, `ko`, `ru`, `sk`
+  and `zh`, `dentition.primaryView` was byte-identical to `status.primaryDentition` (`Milchgebiss`, 乳歯列, 유치열,
+  `Молочный прикус`, `Mliečny chrup`, 乳牙列 — the other eight languages all carried a "view" word). The two are
+  different mechanisms and the documentation separates them carefully: the preset REWRITES the whole mouth, marking every non-primary
+  slot missing and leaving the view at permanent, while the view only changes what is drawn and marks nothing missing. A German user
+  therefore saw the same word on a destructive button in the Statuses card and on a harmless toggle in the header. The view side now
+  reads `Milchgebiss-Ansicht` / 乳歯列表示 / 유치열 보기 / `Вид молочного прикуса` / `Zobrazenie mliečneho chrupu` /
+  乳牙列视图, and `translations.test.ts` now asserts the two labels differ in every language, so the collision cannot come back.
+  (`dentition.permanentView` never collided — there is no permanent preset button.) Labels only: no API, payload, render or FHIR change,
+  and every new character already occurred elsewhere in its own locale, so no PDF font needed regenerating.
+
 - **`spec/payload.schema.json` required a periodontal record to carry all four site maps, which the engine's own round-trip output does
   not.** Found by the new `perio` fixture, on its first run: `parseFhirBundle` emits only the parts the bundle expressed, so a tooth with
   one probed site and no recession comes back as `{"perio":{"pd":{"B":2}}}` — and the engine's own published conformance golden therefore

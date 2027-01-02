@@ -195,7 +195,7 @@ const ko: Record<string, string> = {
   "status.mixedDentition": "혼합치열",
   "dentition.view": "치열 보기",
   "dentition.permanentView": "영구치열",
-  "dentition.primaryView": "유치열",
+  "dentition.primaryView": "유치열 보기",
   "status.edentulous": "무치악",
   "status.extraLabel": "추가:",
   "status.extraApply": "확인",

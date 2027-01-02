@@ -195,7 +195,7 @@ const ja: Record<string, string> = {
   "status.mixedDentition": "混合歯列",
   "dentition.view": "歯列ビュー",
   "dentition.permanentView": "永久歯列",
-  "dentition.primaryView": "乳歯列",
+  "dentition.primaryView": "乳歯列表示",
   "status.edentulous": "無歯顎",
   "status.extraLabel": "追加：",
   "status.extraApply": "OK",

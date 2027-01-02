@@ -192,7 +192,7 @@ const ru: Record<string, string> = {
   "status.mixedDentition": "Сменный прикус",
   "dentition.view": "Вид прикуса",
   "dentition.permanentView": "Постоянный прикус",
-  "dentition.primaryView": "Молочный прикус",
+  "dentition.primaryView": "Вид молочного прикуса",
   "status.edentulous": "Беззубый",
   "status.extraLabel": "Добавить:",
   "status.extraApply": "OK",

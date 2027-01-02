@@ -190,7 +190,7 @@ const zh: Record<string, string> = {
   "status.mixedDentition": "混合牙列",
   "dentition.view": "牙列视图",
   "dentition.permanentView": "恒牙列",
-  "dentition.primaryView": "乳牙列",
+  "dentition.primaryView": "乳牙列视图",
   "status.edentulous": "无牙颌",
   "status.extraLabel": "添加：",
   "status.extraApply": "确定",

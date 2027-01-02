@@ -192,7 +192,7 @@ const sk: Record<string, string> = {
   "status.mixedDentition": "Zmiešaný chrup",
   "dentition.view": "Zobrazenie chrupu",
   "dentition.permanentView": "Trvalý chrup",
-  "dentition.primaryView": "Mliečny chrup",
+  "dentition.primaryView": "Zobrazenie mliečneho chrupu",
   "status.edentulous": "Bezzubý",
   "status.extraLabel": "Pridať:",
   "status.extraApply": "OK",

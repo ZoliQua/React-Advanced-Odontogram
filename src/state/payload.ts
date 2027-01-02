@@ -291,6 +291,40 @@ export function serializeState(s: Any){
   };
 }
 
+/**
+ * Fields that say what a tooth IS or what a picker is currently set to, not
+ * what has been charted on it. `toothSelection` is the axis
+ * {@link hasChartedFinding} compares away; `fillingMaterial` and
+ * `cariesActiveDepth` hold the material and depth the Fillings/Caries pickers
+ * are set to, which a clinician changes by opening a dropdown rather than by
+ * recording anything — counting them would report a finding on a tooth that was
+ * only looked at.
+ */
+const NON_FINDING_FIELDS = ["toothSelection", "fillingMaterial", "cariesActiveDepth"] as const;
+
+/**
+ * Whether a tooth carries ANY charted finding — whether anything beyond its bare
+ * presence has been recorded on it.
+ *
+ * Derived by diffing the tooth against a pristine tooth of the SAME selection
+ * rather than from a hand-kept list of clinical fields, so a new axis is
+ * covered the moment it joins `serializeState()` instead of silently falling
+ * outside this check. The three fields above are the only exclusions.
+ *
+ * Used by the dentition view to decide whether a slot is still its own to seed
+ * or restore: a tooth that carries a finding is the clinician's, not the view's.
+ */
+export function hasChartedFinding(state: Any): boolean {
+  if (!state) return false;
+  const pristine: Any = serializeState({ ...defaultState(), toothSelection: state.toothSelection });
+  const actual: Any = serializeState(state);
+  for (const field of NON_FINDING_FIELDS) {
+    delete pristine[field];
+    delete actual[field];
+  }
+  return JSON.stringify(actual) !== JSON.stringify(pristine);
+}
+
 // Allowed values for imported state fields
 export const VALID_TOOTH_SELECTION = validValues("toothSelection");
 export const VALID_ENDO = validValues("endo");

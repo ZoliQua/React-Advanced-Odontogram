@@ -98,7 +98,7 @@ export type { ChartMode };
 export {
   PERIO_SITES, TOOTH_LEVEL_DX_KEYS, VALID_APICAL_DX, VALID_CARIES, VALID_CARIES_SEVERITY, VALID_CARS, VALID_CEJ_VISIBILITY, VALID_DISCOLORATION, VALID_DX_OVERRIDE_VALUE, VALID_ENDO, VALID_FILLING_DEFECT, VALID_FILLING_DEFECT_SET, VALID_FILLING_MATERIAL, VALID_FILLING_SURFACES, VALID_FURCATION_ENTRANCE, VALID_FURCATION_GRADE, VALID_GINGIVAL_THICKNESS, VALID_MILLER_CLASS, VALID_MOBILITY, VALID_MODS, VALID_ORTHO_APPLIANCE, VALID_ORTHO_DRIFT, VALID_ORTHO_VERTICAL, VALID_PERIAPICAL_TYPE, VALID_PERI_IMPLANT, VALID_PLAQUE_SURFACE, VALID_PROSTHESIS, VALID_PULP_DX, VALID_PULP_LATIN, VALID_RADIOGRAPHIC_DEPTH, VALID_RESORPTION_TYPE, VALID_RESTORATION_MATERIAL, VALID_RESTORATION_TYPE, VALID_ROOT_CARIES, VALID_ROOT_CONCAVITY, VALID_TOOTH_SELECTION, VALID_TOOTH_SUBSTRATE, VALID_WEAR_CERVICAL, VALID_WEAR_EDGE, furcationEntrances, threeLevelToIcdas,
 } from "./state/payload";
-import { PAYLOAD_VERSION, PERIO_SITES, TOOTH_LEVEL_DX_KEYS, VALID_DX_OVERRIDE_VALUE, VALID_MOBILITY, VALID_PERI_IMPLANT, VALID_PLAQUE_SURFACE, VALID_ROOT_CARIES, defaultState, hydrateState, isLegacyPayloadVersion, isToothPresent, serializeState, setPluginIdsProvider } from "./state/payload";
+import { PAYLOAD_VERSION, PERIO_SITES, TOOTH_LEVEL_DX_KEYS, VALID_DX_OVERRIDE_VALUE, VALID_MOBILITY, VALID_PERI_IMPLANT, VALID_PLAQUE_SURFACE, VALID_ROOT_CARIES, defaultState, hasChartedFinding, hydrateState, isLegacyPayloadVersion, isToothPresent, serializeState, setPluginIdsProvider } from "./state/payload";
 // Re-exported so the public API surface is unchanged by the extraction.
 export { TEMPLATES, TOOTH_TEMPLATE };
 export { CLASSIC_CEJ_Y, CLASSIC_IMPLANT_CEJ_Y, CLASSIC_MILKTOOTH_CEJ_Y } from "./anatomy/profiles";
@@ -4679,6 +4679,17 @@ export function resetMouth(): void {
  * Non-visible slots are hidden, not marked missing, so an unerupted tooth never
  * becomes a clinical finding. `permanent` restores all 32 slots.
  *
+ * The view only ever touches slots that carry NO finding — in either direction.
+ * It seeds a slot that is empty or a bare `tooth-base`, never one that already
+ * holds caries, a filling, a crown or any other charted finding, because
+ * `tooth-base` means only "present natural tooth" and redrawing such a slot as a
+ * milk tooth would move a permanent tooth's finding onto its predecessor. For
+ * the same reason, a seeded slot that has since been charted is NOT restored on
+ * the way back: it stays a milk tooth in the permanent view, which is the
+ * clinically correct reading of a charted deciduous tooth among permanent ones
+ * (a persisting primary tooth). Clearing the finding makes the slot the view's
+ * again, and changing the selection by hand is always available.
+ *
  * Seeding a slot with `milktooth` writes clinical state, so the writes pass
  * through the same dual-chart edit gate as `applyPrimaryDentition()`: in plan
  * mode the seeded teeth are marked plan-edited, and in status mode they mirror
@@ -4686,8 +4697,9 @@ export function resetMouth(): void {
  *
  * This is a VIEW operation: it never clears a charted condition. A hidden tooth
  * keeps its findings and still appears in exports. Switching back to `permanent`
- * restores only the selections this function seeded (when the tooth is still the
- * seeded `milktooth`); findings and later selection changes stay. Apply it after
+ * restores only the selections this function seeded, and only while the tooth is
+ * still a `milktooth` carrying no finding; findings and later selection changes
+ * stay. Apply it after
  * `initOdontogram()` and before or after `importStatus()`; hidden attributes
  * survive hydration because `importStatus` repaints teeth without rebuilding
  * the grid.
@@ -4741,11 +4753,15 @@ function setDentitionViewForInstance(view: DentitionView, instanceId?: string): 
       const current = toothState.get(toothNo);
       // A newly erupted position with no entry yet, or one still at the engine
       // default, gets the deciduous drawing. A charted selection (missing,
-      // caries, implant…) is never overwritten.
+      // implant, radix…) is never overwritten — and neither is a tooth-base
+      // tooth that already CARRIES a finding: `tooth-base` only means "present
+      // natural tooth", so such a slot can hold caries, a filling or a crown
+      // charted on the permanent tooth. Redrawing it as a milk tooth would
+      // silently move that finding onto the deciduous predecessor.
       if (
         !current ||
-        current.toothSelection === "tooth-base" ||
-        current.toothSelection == null
+        ((current.toothSelection === "tooth-base" || current.toothSelection == null) &&
+          !hasChartedFinding(current))
       ) {
         seeds.push({ toothNo, previousSelection: current?.toothSelection ?? null });
       }
@@ -4753,7 +4769,7 @@ function setDentitionViewForInstance(view: DentitionView, instanceId?: string): 
   } else {
     for (const [toothNo, previousSelection] of getDentitionSeedsSnapshot()) {
       const current = toothState.get(toothNo);
-      if (current && current.toothSelection === "milktooth") {
+      if (current && current.toothSelection === "milktooth" && !hasChartedFinding(current)) {
         restores.push({ toothNo, previousSelection });
       }
     }
@@ -4772,7 +4788,11 @@ function setDentitionViewForInstance(view: DentitionView, instanceId?: string): 
     } else {
       for (const { toothNo, previousSelection } of restores) {
         const current = toothState.get(toothNo);
+        // Re-checked here, not only when the list was built: the gate can defer
+        // this closure behind the dual-chart confirm, and the tooth may have
+        // been charted in the meantime.
         if (!current || current.toothSelection !== "milktooth") continue;
+        if (hasChartedFinding(current)) continue;
         current.toothSelection = previousSelection ?? "tooth-base";
         toothState.set(toothNo, current);
         applyStateToSvg(toothNo);

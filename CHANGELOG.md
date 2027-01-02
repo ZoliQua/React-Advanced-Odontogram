@@ -355,10 +355,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Primary dentition view.** `setDentitionView()` and `applyDentitionVisibility()` select the engine's
   existing 11–15/21–25/31–35/41–45 preset slots as a primary (deciduous) view. Primary FDI 51–85 maps
   onto those slots; unhidden slots are seeded with the `milktooth` selection and slots outside the
-  selected dentition or visible subset are hidden, not marked missing. Existing charted selections are
-  never overwritten, and a hidden tooth keeps its findings in the exports. Switching back to `permanent`
-  restores only the selections the view seeded, and only while the tooth is still the seeded `milktooth`;
-  findings and later selection changes stay. The `milktooth` writes go through the dual-chart edit gate,
+  selected dentition or visible subset are hidden, not marked missing. A hidden tooth keeps its findings
+  in the exports.
+
+  The view only ever touches slots that carry NO finding, in either direction. A charted selection
+  (missing, implant, radix) is never overwritten, and neither is a `tooth-base` slot that already holds
+  caries, a filling, a crown or any other finding: `tooth-base` means only "present natural tooth", so
+  redrawing such a slot as a milk tooth would move a permanent tooth's finding onto its predecessor. For
+  the same reason a seeded slot that has since been charted is NOT restored on the way back — it stays a
+  milk tooth in the permanent view, which is the clinically correct reading of a charted deciduous tooth
+  among permanent ones (a persisting primary tooth). Clearing the finding makes the slot the view's
+  again, and changing the selection by hand is always available. Findings and later selection changes
+  are never cleared either way. The `milktooth` writes go through the dual-chart edit gate,
   so they follow the same status/plan rules as `applyPrimaryDentition()`.
   On the one path where that gate asks for confirmation the write is deferred, so the call is not
   synchronous there and the view changes only once the user accepts. The deferred write, including

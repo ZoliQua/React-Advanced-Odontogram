@@ -210,7 +210,7 @@ export default function OdontogramClient() {
 ### ✨ 主要功能
 - 🖱️ 快速选择与多选（CMD/CTRL + 点击）
 - 🦷 牙齿类型：恒牙、乳牙、种植体、龈下（未萌出）、缺失
-- 🍼 **乳牙列视图。** `setDentitionView()` 将乳牙 FDI 51–85 映射到引擎现有预设槽位，用乳牙选择填充可见槽位，并隐藏所选牙列或可见子集之外的槽位而不将其标记为缺失。填充的槽位会经过双图编辑门禁。隐藏的牙齿保留其发现，并仍会出现在导出中。使用 `setDentitionView()` 在已有发现的图表上切换视图；`applyPrimaryDentition()` / `applyMixedDentition()` 会用预设替换整个口腔，并把视图留在 permanent。两者互不跟踪。
+- 🍼 **乳牙列视图。** `setDentitionView()` 将乳牙 FDI 51–85 映射到引擎现有预设槽位，用乳牙选择填充可见槽位，并隐藏所选牙列或可见子集之外的槽位而不将其标记为缺失。填充的槽位会经过双图编辑门禁。隐藏的牙齿保留其发现，并仍会出现在导出中。使用 `setDentitionView()` 在已有发现的图表上切换视图；`applyPrimaryDentition()` / `applyMixedDentition()` 会用预设替换整个口腔，并把视图留在 permanent。两者互不跟踪。 它只会触及没有任何发现的槽位：已记录龋坏、充填或冠修复的 `tooth-base` 槽位不会被填充；已填充且随后记录了发现的槽位，在恒牙列视图回来时仍保持为乳牙——一颗滞留乳牙，而不是一颗带着乳牙发现的恒牙。
 - 🔀 **隔离的图表实例。** `OdontogramProvider` 和命令式 API 接受可选的 `instanceId`，使两个已挂载图表保持独立的临床状态；省略 id 仍指向默认实例。引导导览以及侧栏/导出标签仍解析到第一个图表，在多实例模式下不受支持。
 - 🦷 牙体基质（与任何修复体正交）：天然、残根（radix）、折断、已预备冠
 - 👑 按类型 × 材料划分的修复体：牙冠 / 嵌体 / 高嵌体 / 贴面 / 桥，材料涵盖 e.max、金合金、Gradia、氧化锆、金属、金属烤瓷、套筒冠或临时冠（高嵌体仅限咬合面视图）——通过一个合并的低点击次数“Fix: Crown – …”选择器统一选取；旧版 `metal` 牙冠会自动迁移为 `metal-ceramic`（金属烤瓷）；种植体使用相同的类型 × 材料模型，并叠加一个种植体连接体层。选择器按牙齿种类进行限定：种植体仅提供牙冠/桥（以及下文的五种附着方式选项）；缺失/间隙牙位仅提供桥体（pontic）（以及可摘局部/全口义齿）；`radix`（残根）基质会完全隐藏修复体控件（残根上不能设置任何修复体）
@@ -654,7 +654,7 @@ npm run docs           # 在 docs/ 目录生成 TypeDoc 文档
 |---|---|
 | `initOdontogram()` | 初始化引擎并渲染所有牙齿 |
 | `destroyOdontogram()` | 清理引擎并移除事件监听器 |
-| `setDentitionView(view, instanceId?)` | 选择牙列视图：`permanent`，或带可选 `visibleTeeth` 子集的 `primary`。`primary` 将乳牙 FDI 51–85 映射到现有预设槽位 11–45，为可见槽位填入乳牙选择，并隐藏不可见槽位而不将其标记为缺失；已记录的牙位选择不会被覆盖 |
+| `setDentitionView(view, instanceId?)` | 选择牙列视图：`permanent`，或带可选 `visibleTeeth` 子集的 `primary`。`primary` 将乳牙 FDI 51–85 映射到现有预设槽位 11–45，为可见槽位填入乳牙选择，并隐藏不可见槽位而不将其标记为缺失；已记录的牙位选择不会被覆盖；已记录发现的 `tooth-base` 槽位同样不会被填充，已填充且随后记录了发现的槽位在视图回到 `permanent` 时仍保持为乳牙 |
 | `getDentitionView(instanceId?)` | 当前生效的牙列视图——`setDentitionView()` 的对应读取函数，供自带切换控件的宿主使用。返回副本；状态变化时需重新读取，因为在唯一记录在案的路径上，`setDentitionView()` 会被双图确认推迟 |
 | `applyDentitionVisibility(instanceId?)` | 将当前牙列视图的可见性重新应用到已渲染的网格（隐藏槽位会带有 `data-odontogram-hidden`） |
 | `setNumberingSystem(system)` | 在 FDI、通用编号法、Palmer 之间切换 |

@@ -139,6 +139,71 @@ describe("dentition view", () => {
     ).toBe(true);
   });
 
+  it("leaves a tooth-base slot that already carries a finding alone", async () => {
+    render(createElement(App, { language: "en" }));
+    await waitForGrid();
+
+    // `tooth-base` means only "present natural tooth" — this one carries a
+    // permanent tooth's caries and filling, which must not be redrawn as the
+    // deciduous predecessor's.
+    await act(async () => {
+      importStatus({
+        version: "2.22",
+        teeth: {
+          12: {
+            toothSelection: "tooth-base",
+            caries: ["occlusal"],
+            fillingSurfaces: ["occlusal"],
+            fillingSurfaceMaterials: { occlusal: "composite" },
+          },
+        },
+      });
+    });
+
+    await act(async () => {
+      setDentitionView({ dentition: "primary", visibleTeeth: [52, 62] }); // slots 12, 22
+    });
+
+    const payload = getStatusChart();
+    expect(payload.teeth[12].toothSelection).toBe("tooth-base"); // finding present -> not seeded
+    expect(payload.teeth[12].fillingSurfaces).toEqual(["occlusal"]); // and untouched
+    expect(payload.teeth[22].toothSelection).toBe("milktooth"); // pristine slot still seeded
+
+    // Seeding and visibility are independent: the slot is skipped, not hidden.
+    for (const cell of cellsFor(12)) {
+      expect(cell.getAttribute("data-odontogram-hidden")).toBeNull();
+    }
+  });
+
+  it("keeps a seeded milk tooth that has since been charted", async () => {
+    render(createElement(App, { language: "en" }));
+    await waitForGrid();
+
+    await act(async () => {
+      setDentitionView({ dentition: "primary", visibleTeeth: [54, 64] }); // slots 14, 24
+    });
+    expect(getStatusChart().teeth[14].toothSelection).toBe("milktooth");
+    expect(getStatusChart().teeth[24].toothSelection).toBe("milktooth");
+
+    // A finding charted on the milk tooth itself.
+    await act(async () => {
+      setPerioSite(14, "B", { pd: 4 });
+    });
+
+    await act(async () => {
+      setDentitionView({ dentition: "permanent" });
+    });
+
+    const payload = getStatusChart();
+    // 14 stays a milk tooth: the finding belongs to the deciduous tooth, so the
+    // view hands back a persisting primary tooth rather than moving the finding
+    // onto the permanent successor.
+    expect(payload.teeth[14].toothSelection).toBe("milktooth");
+    expect(payload.teeth[14].perio.pd.B).toBe(4);
+    // 24 was never charted, so it is restored as before.
+    expect(payload.teeth[24].toothSelection).toBe("tooth-base");
+  });
+
   it("routes the milktooth seeding through the dual-chart edit gate", async () => {
     render(createElement(App, { language: "en" }));
     await waitForGrid();
